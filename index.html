@@ -573,6 +573,14 @@ footer.ft{padding:12px 0}
 .ft .legal>span{min-height:32px}
 html[data-tex] .hero.tx::before,.hero.tx::before{background:url(img/raum.jpg) 78% 40%/cover no-repeat;opacity:.24;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 32%,transparent 58%);mask-image:linear-gradient(to bottom,#000 0,#000 32%,transparent 58%)}
 @media (max-width:640px){html[data-tex] .hero.tx::before,.hero.tx::before{opacity:.18}}
+/* whole photos 05.12 night: microneedling squares, laser photo 3:4 */
+.cards3 .tc-img{aspect-ratio:1/1;position:relative;min-height:0;width:auto}
+.cards3 .tc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#mn .tc:nth-child(1) .tc-img{background:#EAD9C6}#mn .tc:nth-child(2) .tc-img{background:#E9C9A3}#mn .tc:nth-child(3) .tc-img{background:#D9BB94}
+@media (max-width:640px){.cards3 .tc-img{aspect-ratio:1/1}}
+@media (min-width:641px) and (max-width:900px){.cards3 .tc-img{width:40%;aspect-ratio:auto}}
+.why-pic{aspect-ratio:3/4!important;min-height:0!important;align-self:center;background:#DCD8D2}
+.why-pic img{object-fit:contain;object-position:50% 50%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("tex");document.documentElement.dataset.tex=/^[123]$/.test(t)?t:"1"})()</script>
