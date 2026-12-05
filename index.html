@@ -45,12 +45,12 @@ section{padding:84px 0}
 .btn:active{transform:scale(.98)}
 
 /* draft bar */
-.draft{background:var(--ink);color:#EDE5DF;font-size:13.5px;text-align:center;padding:9px 16px;overflow:hidden;transition:max-height .6s var(--ease),padding .6s var(--ease),opacity .4s;max-height:80px}
+.draft{background:var(--sapL);color:var(--sap2);font-size:13.5px;text-align:center;padding:9px 16px;overflow:hidden;transition:max-height .6s var(--ease),padding .6s var(--ease),opacity .4s;max-height:80px}
 .draft.gone{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
 
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(246,242,238,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:transform .55s var(--ease),border-color .3s}
-header.scrolled{border-color:var(--line)}
+header.scrolled{border-color:transparent}
 header.hide{transform:translateY(-100%)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
 .logo{text-decoration:none;display:flex;flex-direction:column;line-height:1;white-space:nowrap}
@@ -273,7 +273,7 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
 .legal>span{margin-left:18px;opacity:.75}
 
 /* lightbox */
-.mtot{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:60;background:var(--ink);color:#F2EBE5;border-radius:999px;padding:12px 20px;font-size:15px;display:none;gap:10px;align-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);transition:transform .45s var(--ease);white-space:nowrap}
+.mtot{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:60;background:var(--sap);color:#fff;border-radius:999px;padding:12px 20px;font-size:15px;display:none;gap:10px;align-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);transition:transform .45s var(--ease);white-space:nowrap}
 .mtot b{font-family:var(--serif);font-size:20px;font-weight:500}
 .mtot.on{transform:translate(-50%,0)}
 @media (max-width:900px){.mtot{display:flex}}
