@@ -335,6 +335,21 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
   .days{gap:4px}.day{font-size:12.5px;padding:10px 0}
   .map{min-height:320px}
 }
+/* equal ends: side-by-side parts end on one line (desktop) */
+@media (min-width:901px){
+  .why-g{align-items:stretch}
+  .why-pic{aspect-ratio:auto;min-height:100%}
+  .menu-g{align-items:stretch}
+  .side{position:relative;top:0;display:flex;flex-direction:column}
+  .side .panel.on{flex:1;display:flex;flex-direction:column}
+  .side .ph-r{flex:1;position:relative;min-height:260px}
+  .side .ph-r img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+  .side .qcard{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .studio-g{align-items:stretch}
+  .st-pics{align-items:stretch}
+  .st-pics .a,.st-pics .b{position:relative;margin-top:0;min-height:0}
+  .st-pics .a img,.st-pics .b img{position:absolute;inset:0;aspect-ratio:auto}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 </head>
@@ -806,7 +821,7 @@ document.getElementById('days').addEventListener('click',e=>{const b=e.target.cl
 function applyLang(){
   document.documentElement.lang=L;
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.set===L));
-  renderZones();renderSkin();renderTabs();renderRv();renderDays();
+  renderZones();renderSkin();renderTabs();renderRv();renderDays();fitHero();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{
   if(b.dataset.set===L)return;
@@ -819,6 +834,16 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{
 });
 applyLang();
 
+/* hero: zone card starts and ends with the text block */
+function fitHero(){
+  const r=document.querySelector('.hq-r'),f=document.getElementById('fig');
+  if(innerWidth<=900){r.style.paddingTop='';f.style.height='';return}
+  const a=document.querySelector('.hero-txt .rate').getBoundingClientRect(),z=document.querySelector('.hero-txt .facts').getBoundingClientRect(),q=document.querySelector('.hq').getBoundingClientRect();
+  r.style.paddingTop=Math.max(0,a.top-q.top)+'px';
+  f.style.height='300px';const card=document.getElementById('bon').getBoundingClientRect().height;
+  f.style.height=Math.max(200,Math.min(420,300+(z.bottom-a.top)-card))+'px';
+}
+addEventListener('resize',fitHero);addEventListener('load',fitHero);document.fonts&&document.fonts.ready.then(fitHero);fitHero();
 /* ---------- HEADER / DRAFT BAR ---------- */
 const hd=document.getElementById('hd'),dr=document.getElementById('draft');let lastY=scrollY;
 addEventListener('scroll',()=>{
