@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex, nofollow">
-<title>Swiss Deluxe Beauty – Laser & med. Kosmetik St. Gallen</title>
-<meta name="description" content="Laser-Haarentfernung mit Primelase, Microneedling, Gesichtsbehandlungen, Nägel und Wimpern in St. Gallen.">
+<title>Swiss Deluxe Beauty – Laser & Kosmetik St. Gallen</title>
+<meta name="description" content="Dauerhafte Haarreduktion mit dem Primelase-Laser, Microneedling, Gesichtsbehandlungen, Nägel und Wimpern in St. Gallen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Readex+Pro:wght@300;400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
@@ -169,6 +169,8 @@ nav a{text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;t
 
 /* skin */
 .skin{}
+.subh{font-size:clamp(26px,2.6vw,34px);margin:64px 0 0}
+.subh+.cards2{margin-top:24px}
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
 .cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:22px}
 .tc{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:box-shadow .3s,transform .3s var(--ease)}
@@ -210,14 +212,6 @@ nav a{text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;t
 .ph-r img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .cap{font-size:14px;color:var(--ink2);margin-top:10px}
 /* compare */
-.cmp{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:584/306;user-select:none;touch-action:pan-y;cursor:ew-resize;background:#ddd}
-.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.cmp .top{clip-path:inset(0 50% 0 0)}
-.cmp .hdl{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
-.cmp .hdl::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:18px;letter-spacing:2px;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .2s}
-@media (hover:hover){.cmp:hover .hdl::after{transform:translate(-50%,-50%) scale(1.1)}}
-.cmp .lb{position:absolute;bottom:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:rgba(31,26,29,.7);color:#fff;padding:5px 10px;border-radius:999px;pointer-events:none}
-.cmp .lb.l{left:12px}.cmp .lb.r{right:12px}
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px}
 .qcard p{font-family:var(--serif);font-size:23px;line-height:1.35;font-style:italic}
 .qcard span{display:block;margin-top:14px;font-size:14px;color:var(--ink2)}
@@ -286,6 +280,7 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
 .ft .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .ft a{text-decoration:none;margin-left:18px;transition:color .2s}
 @media (hover:hover){.ft a:hover{color:var(--sap)}}
+.legal>span{margin-left:18px;opacity:.75}
 
 /* lightbox */
 .mtot{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:60;background:var(--ink);color:#F2EBE5;border-radius:999px;padding:12px 20px;font-size:15px;display:none;gap:10px;align-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);transition:transform .45s var(--ease);white-space:nowrap}
@@ -297,11 +292,6 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
 .lbx img{max-width:min(92vw,900px);max-height:88vh;border-radius:12px;touch-action:pinch-zoom}
 .lbx button{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;background:#fff;font-size:22px}
 
-/* mobile total pill */
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');o.disconnect()}}),{threshold:.25}).observe(document.querySelector('.bon-roll'));
-const mt=document.getElementById('mtot');
-new IntersectionObserver(es=>es.forEach(e=>mt.classList.toggle('on',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'}).observe(document.getElementById('zgroups'));
-mt.onclick=()=>{const r=document.getElementById('bon').getBoundingClientRect();scrollTo({top:r.top+scrollY-80,behavior:'smooth'})};
 /* reveal */
 .rv-in{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv-in.vis{opacity:1;transform:none}
@@ -311,13 +301,10 @@ mt.onclick=()=>{const r=document.getElementById('bon').getBoundingClientRect();s
 
 @media (max-width:1080px){
   nav{display:none}.burger{display:flex}
-  .mnav{position:fixed;inset:76px 0 auto 0;background:var(--bg);border-bottom:1px solid var(--line);z-index:49;flex-direction:column;padding:10px 20px 20px;transform:translateY(-120%);transition:transform .45s var(--ease);display:flex}
+  .mnav{position:fixed;inset:76px 0 auto 0;max-height:calc(100vh - 66px);overflow:auto;background:var(--bg);border-bottom:1px solid var(--line);z-index:49;flex-direction:column;padding:10px 20px 20px;transform:translateY(-120%);transition:transform .45s var(--ease);display:flex}
   .mnav.on{transform:none}
   .mnav a{padding:14px 6px;border-bottom:1px solid var(--line);text-decoration:none;font-size:18px}
   .pkgs{grid-template-columns:repeat(2,1fr)}
-  .cards3{grid-template-columns:1fr 1fr}
-  .cards3 .tc:last-child{grid-column:span 2;flex-direction:row}
-  .cards3 .tc:last-child .tc-img{width:42%;aspect-ratio:auto;flex:none}
 }
 @media (max-width:900px){
   body{font-size:16px}
@@ -329,6 +316,7 @@ mt.onclick=()=>{const r=document.getElementById('bon').getBoundingClientRect();s
   .hero-txt{min-height:0;padding:28px 0 0}
   .hq-r{position:relative;top:0;padding-top:0;max-width:460px;width:100%;margin:0 auto}
   .sel{max-height:none}
+  .cards3{grid-template-columns:1fr}
   .why-g,.menu-g,.studio-g,.ct-g{grid-template-columns:1fr;gap:40px}
   .side{position:relative;top:0}
   .why-pic{aspect-ratio:4/3}
@@ -345,8 +333,6 @@ mt.onclick=()=>{const r=document.getElementById('bon').getBoundingClientRect();s
   .facts{grid-template-columns:1fr 1fr}
   .facts .wide{grid-column:span 2}
   .cards3{grid-template-columns:1fr}
-  .cards3 .tc:last-child{grid-column:auto;flex-direction:column}
-  .cards3 .tc:last-child .tc-img{width:auto;aspect-ratio:4/3}
   .cards2 .tc{flex-direction:column}.cards2 .tc-img{width:auto;aspect-ratio:4/3}
   .pkgs{grid-template-columns:1fr 1fr}
   .zones{padding:20px}
@@ -373,7 +359,7 @@ mt.onclick=()=>{const r=document.getElementById('bon').getBoundingClientRect();s
 
 <header id="hd">
   <div class="wrap hd">
-    <a class="logo" href="#top"><b>Swiss Deluxe <i>Beauty</i></b><small data-l="de">Laser &amp; med. Kosmetik</small><small data-l="en">Laser &amp; medical aesthetics</small></a>
+    <a class="logo" href="#top"><b>Swiss Deluxe <i>Beauty</i></b><small data-l="de">Laser &amp; Kosmetik</small><small data-l="en">Laser &amp; beauty</small></a>
     <nav>
       <a href="#laser">Laser</a>
       <a href="#haut"><span data-l="de">Haut</span><span data-l="en">Skin</span></a>
@@ -404,11 +390,11 @@ mt.onclick=()=>{const r=document.getElementById('bon').getBoundingClientRect();s
   <div class="wrap hq">
     <div class="hq-l">
       <div class="hero-txt">
-        <a class="rate" href="#stimmen"><span class="st">★★★★★</span> <b>5,0</b> <span data-l="de">· 28 Google-Bewertungen</span><span data-l="en">· 28 Google reviews</span></a>
-        <h1 data-l="de">Dauerhaft glatt.<em>Ohne Abo.</em></h1>
-        <h1 data-l="en">Smooth for good.<em>No subscription.</em></h1>
-        <p class="lead" data-l="de">Laser-Haarentfernung mit dem Primelase-Diodenlaser und Saphir-Kühlung. Sie bekommen eine Quittung, keinen Vertrag: jede Sitzung wird einzeln bezahlt, den nächsten Termin buchen Sie, wann Sie möchten.</p>
-        <p class="lead" data-l="en">Laser hair removal with the Primelase diode laser and sapphire cooling. You get a receipt, not a contract: every session is paid on its own, and you book the next one whenever you like.</p>
+        <a class="rate" href="#stimmen"><span class="st">★★★★★</span> <b>5,0</b> <span data-l="de">auf Google</span><span data-l="en">on Google</span></a>
+        <h1 data-l="de">Glatte Haut.<em>Ohne Abo.</em></h1>
+        <h1 data-l="en">Smooth skin.<em>No subscription.</em></h1>
+        <p class="lead" data-l="de">Dauerhafte Haarreduktion mit dem Primelase-Diodenlaser und Saphir-Kühlung. Sie bekommen eine Quittung, keinen Vertrag: jede Sitzung wird einzeln bezahlt, den nächsten Termin buchen Sie, wann Sie möchten.</p>
+        <p class="lead" data-l="en">Long-term hair reduction with the Primelase diode laser and sapphire cooling. You get a receipt, not a contract: every session is paid on its own, and you book the next one whenever you like.</p>
         <div class="hero-btns">
           <a class="btn btn-p" href="#zonen"><span data-l="de">Zonen wählen, Quittung sehen</span><span data-l="en">Pick zones, see the receipt</span> ↓</a>
           <a class="btn btn-o" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><span data-l="de">Online buchen</span><span data-l="en">Book online</span></a>
@@ -462,7 +448,6 @@ mt.onclick=()=>{const r=document.getElementById('bon').getBoundingClientRect();s
   <div class="wrap why-g">
     <div class="why-pic rv-in">
       <img src="img/victoria_laser.jpg" alt="Primelase Diodenlaser im Studio" loading="lazy">
-      <div class="badge"><b data-l="de">Ausgezeichnet: ELLE Tools &amp; Treatments Awards 2025</b><b data-l="en">Award: ELLE Tools &amp; Treatments Awards 2025</b><span data-l="de">Primelase – bestes In-Office-Haarentfernungs-Treatment</span><span data-l="en">Primelase – best in-office hair removal treatment</span></div>
     </div>
     <div>
       <h2 data-l="de">Das Kleingedruckte, <em>gross geschrieben</em></h2>
@@ -477,13 +462,13 @@ mt.onclick=()=>{const r=document.getElementById('bon').getBoundingClientRect();s
           <p data-l="de">Schutzbrille, markierte Muttermale, saubere Abläufe. Während der Behandlung fragt Victoria immer wieder nach, wie es Ihnen geht.</p>
           <p data-l="en">Protective goggles, marked moles, clean routines. During the treatment Victoria keeps checking how you feel.</p></div></li>
         <li><div><h3 data-l="de">Nahezu schmerzfrei</h3><h3 data-l="en">Almost painless</h3>
-          <p data-l="de">Der Primelase-Diodenlaser kühlt die Haut mit einem Saphir-Fenster – geeignet für alle Hauttypen, das ganze Jahr.</p>
-          <p data-l="en">The Primelase diode laser cools the skin through a sapphire window – suitable for all skin types, all year round.</p>
+          <p data-l="de">Der Primelase-Diodenlaser kühlt die Haut während der Behandlung mit einem Saphir-Fenster.</p>
+          <p data-l="en">The Primelase diode laser cools the skin through a sapphire window during the treatment.</p>
           <span class="q" data-l="de">„Ich hatte schon beim ersten Mal lasern fast alle Haare wegbekommen!“ – Vivien G.</span>
           <span class="q" data-l="en">“After the very first session almost all the hair was gone!” – Vivien G.</span></div></li>
         <li><div><h3 data-l="de">Sie entscheiden</h3><h3 data-l="en">You decide</h3>
-          <p data-l="de">Kein Abo, kein Vertrag: Den nächsten Termin buchen Sie, wenn Sie wollen – bis zur Erhaltungsphase.</p>
-          <p data-l="en">No subscription, no contract: you book the next appointment when you want – up to the maintenance phase.</p></div></li>
+          <p data-l="de">Den nächsten Termin buchen Sie, wann Sie wollen. Wie viele Sitzungen sinnvoll sind, bespricht Victoria offen mit Ihnen.</p>
+          <p data-l="en">You book the next appointment whenever you like. Victoria talks openly with you about how many sessions make sense.</p></div></li>
       </ol>
     </div>
   </div>
@@ -497,6 +482,7 @@ mt.onclick=()=>{const r=document.getElementById('bon').getBoundingClientRect();s
     <p class="lead" data-l="de" style="margin-top:14px">Wählen Sie die Zone – der Preis passt sich an.</p>
     <p class="lead" data-l="en" style="margin-top:14px">Choose the area – the price adjusts.</p>
     <div class="cards3" id="mn"></div>
+    <h3 class="subh" data-l="de">Peelings</h3><h3 class="subh" data-l="en">Peels</h3>
     <div class="cards2" id="peel"></div>
   </div>
 </section>
@@ -530,10 +516,10 @@ mt.onclick=()=>{const r=document.getElementById('bon').getBoundingClientRect();s
   <div class="wrap">
     <div class="rev-top">
       <div>
-        <h2 data-l="de">Was Kundinnen <em>über Victoria</em> sagen</h2>
-        <h2 data-l="en">What clients say <em>about Victoria</em></h2>
+        <h2 data-l="de">Stimmen aus <em>dem Studio</em></h2>
+        <h2 data-l="en">What clients <em>say</em></h2>
       </div>
-      <a class="score" href="https://www.google.com/maps/search/?api=1&query=Swiss+Deluxe+Beauty+Langgasse+16+St.+Gallen" target="_blank" rel="noopener"><b>5,0</b><div><span class="st">★★★★★</span><small data-l="de">28 Bewertungen auf Google</small><small data-l="en">28 reviews on Google</small></div></a>
+      <a class="score" href="https://www.google.com/maps/search/?api=1&query=Swiss+Deluxe+Beauty+Langgasse+16+St.+Gallen" target="_blank" rel="noopener"><b>5,0</b><div><span class="st">★★★★★</span><small data-l="de">Bewertung auf Google</small><small data-l="en">rating on Google</small></div></a>
     </div>
     <div class="rv" id="rv">
       <button class="arr l" aria-label="zurück">←</button>
@@ -584,7 +570,7 @@ mt.onclick=()=>{const r=document.getElementById('bon').getBoundingClientRect();s
 <footer class="ft">
   <div class="wrap">
     <span>© 2026 Swiss Deluxe Beauty GmbH</span>
-    <span><a href="#top">Impressum</a><a href="#top"><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span></a></span>
+    <span class="legal"><span>Impressum</span><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span></span>
   </div>
 </footer>
 
@@ -605,7 +591,7 @@ const W={groups:[
   {id:'w_ach',de:'Achseln',en:'Underarms',p:45,c:['ach']},
   {id:'w_arm',de:'Arme',en:'Arms',p:65,c:['arm']},
   {id:'w_bau',de:'Bauch',en:'Stomach',p:48,c:['bau']},
-  {id:'w_fh',de:'Füsse & Zehen, Hände & Finger',en:'Feet & toes, hands & fingers',p:28,c:['fh']}]},
+  {id:'w_fh',de:'Füsse & Zehen, Hände & Finger',en:'Feet & toes, hands & fingers',p:28,c:['fu','ha']}]},
  {de:'Bikini & Po',en:'Bikini & bottom',items:[
   {id:'w_bl',de:'Bikinilinie',en:'Bikini line',p:55,c:['bl']},
   {id:'w_bk',de:'Bikini komplett (Intim)',en:'Full bikini (intimate)',p:80,c:['bl','int']},
@@ -619,8 +605,7 @@ const W={groups:[
 ],packs:[
  {id:'P1',de:'Paket 1',en:'Package 1',p:115,c:['int','bl','ach'],dl:'Intim komplett + Achseln',el:'Intimate + underarms'},
  {id:'P2',de:'Paket 2',en:'Package 2',p:145,c:['ach','bl','us'],dl:'Achseln, Bikinilinie, Unterschenkel',el:'Underarms, bikini line, lower legs'},
- {id:'P3',de:'Paket 3',en:'Package 3',p:175,c:['ach','int','bl','us'],dl:'Achseln, Intim komplett, Unterschenkel',el:'Underarms, intimate, lower legs'},
- {id:'GK',de:'Ganzkörper',en:'Full body',p:199,c:['ach','bl','int','pof','os','us','arm'],dl:'7 Zonen: Achseln, Bikini, Intim, Pofalte, Ober- & Unterschenkel, Unterarme',el:'7 zones: underarms, bikini, intimate, crease, upper & lower legs, forearms'}
+ {id:'P3',de:'Paket 3',en:'Package 3',p:175,c:['ach','int','bl','us'],dl:'Achseln, Intim komplett, Unterschenkel',el:'Underarms, intimate, lower legs'}
 ]};
 const M={groups:[
  {de:'Gesicht & Hals',en:'Face & neck',items:[
@@ -632,7 +617,7 @@ const M={groups:[
   {id:'m_arm',de:'Arme',en:'Arms',p:70,c:['arm']},
   {id:'m_rn',de:'Rücken und Nacken',en:'Back and nape',p:80,c:['ru','nac']},
   {id:'m_bb',de:'Brust und Bauch',en:'Chest and stomach',p:88,c:['bb']},
-  {id:'m_fh',de:'Füsse & Zehen, Hände & Finger',en:'Feet & toes, hands & fingers',p:28,c:['fh']}]},
+  {id:'m_fh',de:'Füsse & Zehen, Hände & Finger',en:'Feet & toes, hands & fingers',p:28,c:['fu','ha']}]},
  {de:'Intim, Po & Beine',en:'Intimate, bottom & legs',items:[
   {id:'m_bik',de:'Bikini',en:'Bikini',p:80,c:['bik']},
   {id:'m_int',de:'Intim komplett',en:'Full intimate',p:140,c:['bik','int']},
@@ -673,10 +658,12 @@ function calc(){
   if(!items.length){sel.innerHTML=`<li class="empty">${t('Noch keine Zone gewählt','No zone selected yet')}</li>`;document.getElementById('tot').textContent=chf(0);document.getElementById('mtotv').textContent=chf(0);document.getElementById('save').textContent='';prevKeys=[];return}
   const best=sumAtoms(atoms,true);
   const keys=best.parts.map(o=>o.id);
-  sel.innerHTML=best.parts.map(o=>`<li class="${o.pk?'pk':''}${prevKeys.includes(o.id)?'':' new'}"><span>${o.pk?t(o.de,o.en)+' · '+t(o.dl,o.el):t(o.de,o.en)}</span><span>${chf(o.p)}</span></li>`).join('');
+  const have=new Set(atoms);
+  sel.innerHTML=best.parts.map(o=>`<li class="${o.pk?'pk':''}${prevKeys.includes(o.id)?'':' new'}"><span>${o.pk?t(o.de,o.en)+' · '+t(o.dl,o.el)+(o.c.some(a=>!have.has(a))?t(' (inkl. weiterer Zonen)',' (incl. extra zones)'):''):t(o.de,o.en)}</span><span>${chf(o.p)}</span></li>`).join('');
   document.getElementById('tot').textContent=chf(best.cost);document.getElementById('mtotv').textContent=chf(best.cost);
   const sv=plain-best.cost;
-  document.getElementById('save').textContent=sv>0?t(`Mit Paket gespart: ${chf(sv)}`,`Saved with package: ${chf(sv)}`):'';
+  const usedPk=best.parts.some(o=>o.pk);
+  document.getElementById('save').textContent=sv>0?(usedPk?t(`Mit Paket gespart: ${chf(sv)}`,`Saved with package: ${chf(sv)}`):t(`Sie sparen: ${chf(sv)}`,`You save: ${chf(sv)}`)):'';
   prevKeys=keys;
 }
 document.getElementById('zgroups').addEventListener('click',e=>{
@@ -699,13 +686,13 @@ document.querySelectorAll('.sex button').forEach(b=>b.onclick=()=>{sex=b.dataset
 
 /* ---------- MICRONEEDLING & PEEL ---------- */
 const MN=[
- {img:'serum_lab91.jpg',tag:'Stufe 1',tagE:'Level 1',name:'LAB 91',de:'Feinere Poren, frischere Haut, mehr Feuchtigkeit und weniger Fältchen.',en:'Finer pores, fresher skin, more moisture and fewer fine lines.',z:[160,190,220],d:[60,60,80]},
- {img:'serum_premium.jpg',tag:'Stufe 2',tagE:'Level 2',name:'Premium',de:'Tiefenwirksame Regeneration und Hautaufbau mit MCCM-Cocktails.',en:'Deep-acting regeneration and skin rebuilding with MCCM cocktails.',z:[185,210,250],d:[60,60,80]},
- {img:'serum_privilege.jpg',tag:'Stufe 3',tagE:'Level 3',name:'Privilège',de:'Mit Exosomen, RET + C, Melanox, GHK-Cu und F.MED-59.',en:'With exosomes, RET + C, Melanox, GHK-Cu and F.MED-59.',z:[230,265,290],d:[60,60,80]}];
+ {img:'serum_lab91.jpg',tag:'Stufe 1',tagE:'Level 1',name:'LAB 91',de:'Für ein frisches, gut durchfeuchtetes Hautbild.',en:'For a fresh, well-hydrated look.',z:[160,190,220],d:[60,60,80]},
+ {img:'serum_premium.jpg',tag:'Stufe 2',tagE:'Level 2',name:'Premium',de:'Pflegende Wirkstoff-Cocktails von MCCM.',en:'Nourishing active cocktails by MCCM.',z:[185,210,250],d:[60,60,80]},
+ {img:'serum_privilege.jpg',tag:'Stufe 3',tagE:'Level 3',name:'Privilège',de:'Die höchste Stufe mit den hochwertigsten Wirkstoffen im Studio.',en:'The top level, with the studio’s most premium actives.',z:[230,265,290],d:[60,60,80]}];
 const ZN=[['Gesicht','Face'],['+ Hals','+ neck'],['+ Dekolleté','+ décolleté']];
 const PE=[
- {img:'peel_green.jpg',tag:'BIOpeelX Premium',name:'Klärendes Peeling',nameE:'Clarifying peel',de:'Ideal bei Akne, Post-Akne-Narben und Pigmentverschiebungen.',en:'Ideal for acne, post-acne scars and uneven pigmentation.',z:[125,125,170]},
- {img:'peel_blue.jpg',tag:'BIOpeelX Blue Series',name:'Stärkendes Peeling',nameE:'Strengthening peel',de:'Für reine, ebenmässige Haut: weniger Unreinheiten, feinere Poren, starke Hautbarriere.',en:'For clear, even skin: fewer blemishes, finer pores, a stronger skin barrier.',z:[125,125,170]}];
+ {img:'peel_green.jpg',tag:'BIOpeelX Premium',name:'Klärendes Peeling',nameE:'Clarifying peel',de:'Bei unreiner Haut und unruhigem Hautbild.',en:'For blemish-prone skin and an uneven look.',z:[125,125,170]},
+ {img:'peel_blue.jpg',tag:'BIOpeelX Blue Series',name:'Stärkendes Peeling',nameE:'Strengthening peel',de:'Pflegt die Haut für ein klareres, ebenmässigeres Hautbild.',en:'Cares for the skin for a clearer, more even look.',z:[125,125,170]}];
 const PZ=[['Gesicht','Face'],['Rücken','Back'],['Rücken + Schultern','Back + shoulders']];
 const sk={mn:[0,0,0],pe:[0,0]};
 function renderSkin(){
@@ -717,7 +704,7 @@ document.getElementById('haut').addEventListener('click',e=>{const b=e.target.cl
 /* ---------- MENU TABS ---------- */
 const TABS=[
  {id:'gesicht',de:'Gesichtsbehandlungen',en:'Facials',side:'prod',items:[
-  ['Klassische Gesichtsbehandlung','Classic facial',100,145],['Hyaluron Booster','Hyaluronic booster facial',100,145],['Aqua Glow Ultrasound','Aqua Glow ultrasound facial',100,145],['Detox Gesichtsbehandlung','Detox facial',100,145],['Vitamin ReGen intensiv','Vitamin ReGen intensive',100,145],['Chemisches Peeling: Gesicht','Chemical peel: face',60,145],['Chemisches Peeling: Gesicht + Hals + Dekolleté','Chemical peel: face + neck + décolleté',90,175],['Anti-Akne-Behandlung für Jugendliche','Anti-acne facial for teens',90,90]]},
+  ['Klassische Gesichtsbehandlung','Classic facial',100,145],['Hyaluron Booster','Hyaluronic booster facial',100,145],['Aqua Glow Ultrasound','Aqua Glow ultrasound facial',100,145],['Detox Gesichtsbehandlung','Detox facial',100,145],['Vitamin ReGen intensiv','Vitamin ReGen intensive',100,145],['Chemisches Peeling: Gesicht','Chemical peel: face',60,145],['Chemisches Peeling: Gesicht + Hals + Dekolleté','Chemical peel: face + neck + décolleté',90,175],['Gesichtsbehandlung bei unreiner Haut (Jugendliche)','Facial for blemish-prone teen skin',90,90]]},
  {id:'wimpern',de:'Brauen & Wimpern',en:'Brows & lashes',side:'lash',items:[
   ['Wimpernlifting inkl. Keratin-Booster-Vitaminbehandlung','Lash lift incl. keratin booster vitamin treatment',60,99],['Augenbrauen-Styling & Wimpern färben inkl. Keratin-Booster','Brow styling & lash tint incl. keratin booster',60,75],['Wimpern färben inkl. Keratin-Booster-Vitaminbehandlung','Lash tint incl. keratin booster vitamin treatment',60,35]]},
  {id:'naegel',de:'Nägel',en:'Nails',side:'nails',items:[
@@ -727,14 +714,14 @@ const TABS=[
  {id:'wax',de:'Waxing',en:'Waxing',side:'q_wax',two:true,items:[
   ['Damen: Oberlippe & Kinn','Women: upper lip & chin',0,30],['Damen: Gesicht inkl. Brauen formen & färben','Women: face incl. brow shaping & tint',0,60],['Damen: Achseln','Women: underarms',0,35],['Damen: Arme komplett','Women: full arms',0,50],['Damen: Bikini','Women: bikini',0,50],['Damen: Ober- oder Unterschenkel','Women: upper or lower legs',0,45],['Damen: Beine komplett','Women: full legs',0,80],['Herren: Rücken','Men: back',0,80],['Herren: Schultern & Rücken','Men: shoulders & back',0,110],['Herren: Beine komplett','Men: full legs',0,100]]},
  {id:'massage',de:'Massage & Kopfhaut',en:'Massage & scalp',side:'q_mass',items:[
-  ['Entspannungs-Rückenmassage','Relaxing back massage',60,65],['Entspannungs-Ganzkörpermassage','Relaxing full-body massage',60,130],['Entspannungs-Ganzkörpermassage','Relaxing full-body massage',90,170],['Microneedling zur Haarverstärkung','Microneedling for stronger hair',100,160]]}];
+  ['Entspannungs-Rückenmassage','Relaxing back massage',60,65],['Entspannungs-Ganzkörpermassage','Relaxing full-body massage',60,130],['Entspannungs-Ganzkörpermassage','Relaxing full-body massage',90,170],['Microneedling für die Kopfhaut','Scalp microneedling',100,160]]}];
 let tab='gesicht';
 const SIDES={
  prod:()=>`<div class="ph-r"><img src="img/ampullen.jpg" alt="Ampullen" loading="lazy"></div><p class="cap">${t('Ampullen und Seren direkt aus dem Studio.','Ampoules and serums straight from the studio.')}</p>`,
- lash:()=>`<div class="cmp" id="cmp"><img src="img/lash_nachher.jpg" alt="nachher"><img class="top" src="img/lash_vorher.jpg" alt="vorher"><div class="hdl"></div><span class="lb l">${t('vorher','before')}</span><span class="lb r">${t('nachher','after')}</span></div><p class="cap">${t('Wimpernlifting im Studio – ziehen Sie den Regler.','Lash lift done in the studio – drag the slider.')}</p><div class="qcard" style="margin-top:18px"><p>“I did my lash lifting here and it was such a professional experience.”</p><span>Sarah M. · Google</span></div>`,
+ lash:()=>`<div class="qcard"><p>${t('„Meine Augenbrauen wurden wunderschön gemacht – die Form ist genau so geworden, wie ich sie mir vorgestellt habe.“','“My eyebrows were done beautifully – the shape turned out exactly as I imagined.”')}</p><span>Emira · Google${L==='en'?' · translated from German':''}</span></div>`,
  nails:()=>`<div class="ph-r"><img src="img/naegel_box.jpg" alt="Gelnägel schwarz-gold" loading="lazy" style="aspect-ratio:4/5"></div><p class="cap">${t('Mehr Arbeiten aus dem Studio gleich unten.','More work from the studio right below.')}</p>`,
  q_pedi:()=>`<div class="qcard"><p>${t('„Sehr angenehme Gesichtspflege, Pediküre und Maniküre geniesse ich bei Swiss Deluxe Beauty.“','“I enjoy very pleasant facials, pedicures and manicures at Swiss Deluxe Beauty.”')}</p><span>Marija M. G. · Google${L==='en'?' · translated from German':''}</span></div>`,
- q_wax:()=>`<div class="qcard"><p>${t('Lieber dauerhaft statt alle vier Wochen?','Rather permanent than every four weeks?')}</p><span>${t('Mit dem Laser-Rechner sehen Sie in Sekunden, was Ihre Zonen pro Sitzung kosten.','The laser calculator shows in seconds what your zones cost per session.')}</span><a class="btn btn-p" href="#laser" style="margin-top:20px">${t('Zum Laser-Rechner','To the laser calculator')} →</a></div>`,
+ q_wax:()=>`<div class="qcard"><p>${t('Waxing für Damen und Herren.','Waxing for women and men.')}</p><span>${t('Alle Preise stehen links. Freie Termine sehen Sie sofort in der Online-Buchung.','All prices are on the left. You can see free slots straight away in the online booking.')}</span><a class="btn btn-p" href="${BOOK}" target="_blank" rel="noopener" style="margin-top:20px">${t('Termin buchen','Book now')}</a></div>`,
  q_mass:()=>`<div class="qcard"><p>${t('Termine bis 20 Uhr – auch nach der Arbeit.','Appointments until 8 pm – even after work.')}</p><span>${t('Montag bis Freitag 08:00–20:00, Samstag 09:00–18:00.','Monday to Friday 08:00–20:00, Saturday 09:00–18:00.')}</span><a class="btn btn-p" href="${BOOK}" target="_blank" rel="noopener" style="margin-top:20px">${t('Freien Termin finden','Find a free slot')} →</a></div>`
 };
 function renderTabs(){
@@ -742,17 +729,8 @@ function renderTabs(){
   const T=TABS.find(x=>x.id===tab);
   document.getElementById('plist').innerHTML=T.items.map(i=>`<li><span>${t(i[0],i[1])}</span>${i[2]?`<small>${i[2]} Min.</small>`:''}<b>${chf(i[3])}</b></li>`).join('');
   const s=document.getElementById('side');s.innerHTML=`<div class="panel on">${SIDES[T.side]()}</div>`;
-  initCmp();
 }
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.tab;renderTabs()});
-function initCmp(){
-  const c=document.getElementById('cmp');if(!c)return;const top=c.querySelector('.top'),h=c.querySelector('.hdl');let drag=false;
-  const set=x=>{const r=c.getBoundingClientRect();let p=Math.min(98,Math.max(2,(x-r.left)/r.width*100));top.style.clipPath=`inset(0 ${100-p}% 0 0)`;h.style.left=p+'%'};
-  c.addEventListener('pointerdown',e=>{drag=true;set(e.clientX)});
-  window.addEventListener('pointermove',e=>{if(drag)set(e.clientX)});
-  window.addEventListener('pointerup',()=>drag=false);
-  c.addEventListener('mousemove',e=>{if(matchMedia('(hover:hover)').matches&&!drag)set(e.clientX)});
-}
 
 /* ---------- REVIEWS ---------- */
 const RV=[
@@ -764,6 +742,7 @@ const RV=[
  {n:'Marcel L.',d:'Gesicht',dE:'Facial',de:'Sie hat mein Gesicht angeschaut, Problemzonen eruiert, informiert, optimal beraten. <strong>Das Studio ist hell, freundlich, professionell eingerichtet.</strong>',en:'She looked at my face, identified problem areas, explained everything and gave me excellent advice. <strong>The studio is bright, friendly and professionally furnished.</strong>'},
  {n:'Cana C.',d:'Nägel & Laser',dE:'Nails & laser',de:'Meine Nägel sehen nicht nur immer sehr gepflegt und schön aus, sondern halten auch aussergewöhnlich lange. <strong>Auch bei der Laserbehandlung konnte ich bereits nach wenigen Sitzungen sichtbare Ergebnisse feststellen.</strong>',en:'My nails always look neat and beautiful and also last exceptionally long. <strong>With the laser treatment, too, I saw visible results after just a few sessions.</strong>'},
  {n:'Lydia M.',d:'Behandlung',dE:'Treatment',de:'Bin sehr begeistert gewesen von Anfang bis zum Ende, alles super erklärt und immer wieder gefragt worden, wie es mir geht. <strong>Ein Profi unter den Kosmetikerinnen!</strong>',en:'I was thrilled from start to finish, everything was explained perfectly and I was asked again and again how I was doing. <strong>A true professional among beauticians!</strong>'}];
+if(!window.__rvR){window.__rvR=1;addEventListener('resize',()=>window.onresizeRv&&window.onresizeRv())}
 function renderRv(){
   document.getElementById('rvt').innerHTML=RV.map(r=>`<article class="rc"><span class="st">★★★★★</span><p>${t(r.de,r.en)}</p>${L==='en'&&!r.orig?'<div class="tr">translated from German</div>':''}<footer><b>${r.n}</b><span>${t(r.d,r.dE||r.d)}</span></footer></article>`).join('');
   carousel(document.getElementById('rv'),'.rv-track','.rc');
@@ -777,7 +756,7 @@ function carousel(root,trackSel,itemSel){
   const step=()=>items[1]?items[1].offsetLeft-items[0].offsetLeft:tr.clientWidth;
   const upd=()=>{const i=Math.round(tr.scrollLeft/step());[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));L1.disabled=tr.scrollLeft<4;R1.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4};
   L1.onclick=()=>tr.scrollBy({left:-step(),behavior:'smooth'});R1.onclick=()=>tr.scrollBy({left:step(),behavior:'smooth'});
-  tr.onscroll=upd;upd();window.addEventListener('resize',upd);
+  tr.onscroll=upd;upd();window.onresizeRv=upd;
 }
 carousel(document.getElementById('nailstrip'),'.strip','figure');
 
@@ -793,13 +772,21 @@ const DN={de:['So','Mo','Di','Mi','Do','Fr','Sa'],en:['Sun','Mon','Tue','Wed','T
 const DL={de:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
 const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'}));const td=now.getDay();let dSel=td;
 function openNow(){const h=H[td];if(!h)return false;const m=now.getHours()*60+now.getMinutes();const f=s=>+s.slice(0,2)*60+ +s.slice(3);return m>=f(h[0])&&m<f(h[1])}
+function statusTxt(){
+  const h0=H[td],m=now.getHours()*60+now.getMinutes(),f=s=>+s.slice(0,2)*60+ +s.slice(3);
+  if(h0&&openNow())return t('Jetzt geöffnet bis ','Open now until ')+h0[1];
+  if(h0&&m<f(h0[0]))return t('Heute ab ','Today from ')+h0[0];
+  let d=(td+1)%7,k=1;while(!H[d]){d=(d+1)%7;k++}
+  const when=k===1?t('morgen','tomorrow'):DN[L][d];
+  return t('Jetzt geschlossen · ','Closed now · ')+when+t(' ab ',' from ')+H[d][0];
+}
 function renderDays(){
   const order=[1,2,3,4,5,6,0];
   document.getElementById('days').innerHTML=order.map(d=>`<button class="day${d===dSel?' on':''}" data-d="${d}">${DN[L][d]}</button>`).join('');
   const h=H[dSel];
   document.getElementById('dayinfo').innerHTML=`${DL[L][dSel]}: ${h?h[0]+' – '+h[1]:t('geschlossen','closed')}${dSel===td?`<small>${t('heute','today')}${h?(openNow()?t(' · jetzt geöffnet',' · open now'):''):''}</small>`:''}`;
   const h0=H[td];
-  document.getElementById('today').innerHTML=`<span class="dot${openNow()?'':' off'}"></span>${h0?(openNow()?t('Geöffnet bis ','Open until ')+h0[1]:t('Heute ','Today ')+h0[0]+' – '+h0[1]):t('Sonntag geschlossen · Mo ab 08:00','Closed on Sunday · Mon from 08:00')}`;
+  document.getElementById('today').innerHTML=`<span class="dot${openNow()?'':' off'}"></span>${statusTxt()}`;
 }
 document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;dSel=+b.dataset.d;renderDays()});
 
@@ -831,7 +818,7 @@ addEventListener('scroll',()=>{
   lastY=y;
 },{passive:true});
 const mn=document.getElementById('mnav');
-document.getElementById('burger').onclick=()=>mn.classList.toggle('on');
+document.getElementById('burger').onclick=()=>{mn.style.top=Math.max(0,hd.getBoundingClientRect().bottom)+'px';mn.classList.toggle('on')};
 mn.addEventListener('click',e=>{if(e.target.closest('a'))mn.classList.remove('on')});
 
 /* mobile total pill */
