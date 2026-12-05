@@ -9,7 +9,7 @@
 <meta name="description" content="Laser-Haarentfernung mit Primelase, Microneedling, Gesichtsbehandlungen, Nägel und Wimpern in St. Gallen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Readex+Pro:wght@300;400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F6F2EE; --bg2:#EFE8E2; --card:#FFFDFB; --ink:#1F1A1D; --ink2:#5B5157; --line:#DED3CB;
@@ -69,10 +69,14 @@ nav a{text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;t
 .burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center}
 .burger span{display:block;width:18px;height:1.5px;background:var(--ink);box-shadow:0 6px 0 var(--ink),0 -6px 0 var(--ink)}
 
-/* hero */
-.hero{padding:30px 0 80px}
-.hero-g{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
-.hero h1{font-size:clamp(42px,min(5.4vw,10.5vh),84px);margin:0 0 20px}
+/* hero + receipt */
+.hero{padding:0 0 84px}
+.hq{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.78fr);gap:72px;align-items:start}
+.hero-txt{min-height:calc(100vh - 120px);display:flex;flex-direction:column;justify-content:center;padding:24px 0 48px}
+.rate{align-self:flex-start;text-decoration:none;font-size:14.5px;color:var(--ink2);padding:6px 12px;margin:0 0 14px -12px;border-radius:999px;transition:background .2s}
+.rate .st{color:#C9962B;letter-spacing:1px}.rate b{color:var(--ink);font-weight:500}
+@media (hover:hover){.rate:hover{background:var(--sapL)}}
+.hero h1{font-size:clamp(42px,min(5.2vw,10.5vh),84px);margin:0 0 20px}
 .hero h1 em{display:block}
 .hero .lead{margin-bottom:26px}
 .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
@@ -83,19 +87,44 @@ nav a{text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;t
 .facts strong{font-weight:500}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3E9A6B;margin-right:6px;vertical-align:1px}
 .dot.off{background:#B9655A}
-.hero-pic{position:relative}
-.hero-pic .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 70px -30px rgba(31,26,29,.35);position:relative;z-index:1}
-.hero-pic::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1.5px solid var(--sap);border-radius:var(--r);opacity:.35}
-.hero-pic .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-@media (hover:hover){.hero-pic:hover .ph img{transform:scale(1.03)}}
-@media (min-width:901px){.hero-pic{justify-self:end;width:min(100%,calc((100vh - 150px)*.8))}}
-.chip{position:absolute;z-index:2;text-decoration:none;background:var(--card);border-radius:14px;padding:12px 16px;box-shadow:0 14px 34px -14px rgba(31,26,29,.3);font-size:14px;line-height:1.3;transition:transform .3s var(--ease),box-shadow .3s}
-@media (hover:hover){.chip:hover{transform:translateY(-3px);box-shadow:0 18px 40px -14px rgba(39,70,111,.35)}}
-.chip b{display:block;font-family:var(--serif);font-size:22px;font-weight:600}
-.chip .st{color:#C9962B;letter-spacing:1px}
-.c1{left:-34px;top:16%}
-.c2{right:-22px;top:48%}
-.c3{left:8%;bottom:-22px}
+.calc-in{padding-top:24px}
+.calc-in .zones{margin-top:34px}
+.hq-r{position:sticky;top:96px;padding-top:max(24px,calc(50vh - 330px))}
+.bon-wrap{filter:drop-shadow(0 22px 26px rgba(31,26,29,.16)) drop-shadow(0 2px 3px rgba(31,26,29,.08))}
+.slot{height:16px;background:var(--ink);border-radius:9px;position:relative;z-index:2;box-shadow:inset 0 -5px 0 #0d0a0c}
+.bon-roll{overflow:hidden;margin:-8px 12px 0;padding-bottom:4px}
+.bon{background:#FFFEFA;padding:26px 22px 34px;font-family:"Courier Prime","Courier New",monospace;font-size:14.5px;line-height:1.45;color:#2A2422;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;
+  animation:print 1.7s .25s cubic-bezier(.45,.05,.3,1) both;animation-play-state:paused}
+.go .bon,.go .stamp{animation-play-state:running}
+@keyframes print{from{transform:translateY(-101%)}to{transform:none}}
+.bon-h{text-align:center;display:flex;flex-direction:column;gap:1px;font-size:13px;color:#5d5450}
+.bon-h b{font-size:16px;letter-spacing:.14em;color:#2A2422}
+.bon-t{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding:8px 0;border-top:1.5px dashed #b9ada6;border-bottom:1.5px dashed #b9ada6;text-transform:uppercase;font-size:13px;letter-spacing:.06em}
+.sel{list-style:none;margin:10px 0 6px;min-height:52px;max-height:clamp(78px,calc(100vh - 560px),260px);overflow:auto;overscroll-behavior:auto}
+.sel li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.sel li span:last-child{white-space:nowrap}
+.sel li.pk{color:var(--sap);font-weight:700}
+.sel li.new{animation:ln .5s var(--ease) both}
+@keyframes ln{from{opacity:0;transform:translateY(-8px)}}
+.sel li.empty{color:#8E827C;font-style:italic}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:8px;border-top:1.5px dashed #b9ada6}
+.tot span{font-weight:700;letter-spacing:.08em}
+.tot b{font-size:30px;font-weight:700;white-space:nowrap}
+.save{min-height:21px;font-size:13.5px;color:var(--sap);text-align:right}
+.terms{list-style:none;margin:10px 0 0;padding:8px 0;border-top:1.5px dashed #b9ada6;border-bottom:1.5px dashed #b9ada6;font-size:13.5px}
+.terms li{display:flex;justify-content:space-between;gap:12px}
+.terms .v{font-weight:700;color:var(--sap);text-align:right}
+.bon-n{font-size:12px;color:#7a706b;margin-top:10px;line-height:1.4}
+.code{height:34px;margin:16px 10% 6px;background:repeating-linear-gradient(90deg,#2A2422 0 2px,#0000 2px 4px,#2A2422 4px 5px,#0000 5px 8px,#2A2422 8px 11px,#0000 11px 12px,#2A2422 12px 13px,#0000 13px 17px)}
+.bon-f{text-align:center;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase}
+.bon-btn{width:100%;justify-content:center;margin-top:16px}
+.bon{position:relative}
+.tot{position:relative}
+.stamp{position:absolute;left:64px;top:4px;font-style:normal;white-space:nowrap;transform:rotate(-9deg);border:2.5px solid var(--sap);color:var(--sap);border-radius:8px;padding:3px 10px;font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;mix-blend-mode:multiply;opacity:0;animation:stamp .45s 2.05s cubic-bezier(.3,1.6,.5,1) forwards;animation-play-state:paused;pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes stamp{from{opacity:0;transform:rotate(-9deg) scale(1.7)}to{opacity:.88;transform:rotate(-9deg) scale(1)}}
+@media (max-height:760px){.bon-n,.code{display:none}.bon{padding-top:20px}}
 
 /* why */
 .why{}
@@ -113,8 +142,6 @@ nav a{text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;t
 .steps .q{display:block;margin-top:8px;font-size:14.5px;font-style:italic;color:var(--rose)}
 
 /* calculator */
-.calc-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:40px;flex-wrap:wrap}
-.calc{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
 .zones{background:var(--card);border-radius:24px;padding:28px;border:1px solid var(--line)}
 .sex{display:inline-flex;background:var(--bg2);border-radius:999px;padding:4px;margin-bottom:24px}
 .sex button{padding:10px 22px;border-radius:999px;font-weight:500;font-size:15px;transition:background .25s,color .25s}
@@ -132,21 +159,6 @@ nav a{text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;t
 .z.on{border-color:var(--sap);background:var(--sapL)}
 @media (hover:hover){.z:hover{border-color:var(--sap);box-shadow:0 0 0 4px rgba(39,70,111,.09)}}
 .z:active{transform:scale(.98)}
-.sum{position:sticky;top:96px;background:var(--ink);color:#F2EBE5;border-radius:24px;padding:30px}
-.sum h3{font-size:26px;margin-bottom:6px}
-.sum .hint{font-size:14.5px;color:#BDB1AA}
-.sel{list-style:none;margin:20px 0;min-height:60px;font-size:15px;max-height:230px;overflow:auto}
-.sel li span:last-child{white-space:nowrap}
-.sel li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
-.sel li.pk{color:#9CC0EA}
-.sel li.empty{color:#8E827C;border:0;font-style:italic}
-.tot{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 4px}
-.tot span{font-size:14px;color:#BDB1AA}
-.tot b{font-family:var(--serif);font-size:48px;font-weight:500;line-height:1}
-.save{min-height:24px;font-size:14.5px;color:#9CC0EA;margin-bottom:18px}
-.sum .btn{width:100%;justify-content:center;background:#F2EBE5;color:var(--ink)}
-@media (hover:hover){.sum .btn:hover{background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.12)}}
-.sum .note{font-size:12.5px;color:#8E827C;margin-top:14px;line-height:1.45}
 .pkgs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
 .pkg{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;transition:border-color .2s,box-shadow .25s,transform .25s}
 @media (hover:hover){.pkg:hover{border-color:var(--sap);box-shadow:0 12px 30px -16px rgba(39,70,111,.45);transform:translateY(-2px)}}
@@ -253,11 +265,6 @@ nav a{text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;t
 .st-pics .b{border-radius:var(--r);overflow:hidden}
 .st-pics .b{margin-top:48px}.st-pics .b img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;transition:transform .8s var(--ease)}
 @media (hover:hover){.st-pics .b:hover img{transform:scale(1.05)}}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;transition:border-color .2s,transform .25s}
-@media (hover:hover){.kpi:hover{border-color:var(--sap);transform:translateY(-2px)}}
-.kpi b{font-family:var(--serif);font-size:34px;font-weight:500;display:block;line-height:1.1}
-.kpi span{font-size:14px;color:var(--ink2)}
 
 /* contact */
 .contact{}
@@ -291,9 +298,10 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
 .lbx button{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;background:#fff;font-size:22px}
 
 /* mobile total pill */
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');o.disconnect()}}),{threshold:.25}).observe(document.querySelector('.bon-roll'));
 const mt=document.getElementById('mtot');
 new IntersectionObserver(es=>es.forEach(e=>mt.classList.toggle('on',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'}).observe(document.getElementById('zgroups'));
-mt.onclick=()=>{const r=document.querySelector('.sum').getBoundingClientRect();scrollTo({top:r.top+scrollY-80,behavior:'smooth'})};
+mt.onclick=()=>{const r=document.getElementById('bon').getBoundingClientRect();scrollTo({top:r.top+scrollY-80,behavior:'smooth'})};
 /* reveal */
 .rv-in{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv-in.vis{opacity:1;transform:none}
@@ -315,11 +323,13 @@ mt.onclick=()=>{const r=document.querySelector('.sum').getBoundingClientRect();s
   body{font-size:16px}
   .wrap{padding:0 20px}
   section{padding:72px 0}
-  .hero{padding:28px 0 64px}
-  .hero-g,.why-g,.calc,.menu-g,.studio-g,.ct-g{grid-template-columns:1fr;gap:40px}
-  .hero-pic{max-width:520px;margin:0 auto;width:100%}
-  .c1{left:-6px}.c2{right:-6px}
-  .sum{position:relative;top:0}
+  .hero{padding:0 0 64px}
+  .hq{grid-template-columns:1fr;gap:34px}
+  .hq-l{display:contents}.hero-txt{order:1}.hq-r{order:2}.calc-in{order:3}
+  .hero-txt{min-height:0;padding:28px 0 0}
+  .hq-r{position:relative;top:0;padding-top:0;max-width:460px;width:100%;margin:0 auto}
+  .sel{max-height:none}
+  .why-g,.menu-g,.studio-g,.ct-g{grid-template-columns:1fr;gap:40px}
   .side{position:relative;top:0}
   .why-pic{aspect-ratio:4/3}
   .cards2{grid-template-columns:1fr}
@@ -330,7 +340,6 @@ mt.onclick=()=>{const r=document.querySelector('.sum').getBoundingClientRect();s
   .hd{height:66px}
   .mnav{inset:66px 0 auto 0}
   .logo b{font-size:18px}.logo small{font-size:8.5px;letter-spacing:.16em}
-  .hero-pic::before{inset:12px -10px -10px 12px}
   .hd-r{gap:8px}.lang button{padding:5px 9px}
   .hd .btn{display:none}
   .facts{grid-template-columns:1fr 1fr}
@@ -346,14 +355,13 @@ mt.onclick=()=>{const r=document.querySelector('.sum').getBoundingClientRect();s
   .strip figure{flex-basis:72%}
   .arr{display:none}
   .dots{display:flex}
-  .kpis{grid-template-columns:1fr 1fr 1fr}
-  .kpi{padding:14px}.kpi b{font-size:26px}
   .days{gap:4px}.day{font-size:12.5px;padding:10px 0}
-  .chip{font-size:12.5px;padding:9px 12px}.chip b{font-size:18px}
-  .c1{top:8%}
   .map{min-height:320px}
+  .tot b{font-size:25px}
+  .stamp{left:54px;top:5px;font-size:10.5px;padding:2px 7px;letter-spacing:.1em;border-width:2px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
+@media (max-width:360px){.stamp{left:50px;font-size:9px;padding:2px 5px}.tot b{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}.stamp{opacity:.88}}
 </style>
 </head>
 <body>
@@ -391,34 +399,65 @@ mt.onclick=()=>{const r=document.querySelector('.sum').getBoundingClientRect();s
 
 <main id="top">
 
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap hero-g">
-    <div>
-      <h1 data-l="de">Dauerhaft glatt.<em>Ohne Abo.</em></h1>
-      <h1 data-l="en">Smooth for good.<em>No subscription.</em></h1>
-      <p class="lead" data-l="de">Laser-Haarentfernung mit dem Diodenlaser Primelase und Saphir-Kühlung, dazu medizinische Kosmetik, Nägel und Wimpern. Jede Sitzung buchen Sie einzeln – wann Sie möchten.</p>
-      <p class="lead" data-l="en">Laser hair removal with the Primelase diode laser and sapphire cooling, plus medical skincare, nails and lashes. You book every session on its own – whenever you like.</p>
-      <div class="hero-btns">
-        <a class="btn btn-p" href="#laser"><span data-l="de">Zonen wählen, Preis sehen</span><span data-l="en">Pick zones, see the price</span> →</a>
-        <a class="btn btn-o" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><span data-l="de">Online buchen</span><span data-l="en">Book online</span></a>
+<!-- HERO + LASER: one receipt -->
+<section class="hero" id="laser">
+  <div class="wrap hq">
+    <div class="hq-l">
+      <div class="hero-txt">
+        <a class="rate" href="#stimmen"><span class="st">★★★★★</span> <b>5,0</b> <span data-l="de">· 28 Google-Bewertungen</span><span data-l="en">· 28 Google reviews</span></a>
+        <h1 data-l="de">Dauerhaft glatt.<em>Ohne Abo.</em></h1>
+        <h1 data-l="en">Smooth for good.<em>No subscription.</em></h1>
+        <p class="lead" data-l="de">Laser-Haarentfernung mit dem Primelase-Diodenlaser und Saphir-Kühlung. Sie bekommen eine Quittung, keinen Vertrag: jede Sitzung wird einzeln bezahlt, den nächsten Termin buchen Sie, wann Sie möchten.</p>
+        <p class="lead" data-l="en">Laser hair removal with the Primelase diode laser and sapphire cooling. You get a receipt, not a contract: every session is paid on its own, and you book the next one whenever you like.</p>
+        <div class="hero-btns">
+          <a class="btn btn-p" href="#zonen"><span data-l="de">Zonen wählen, Quittung sehen</span><span data-l="en">Pick zones, see the receipt</span> ↓</a>
+          <a class="btn btn-o" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><span data-l="de">Online buchen</span><span data-l="en">Book online</span></a>
+        </div>
+        <div class="facts">
+          <a href="tel:+41762957096"><small data-l="de">Anrufen</small><small data-l="en">Call</small><strong>076 295 70 96</strong></a>
+          <a href="https://maps.google.com/?q=Swiss+Deluxe+Beauty,+Langgasse+16,+9008+St.+Gallen" target="_blank" rel="noopener"><small>Studio</small><strong>Langgasse 16, 9008 St. Gallen</strong></a>
+          <a href="#kontakt" class="wide"><small data-l="de">Heute</small><small data-l="en">Today</small><strong id="today"></strong></a>
+        </div>
       </div>
-      <div class="facts">
-        <a href="tel:+41762957096"><small data-l="de">Anrufen</small><small data-l="en">Call</small><strong>076 295 70 96</strong></a>
-        <a href="https://maps.google.com/?q=Swiss+Deluxe+Beauty,+Langgasse+16,+9008+St.+Gallen" target="_blank" rel="noopener"><small data-l="de">Studio</small><small data-l="en">Studio</small><strong>Langgasse 16, 9008 St. Gallen</strong></a>
-        <a href="#kontakt" class="wide"><small data-l="de">Heute</small><small data-l="en">Today</small><strong id="today"></strong></a>
+      <div class="calc-in" id="zonen">
+        <h2 data-l="de">Ihre Zonen. <em>Ihre Quittung.</em></h2>
+        <h2 data-l="en">Your zones. <em>Your receipt.</em></h2>
+        <p class="lead" data-l="de" style="margin-top:14px">Tippen Sie an, was gelasert werden soll. Die Quittung rechnet mit und nimmt automatisch das günstigste Paket.</p>
+        <p class="lead" data-l="en" style="margin-top:14px">Tap the areas you want treated. The receipt adds up as you go and applies the best-value package automatically.</p>
+        <div class="zones">
+          <div class="sex"><button data-sex="w" class="on"><span data-l="de">Für Damen</span><span data-l="en">For women</span></button><button data-sex="m"><span data-l="de">Für Herren</span><span data-l="en">For men</span></button></div>
+          <div id="zgroups"></div>
+        </div>
+        <div class="pkgs" id="pkgs"></div>
       </div>
     </div>
-    <div class="hero-pic rv-in">
-      <div class="ph"><img src="img/raum.jpg" alt="Behandlungsraum mit weisser Rose" fetchpriority="high"></div>
-      <a class="chip c1" href="#stimmen"><span class="st">★★★★★</span><b>5,0</b><span data-l="de">28 Google-Bewertungen</span><span data-l="en">28 Google reviews</span></a>
-      <div class="chip c2"><b>Primelase</b><span data-l="de">Diodenlaser mit Saphir-Kühlung</span><span data-l="en">diode laser, sapphire cooling</span></div>
-      <div class="chip c3"><b data-l="de">Ohne Abo-Zwang</b><b data-l="en">No contract</b><span data-l="de">jede Sitzung einzeln</span><span data-l="en">every session separately</span></div>
-    </div>
+    <aside class="hq-r">
+      <div class="bon-wrap">
+        <div class="slot"></div>
+        <div class="bon-roll"><div class="bon" id="bon">
+          <div class="bon-h"><b>SWISS DELUXE BEAUTY</b><span>Langgasse 16 · 9008 St. Gallen</span><span id="bdate"></span></div>
+          <div class="bon-t"><span data-l="de">Laser · 1 Sitzung</span><span data-l="en">Laser · 1 session</span><span id="bsex"></span></div>
+          <ul class="sel" id="sel"></ul>
+          <div class="tot"><span data-l="de">TOTAL</span><span data-l="en">TOTAL</span><i class="stamp" aria-hidden="true"><span data-l="de">Ohne Abo</span><span data-l="en">No contract</span></i><b id="tot">CHF 0</b></div>
+          <div class="save" id="save"></div>
+          <ul class="terms">
+            <li><span data-l="de">Abo</span><span data-l="en">Subscription</span><b class="v" data-l="de">keins</b><b class="v" data-l="en">none</b></li>
+            <li><span data-l="de">Mindestlaufzeit</span><span data-l="en">Minimum term</span><b class="v" data-l="de">keine</b><b class="v" data-l="en">none</b></li>
+            <li><span data-l="de">Kündigungsfrist</span><span data-l="en">Notice period</span><b class="v" data-l="de">keine</b><b class="v" data-l="en">none</b></li>
+            <li><span data-l="de">Nächste Sitzung</span><span data-l="en">Next session</span><b class="v" data-l="de">wann Sie wollen</b><b class="v" data-l="en">whenever you like</b></li>
+          </ul>
+          <p class="bon-n" data-l="de">Preise pro Sitzung, wie in der Online-Buchung. Wie viele Sitzungen Sie brauchen, sagt Ihnen Victoria ehrlich nach der Hauttyp-Analyse.</p>
+          <p class="bon-n" data-l="en">Prices per session, as in the online booking. Victoria tells you honestly how many sessions you need after the skin type analysis.</p>
+          <div class="code" aria-hidden="true"></div>
+          <p class="bon-f" data-l="de">Danke &amp; bis bald</p><p class="bon-f" data-l="en">Thank you &amp; see you soon</p>
+        </div></div>
+      </div>
+      <a class="btn btn-p bon-btn" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><span data-l="de">Diese Zonen buchen</span><span data-l="en">Book these zones</span> →</a>
+    </aside>
   </div>
 </section>
 
-<!-- WHY / PROCESS -->
+<!-- SMALL PRINT -->
 <section class="why">
   <div class="wrap why-g">
     <div class="why-pic rv-in">
@@ -426,8 +465,8 @@ mt.onclick=()=>{const r=document.querySelector('.sum').getBoundingClientRect();s
       <div class="badge"><b data-l="de">Ausgezeichnet: ELLE Tools &amp; Treatments Awards 2025</b><b data-l="en">Award: ELLE Tools &amp; Treatments Awards 2025</b><span data-l="de">Primelase – bestes In-Office-Haarentfernungs-Treatment</span><span data-l="en">Primelase – best in-office hair removal treatment</span></div>
     </div>
     <div>
-      <h2 data-l="de">So läuft Ihre <em>Laser-Behandlung</em></h2>
-      <h2 data-l="en">How your <em>laser treatment</em> works</h2>
+      <h2 data-l="de">Das Kleingedruckte, <em>gross geschrieben</em></h2>
+      <h2 data-l="en">The small print, <em>in large type</em></h2>
       <ol class="steps">
         <li><div><h3 data-l="de">Beratung &amp; Hauttyp-Analyse</h3><h3 data-l="en">Consultation &amp; skin type analysis</h3>
           <p data-l="de">Victoria bestimmt Ihren Hauttyp, erklärt Ablauf, Risiken und Nebenwirkungen – bevor der Laser überhaupt startet.</p>
@@ -447,37 +486,6 @@ mt.onclick=()=>{const r=document.querySelector('.sum').getBoundingClientRect();s
           <p data-l="en">No subscription, no contract: you book the next appointment when you want – up to the maintenance phase.</p></div></li>
       </ol>
     </div>
-  </div>
-</section>
-
-<!-- LASER CALCULATOR -->
-<section id="laser">
-  <div class="wrap">
-    <div class="calc-head">
-      <div>
-        <h2 data-l="de">Ihre Zonen. <em>Ihr Preis.</em></h2>
-        <h2 data-l="en">Your zones. <em>Your price.</em></h2>
-        <p class="lead" data-l="de" style="margin-top:14px">Tippen Sie an, was gelasert werden soll. Der Rechner nimmt automatisch das günstigste Paket.</p>
-        <p class="lead" data-l="en" style="margin-top:14px">Tap the areas you want treated. The calculator automatically applies the best-value package.</p>
-      </div>
-    </div>
-    <div class="calc">
-      <div class="zones">
-        <div class="sex"><button data-sex="w" class="on"><span data-l="de">Für Damen</span><span data-l="en">For women</span></button><button data-sex="m"><span data-l="de">Für Herren</span><span data-l="en">For men</span></button></div>
-        <div id="zgroups"></div>
-      </div>
-      <aside class="sum">
-        <h3 data-l="de">Ihre Auswahl</h3><h3 data-l="en">Your selection</h3>
-        <p class="hint" data-l="de">Preis pro Sitzung</p><p class="hint" data-l="en">Price per session</p>
-        <ul class="sel" id="sel"></ul>
-        <div class="tot"><span data-l="de">Total</span><span data-l="en">Total</span><b id="tot">CHF 0</b></div>
-        <div class="save" id="save"></div>
-        <a class="btn" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><span data-l="de">Diese Zonen buchen</span><span data-l="en">Book these zones</span> →</a>
-        <p class="note" data-l="de">Preise gemäss Online-Buchung. Wie viele Sitzungen Sie brauchen, sagt Ihnen Victoria nach der Hauttyp-Analyse.</p>
-        <p class="note" data-l="en">Prices as in the online booking. Victoria tells you how many sessions you need after the skin type analysis.</p>
-      </aside>
-    </div>
-    <div class="pkgs" id="pkgs"></div>
   </div>
 </section>
 
@@ -544,11 +552,6 @@ mt.onclick=()=>{const r=document.querySelector('.sum').getBoundingClientRect();s
       <h2 data-l="en">A bright studio, <em>one expert</em></h2>
       <p class="lead" style="margin-top:18px" data-l="de">Bei Swiss Deluxe Beauty behandelt Sie Victoria persönlich – mit über 15 Jahren Erfahrung und zertifizierter Fachkompetenz. Sie arbeitet mit Wirkstoffen von LAB 91, MCCM, Fillmed und Avenex und empfiehlt Ihnen nur die Pflege, die Ihre Haut wirklich braucht.</p>
       <p class="lead" style="margin-top:18px" data-l="en">At Swiss Deluxe Beauty, Victoria treats you personally – with more than 15 years of experience and certified expertise. She works with actives from LAB 91, MCCM, Fillmed and Avenex and only recommends the care your skin really needs.</p>
-      <div class="kpis">
-        <div class="kpi"><b>15+</b><span data-l="de">Jahre Erfahrung</span><span data-l="en">years of experience</span></div>
-        <div class="kpi"><b>5,0</b><span data-l="de">auf Google</span><span data-l="en">on Google</span></div>
-        <div class="kpi"><b>0</b><span data-l="de">Abo-Verträge</span><span data-l="en">subscriptions</span></div>
-      </div>
     </div>
     <div class="st-pics rv-in">
       <div class="a"><img src="img/produkte.jpg" alt="Wirkstoffe und Seren im Studio" loading="lazy"></div>
@@ -658,17 +661,23 @@ function sumAtoms(atoms,usePacks){ // cheapest cover of atoms
   if(usePacks===true){const r=[];let s=full;while(s){r.push(pr[s].o);s=pr[s].s}return{cost:dp[full],parts:r.reverse()}}
   return dp[full];
 }
+let prevKeys=[];
 function calc(){
+  const now=new Date(),p2=n=>String(n).padStart(2,'0');
+  document.getElementById('bdate').textContent=`${p2(now.getDate())}.${p2(now.getMonth()+1)}.${now.getFullYear()} · ${p2(now.getHours())}:${p2(now.getMinutes())}`;
+  document.getElementById('bsex').textContent=sex==='w'?t('Damen','Women'):t('Herren','Men');
   const items=allItems().filter(i=>chosen[sex].has(i.id));
   const atoms=items.flatMap(i=>i.c);
   const plain=items.reduce((a,i)=>a+i.p,0);
   const sel=document.getElementById('sel');
-  if(!items.length){sel.innerHTML=`<li class="empty">${t('Noch keine Zone gewählt','No zone selected yet')}</li>`;document.getElementById('tot').textContent=chf(0);document.getElementById('mtotv').textContent=chf(0);document.getElementById('save').textContent='';return}
+  if(!items.length){sel.innerHTML=`<li class="empty">${t('Noch keine Zone gewählt','No zone selected yet')}</li>`;document.getElementById('tot').textContent=chf(0);document.getElementById('mtotv').textContent=chf(0);document.getElementById('save').textContent='';prevKeys=[];return}
   const best=sumAtoms(atoms,true);
-  sel.innerHTML=best.parts.map(o=>`<li class="${o.pk?'pk':''}"><span>${o.pk?t(o.de,o.en)+' · '+t(o.dl,o.el):t(o.de,o.en)}</span><span>${chf(o.p)}</span></li>`).join('');
+  const keys=best.parts.map(o=>o.id);
+  sel.innerHTML=best.parts.map(o=>`<li class="${o.pk?'pk':''}${prevKeys.includes(o.id)?'':' new'}"><span>${o.pk?t(o.de,o.en)+' · '+t(o.dl,o.el):t(o.de,o.en)}</span><span>${chf(o.p)}</span></li>`).join('');
   document.getElementById('tot').textContent=chf(best.cost);document.getElementById('mtotv').textContent=chf(best.cost);
   const sv=plain-best.cost;
   document.getElementById('save').textContent=sv>0?t(`Mit Paket gespart: ${chf(sv)}`,`Saved with package: ${chf(sv)}`):'';
+  prevKeys=keys;
 }
 document.getElementById('zgroups').addEventListener('click',e=>{
   const b=e.target.closest('.z');if(!b)return;
@@ -826,9 +835,10 @@ document.getElementById('burger').onclick=()=>mn.classList.toggle('on');
 mn.addEventListener('click',e=>{if(e.target.closest('a'))mn.classList.remove('on')});
 
 /* mobile total pill */
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');o.disconnect()}}),{threshold:.25}).observe(document.querySelector('.bon-roll'));
 const mt=document.getElementById('mtot');
 new IntersectionObserver(es=>es.forEach(e=>mt.classList.toggle('on',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'}).observe(document.getElementById('zgroups'));
-mt.onclick=()=>{const r=document.querySelector('.sum').getBoundingClientRect();scrollTo({top:r.top+scrollY-80,behavior:'smooth'})};
+mt.onclick=()=>{const r=document.getElementById('bon').getBoundingClientRect();scrollTo({top:r.top+scrollY-80,behavior:'smooth'})};
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv-in').forEach(el=>io.observe(el));
