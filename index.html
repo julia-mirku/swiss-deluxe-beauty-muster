@@ -566,6 +566,13 @@ body::before{opacity:.55}
 @media (max-width:900px){.map{height:300px}}
 .ctl li:nth-child(6){order:4}.ctl li:nth-child(5){order:5;grid-column:1/-1}.ctl li:nth-child(4){order:6;grid-column:1/-1}
 @media (max-width:1180px){.ctl{grid-template-columns:1fr}.ctl li:nth-child(n){grid-column:auto}}
+/* rules round 05.12 evening: no numbers, narrow footer, salon photo under first screen */
+.steps li{grid-template-columns:1fr}
+.steps li::before{content:none;display:none}
+footer.ft{padding:12px 0}
+.ft .legal>span{min-height:32px}
+html[data-tex] .hero.tx::before,.hero.tx::before{background:url(img/raum.jpg) 78% 40%/cover no-repeat;opacity:.24;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 32%,transparent 58%);mask-image:linear-gradient(to bottom,#000 0,#000 32%,transparent 58%)}
+@media (max-width:640px){html[data-tex] .hero.tx::before,.hero.tx::before{opacity:.18}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("tex");document.documentElement.dataset.tex=/^[123]$/.test(t)?t:"1"})()</script>
