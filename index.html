@@ -9,7 +9,7 @@
 <meta name="description" content="Dauerhafte Haarreduktion mit dem Primelase-Laser, Microneedling, Gesichtsbehandlungen, Nägel und Wimpern in St. Gallen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Readex+Pro:wght@300;400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Readex+Pro:wght@300;400;500;600&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F2F5F8; --bg2:#E7EDF3; --card:#FFFEFD; --ink:#1F1A1D; --ink2:#5B5157; --line:#DED3CB;
@@ -28,7 +28,8 @@ a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus:not(:focus-visible){outline:none}
 :focus-visible{outline:2px solid var(--sap);outline-offset:3px;border-radius:6px}
-html[lang="de"] [data-l="en"], html[lang="en"] [data-l="de"]{display:none!important}
+html[lang="de"] [data-l="en"],html[lang="de"] [data-l="ru"],html[lang="en"] [data-l="de"],html[lang="en"] [data-l="ru"],html[lang="ru"] [data-l="de"],html[lang="ru"] [data-l="en"]{display:none!important}
+:root[lang="ru"]{--serif:"Playfair Display",Georgia,serif;--sans:"Manrope",system-ui,sans-serif}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em}
 h2{font-size:clamp(34px,4.4vw,56px)}
@@ -130,6 +131,7 @@ nav a{text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;t
 .noabo{font-size:12.5px;color:var(--ink2);margin-top:6px}
 .bon-btn{width:100%;justify-content:center}
 .nw{white-space:nowrap}
+.mu{font-style:normal}
 
 /* why */
 .why{}
@@ -170,7 +172,7 @@ nav a{text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;t
 .pkg small{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
 .pkg b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;margin:4px 0}
 .pkg p{font-size:14px;color:var(--ink2);line-height:1.4}
-.pkg s{color:#A2958D;font-size:14px}
+.pkg s{color:#A2958D;font-size:14px;white-space:nowrap}
 
 /* skin */
 .skin{}
@@ -189,6 +191,7 @@ nav a{text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;t
 .tc-b{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
 .tc-b small{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sap);font-weight:500}
 .tc-b h3{font-size:28px;margin:6px 0 8px}
+.cards2 .tc-b h3{font-size:clamp(21px,2.2vw,28px)}
 .tc-b p{font-size:15.5px;color:var(--ink2);margin-bottom:18px}
 .seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:2px;margin-top:auto}
 .seg button{flex:1 1 auto;font-size:12.5px;padding:8px 6px;white-space:nowrap;border-radius:9px;transition:background .2s,color .2s;line-height:1.25}
@@ -371,7 +374,8 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
   .logo b{font-size:18px}.logo small{font-size:8.5px;letter-spacing:.16em}
   .hd-r{gap:6px}.lang button{padding:5px 8px;font-size:12.5px}.hd{gap:10px}
   .ig,.burger{width:38px;height:38px}.ig svg{width:19px;height:19px}
-  .logo b{font-size:clamp(14.5px,4.5vw,18px)}.logo small{font-size:clamp(7px,2.1vw,8.5px)}
+  .logo b{font-size:clamp(13px,4vw,18px)}
+  .ig,.burger{width:36px;height:36px}.lang button{padding:5px 6px;font-size:12px}.logo small{font-size:clamp(7px,2.1vw,8.5px)}
   .hd .btn{display:none}
   .facts{grid-template-columns:1fr 1fr}
   .facts .wide{grid-column:span 2}
@@ -412,36 +416,36 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
 
 <div class="draft" id="draft">
   <span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</span>
-  <span data-l="en">Website draft by Julia &amp; Robin Mirku · preview only – some links and features are not active yet.</span>
+  <span data-l="en">Website draft by Julia &amp; Robin Mirku · preview only – some links and features are not active yet.</span><span data-l="ru">Черновик сайта от Julia &amp; Robin Mirku · только для просмотра – некоторые ссылки и функции пока не работают.</span>
 </div>
 
 <header id="hd">
   <div class="wrap hd">
-    <a class="logo" href="#top"><b>Swiss Deluxe <i>Beauty</i></b><small data-l="de">Laser &amp; Kosmetik</small><small data-l="en">Laser &amp; beauty</small></a>
+    <a class="logo" href="#top"><b>Swiss Deluxe <i>Beauty</i></b><small data-l="de">Laser &amp; Kosmetik</small><small data-l="en">Laser &amp; beauty</small><small data-l="ru">Лазер и косметология</small></a>
     <nav>
-      <a href="#laser">Laser</a>
-      <a href="#haut"><span data-l="de">Haut</span><span data-l="en">Skin</span></a>
-      <a href="#naegel"><span data-l="de">Nägel</span><span data-l="en">Nails</span></a>
-      <a href="#behandlungen"><span data-l="de">Gesicht &amp; mehr</span><span data-l="en">Face &amp; more</span></a>
-      <a href="#stimmen"><span data-l="de">Bewertungen</span><span data-l="en">Reviews</span></a>
-      <a href="#kontakt"><span data-l="de">Kontakt</span><span data-l="en">Contact</span></a>
+      <a href="#laser"><span data-l="de">Laser</span><span data-l="en">Laser</span><span data-l="ru">Лазер</span></a>
+      <a href="#haut"><span data-l="de">Haut</span><span data-l="en">Skin</span><span data-l="ru">Кожа</span></a>
+      <a href="#naegel"><span data-l="de">Nägel</span><span data-l="en">Nails</span><span data-l="ru">Ногти</span></a>
+      <a href="#behandlungen"><span data-l="de">Gesicht &amp; mehr</span><span data-l="en">Face &amp; more</span><span data-l="ru">Лицо и не только</span></a>
+      <a href="#stimmen"><span data-l="de">Bewertungen</span><span data-l="en">Reviews</span><span data-l="ru">Отзывы</span></a>
+      <a href="#kontakt"><span data-l="de">Kontakt</span><span data-l="en">Contact</span><span data-l="ru">Контакты</span></a>
     </nav>
     <div class="hd-r">
       <a class="ig" href="https://www.instagram.com/swissdeluxebeauty/" target="_blank" rel="noopener" aria-label="Instagram @swissdeluxebeauty" title="Instagram @swissdeluxebeauty"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg></a>
-      <div class="lang"><button data-set="de" class="on">DE</button><button data-set="en">EN</button></div>
-      <a class="btn btn-p" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><span data-l="de">Termin buchen</span><span data-l="en">Book now</span></a>
+      <div class="lang"><button data-set="de" class="on">DE</button><button data-set="en">EN</button><button data-set="ru">RU</button></div>
+      <a class="btn btn-p" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><span data-l="de">Termin buchen</span><span data-l="en">Book now</span><span data-l="ru">Записаться</span></a>
       <button class="burger" id="burger" aria-label="Menü"><span></span></button>
     </div>
   </div>
 </header>
 <div class="mnav" id="mnav">
-  <a href="#laser">Laser</a>
-  <a href="#haut"><span data-l="de">Haut</span><span data-l="en">Skin</span></a>
-  <a href="#naegel"><span data-l="de">Nägel</span><span data-l="en">Nails</span></a>
-      <a href="#behandlungen"><span data-l="de">Gesicht &amp; mehr</span><span data-l="en">Face &amp; more</span></a>
-  <a href="#stimmen"><span data-l="de">Bewertungen</span><span data-l="en">Reviews</span></a>
-  <a href="#kontakt"><span data-l="de">Kontakt</span><span data-l="en">Contact</span></a>
-  <a href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><span data-l="de">Termin buchen →</span><span data-l="en">Book now →</span></a>
+  <a href="#laser"><span data-l="de">Laser</span><span data-l="en">Laser</span><span data-l="ru">Лазер</span></a>
+  <a href="#haut"><span data-l="de">Haut</span><span data-l="en">Skin</span><span data-l="ru">Кожа</span></a>
+  <a href="#naegel"><span data-l="de">Nägel</span><span data-l="en">Nails</span><span data-l="ru">Ногти</span></a>
+      <a href="#behandlungen"><span data-l="de">Gesicht &amp; mehr</span><span data-l="en">Face &amp; more</span><span data-l="ru">Лицо и не только</span></a>
+  <a href="#stimmen"><span data-l="de">Bewertungen</span><span data-l="en">Reviews</span><span data-l="ru">Отзывы</span></a>
+  <a href="#kontakt"><span data-l="de">Kontakt</span><span data-l="en">Contact</span><span data-l="ru">Контакты</span></a>
+  <a href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><span data-l="de">Termin buchen →</span><span data-l="en">Book now →</span><span data-l="ru">Записаться →</span></a>
 </div>
 
 <main id="top">
@@ -451,26 +455,26 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
   <div class="wrap hq">
     <div class="hq-l">
       <div class="hero-txt">
-        <a class="rate" href="#stimmen"><span class="st">★★★★★</span> <b>5,0</b> <span data-l="de">auf Google</span><span data-l="en">on Google</span></a>
+        <a class="rate" href="#stimmen"><span class="st">★★★★★</span> <b>5,0</b> <span data-l="de">auf Google</span><span data-l="en">on Google</span><span data-l="ru">в Google</span></a>
         <h1 data-l="de">Glatte Haut.<em>Ohne Abo.</em></h1>
-        <h1 data-l="en">Smooth skin.<em>No subscription.</em></h1>
+        <h1 data-l="en">Smooth skin.<em>No subscription.</em></h1><h1 data-l="ru">Гладкая кожа.<em>Без абонемента.</em></h1>
         <p class="lead" data-l="de">Dauerhafte Haarreduktion mit dem Primelase-Diodenlaser und Saphir-Kühlung. Jede Sitzung wird einzeln bezahlt, den nächsten Termin buchen Sie, wann Sie möchten.</p>
-        <p class="lead" data-l="en">Long-term hair reduction with the Primelase diode laser and sapphire cooling. Every session is paid on its own, and you book the next one whenever you like.</p>
+        <p class="lead" data-l="en">Long-term hair reduction with the Primelase diode laser and sapphire cooling. Every session is paid on its own, and you book the next one whenever you like.</p><p class="lead" data-l="ru">Долговременное удаление волос диодным лазером Primelase с сапфировым охлаждением. Каждая процедура оплачивается отдельно, а следующую вы записываете, когда захотите.</p>
         <div class="hero-btns">
-          <a class="btn btn-p" href="#zonen"><span data-l="de">Alle Zonen &amp; Preise</span><span data-l="en">All zones &amp; prices</span> ↓</a>
-          <a class="btn btn-o" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><span data-l="de">Online buchen</span><span data-l="en">Book online</span></a>
+          <a class="btn btn-p" href="#zonen"><span data-l="de">Alle Zonen &amp; Preise</span><span data-l="en">All zones &amp; prices</span><span data-l="ru">Все зоны и цены</span> ↓</a>
+          <a class="btn btn-o" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><span data-l="de">Online buchen</span><span data-l="en">Book online</span><span data-l="ru">Записаться онлайн</span></a>
         </div>
         <div class="facts">
-          <a href="tel:+41762957096"><small data-l="de">Anrufen</small><small data-l="en">Call</small><strong>076 295 70 96</strong></a>
-          <a href="https://maps.google.com/?q=Swiss+Deluxe+Beauty,+Langgasse+16,+9008+St.+Gallen" target="_blank" rel="noopener"><small>Studio</small><strong><span class="nw">Langgasse 16,</span> <span class="nw">9008 St. Gallen</span></strong></a>
-          <a href="#kontakt" class="wide"><small data-l="de">Heute</small><small data-l="en">Today</small><strong id="today"></strong></a>
+          <a href="tel:+41762957096"><small data-l="de">Anrufen</small><small data-l="en">Call</small><small data-l="ru">Телефон</small><strong>076 295 70 96</strong></a>
+          <a href="https://maps.google.com/?q=Swiss+Deluxe+Beauty,+Langgasse+16,+9008+St.+Gallen" target="_blank" rel="noopener"><small><span data-l="de">Studio</span><span data-l="en">Studio</span><span data-l="ru">Студия</span></small><strong><span class="nw">Langgasse 16,</span> <span class="nw">9008 St. Gallen</span></strong></a>
+          <a href="#kontakt" class="wide"><small data-l="de">Heute</small><small data-l="en">Today</small><small data-l="ru">Сегодня</small><strong id="today"></strong></a>
         </div>
       </div>
       <div class="calc-in" id="zonen">
         <h2 data-l="de">Jede Zone <em>einzeln</em></h2>
-        <h2 data-l="en">Every zone <em>on its own</em></h2>
+        <h2 data-l="en">Every zone <em>on its own</em></h2><h2 data-l="ru">Каждая зона <em>отдельно</em></h2>
         <p class="lead" data-l="de" style="margin-top:14px">Die genaue Auswahl: Bikini komplett, Pofalte, Füsse und mehr. Der Preis rechnet mit und nimmt automatisch das günstigste Paket.</p>
-        <p class="lead" data-l="en" style="margin-top:14px">The detailed choice: full bikini, buttock crease, feet and more. The price adds up as you go and applies the best-value package automatically.</p>
+        <p class="lead" data-l="en" style="margin-top:14px">The detailed choice: full bikini, buttock crease, feet and more. The price adds up as you go and applies the best-value package automatically.</p><p class="lead" data-l="ru" style="margin-top:14px">Подробный выбор: глубокое бикини, межъягодичная зона, стопы и другое. Цена складывается по ходу выбора, а самый выгодный пакет подставляется автоматически.</p>
         <div class="zones">
           <div id="zgroups"></div>
         </div>
@@ -480,20 +484,21 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
     <aside class="hq-r">
       <div class="map-card" id="bon">
         <div class="map-top">
-          <div class="sex"><button data-sex="w" class="on"><span data-l="de">Damen</span><span data-l="en">Women</span></button><button data-sex="m"><span data-l="de">Herren</span><span data-l="en">Men</span></button></div>
+          <div class="sex"><button data-sex="w" class="on"><span data-l="de">Damen</span><span data-l="en">Women</span><span data-l="ru">Женщины</span></button><button data-sex="m"><span data-l="de">Herren</span><span data-l="en">Men</span><span data-l="ru">Мужчины</span></button></div>
           <span class="map-hint" data-l="de"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 21 5.5 5.5 0 0 1 6.6 18L4.3 13.8a1.4 1.4 0 0 1 2.3-1.5L9 15"/></svg><span class="h-click">Zone anklicken</span><span class="h-tap">Zone antippen</span></span><span class="map-hint" data-l="en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 21 5.5 5.5 0 0 1 6.6 18L4.3 13.8a1.4 1.4 0 0 1 2.3-1.5L9 15"/></svg><span class="h-click">Click a zone</span><span class="h-tap">Tap a zone</span></span>
+          <span class="map-hint" data-l="ru"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 21 5.5 5.5 0 0 1 6.6 18L4.3 13.8a1.4 1.4 0 0 1 2.3-1.5L9 15"/></svg><span class="h-click">Нажмите на зону</span><span class="h-tap">Коснитесь зоны</span></span>
         </div>
         <div class="map-body">
           <svg class="fig" id="fig" viewBox="0 0 200 430" role="group" aria-label="Zonen"></svg>
           <div class="map-sum">
-            <small data-l="de">Pro Sitzung</small><small data-l="en">Per session</small>
+            <small data-l="de">Pro Sitzung</small><small data-l="en">Per session</small><small data-l="ru">За процедуру</small>
             <b id="tot">CHF 0</b>
             <ul class="sel" id="sel"></ul>
             <div class="save" id="save"></div>
-            <p class="noabo" data-l="de"><span class="nw">Ohne Abo ·</span> <span class="nw">jede Sitzung einzeln</span></p><p class="noabo" data-l="en"><span class="nw">No subscription ·</span> <span class="nw">pay per session</span></p>
+            <p class="noabo" data-l="de"><span class="nw">Ohne Abo ·</span> <span class="nw">jede Sitzung einzeln</span></p><p class="noabo" data-l="en"><span class="nw">No subscription ·</span> <span class="nw">pay per session</span></p><p class="noabo" data-l="ru"><span class="nw">Без абонемента ·</span> <span class="nw">оплата за сеанс</span></p>
           </div>
         </div>
-        <a class="btn btn-p bon-btn" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><span data-l="de">Diese Zonen buchen</span><span data-l="en">Book these zones</span> →</a>
+        <a class="btn btn-p bon-btn" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><span data-l="de">Diese Zonen buchen</span><span data-l="en">Book these zones</span><span data-l="ru">Записаться на эти зоны</span> →</a>
       </div>
     </aside>
   </div>
@@ -507,24 +512,24 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
     </div>
     <div>
       <h2 data-l="de">Das Kleingedruckte, <em>gross geschrieben</em></h2>
-      <h2 data-l="en">The small print, <em>in large type</em></h2>
+      <h2 data-l="en">The small print, <em>in large type</em></h2><h2 data-l="ru">Мелкий шрифт, <em>крупными буквами</em></h2>
       <ol class="steps">
-        <li><div><h3 data-l="de"><span class="nw">Beratung &amp;</span> <span class="nw">Hauttyp-Analyse</span></h3><h3 data-l="en"><span class="nw">Consultation &amp;</span> <span class="nw">skin type analysis</span></h3>
+        <li><div><h3 data-l="de"><span class="nw">Beratung &amp;</span> <span class="nw">Hauttyp-Analyse</span></h3><h3 data-l="en"><span class="nw">Consultation &amp;</span> <span class="nw">skin type analysis</span></h3><h3 data-l="ru"><span class="nw">Консультация и</span> <span class="nw">анализ типа кожи</span></h3>
           <p data-l="de">Victoria bestimmt Ihren Hauttyp, erklärt Ablauf, Risiken und Nebenwirkungen – bevor der Laser überhaupt startet.</p>
-          <p data-l="en">Victoria determines your skin type and explains the process, risks and side effects – before the laser even starts.</p>
+          <p data-l="en">Victoria determines your skin type and explains the process, risks and side effects – before the laser even starts.</p><p data-l="ru">Виктория определяет ваш тип кожи, объясняет ход процедуры, риски и побочные эффекты – ещё до того, как включится лазер.</p>
           <span class="q" data-l="de">„Bei der Vorbesprechung wurde eine genaue Hauttypenbeurteilung durchgeführt.“ – Patrick B.</span>
-          <span class="q" data-l="en">“A precise skin type assessment was carried out at the first consultation.” – Patrick B.</span></div></li>
-        <li><div><h3 data-l="de">Sicher vorbereitet</h3><h3 data-l="en">Safely prepared</h3>
+          <span class="q" data-l="en">“A precise skin type assessment was carried out at the first consultation.” – Patrick B.</span><span class="q" data-l="ru">«Уже на первой консультации точно определили мой тип кожи.» – Patrick B.</span></div></li>
+        <li><div><h3 data-l="de">Sicher vorbereitet</h3><h3 data-l="en">Safely prepared</h3><h3 data-l="ru">Безопасная подготовка</h3>
           <p data-l="de">Schutzbrille, markierte Muttermale, saubere Abläufe. Während der Behandlung fragt Victoria immer wieder nach, wie es Ihnen geht.</p>
-          <p data-l="en">Protective goggles, marked moles, clean routines. During the treatment Victoria keeps checking how you feel.</p></div></li>
-        <li><div><h3 data-l="de">Nahezu schmerzfrei</h3><h3 data-l="en">Almost painless</h3>
+          <p data-l="en">Protective goggles, marked moles, clean routines. During the treatment Victoria keeps checking how you feel.</p><p data-l="ru">Защитные очки, отмеченные родинки, чистота и порядок. Во время процедуры Виктория постоянно спрашивает, как вы себя чувствуете.</p></div></li>
+        <li><div><h3 data-l="de">Nahezu schmerzfrei</h3><h3 data-l="en">Almost painless</h3><h3 data-l="ru">Почти без боли</h3>
           <p data-l="de">Der Primelase-Diodenlaser kühlt die Haut während der Behandlung mit einem Saphir-Fenster.</p>
-          <p data-l="en">The Primelase diode laser cools the skin through a sapphire window during the treatment.</p>
+          <p data-l="en">The Primelase diode laser cools the skin through a sapphire window during the treatment.</p><p data-l="ru">Диодный лазер Primelase во время процедуры охлаждает кожу через сапфировое окно.</p>
           <span class="q" data-l="de">„Ich hatte schon beim ersten Mal lasern fast alle Haare wegbekommen!“ – Vivien G.</span>
-          <span class="q" data-l="en">“After the very first session almost all the hair was gone!” – Vivien G.</span></div></li>
-        <li><div><h3 data-l="de">Sie entscheiden</h3><h3 data-l="en">You decide</h3>
+          <span class="q" data-l="en">“After the very first session almost all the hair was gone!” – Vivien G.</span><span class="q" data-l="ru">«Уже после первой процедуры почти все волосы ушли!» – Vivien G.</span></div></li>
+        <li><div><h3 data-l="de">Sie entscheiden</h3><h3 data-l="en">You decide</h3><h3 data-l="ru">Решаете вы</h3>
           <p data-l="de">Den nächsten Termin buchen Sie, wann Sie wollen. Wie viele Sitzungen sinnvoll sind, bespricht Victoria offen mit Ihnen.</p>
-          <p data-l="en">You book the next appointment whenever you like. Victoria talks openly with you about how many sessions make sense.</p></div></li>
+          <p data-l="en">You book the next appointment whenever you like. Victoria talks openly with you about how many sessions make sense.</p><p data-l="ru">Следующую процедуру вы записываете, когда захотите. Виктория честно скажет, сколько сеансов имеет смысл.</p></div></li>
       </ol>
     </div>
   </div>
@@ -534,11 +539,11 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
 <section class="skin" id="haut">
   <div class="wrap">
     <h2 data-l="de">Microneedling, <em>drei Stufen</em></h2>
-    <h2 data-l="en">Microneedling, <em>three levels</em></h2>
+    <h2 data-l="en">Microneedling, <em>three levels</em></h2><h2 data-l="ru">Микронидлинг, <em>три ступени</em></h2>
     <p class="lead" data-l="de" style="margin-top:14px">Wählen Sie die Zone – der Preis passt sich an.</p>
-    <p class="lead" data-l="en" style="margin-top:14px">Choose the area – the price adjusts.</p>
+    <p class="lead" data-l="en" style="margin-top:14px">Choose the area – the price adjusts.</p><p class="lead" data-l="ru" style="margin-top:14px">Выберите зону – цена пересчитается.</p>
     <div class="cards3" id="mn"></div>
-    <h3 class="subh" data-l="de">Peelings</h3><h3 class="subh" data-l="en">Peels</h3>
+    <h3 class="subh" data-l="de">Peelings</h3><h3 class="subh" data-l="en">Peels</h3><h3 class="subh" data-l="ru">Пилинги</h3>
     <div class="cards2" id="peel"></div>
   </div>
 </section>
@@ -547,34 +552,34 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
 <section class="nails tx" id="naegel">
   <div class="wrap">
     <h2 data-l="de">Nägel, die <em>lange halten</em></h2>
-    <h2 data-l="en">Nails that <em>last</em></h2>
+    <h2 data-l="en">Nails that <em>last</em></h2><h2 data-l="ru">Ногти, которые <em>долго держатся</em></h2>
     <p class="lead" data-l="de" style="margin-top:14px">Gel, Verlängerung, Naturnagelverstärkung und Maniküre – Termine bis 20 Uhr.</p>
-    <p class="lead" data-l="en" style="margin-top:14px">Gel, extensions, natural nail strengthening and manicures – appointments until 8 pm.</p>
+    <p class="lead" data-l="en" style="margin-top:14px">Gel, extensions, natural nail strengthening and manicures – appointments until 8 pm.</p><p class="lead" data-l="ru" style="margin-top:14px">Гель, наращивание, укрепление натуральных ногтей и маникюр – запись до 20:00.</p>
     <div class="nl-g">
       <div class="nl-l">
         <div class="qcard nl-q">
           <p data-l="de">„Meine Nägel sehen nicht nur immer sehr gepflegt und schön aus, sondern halten auch aussergewöhnlich lange.“</p>
-          <p data-l="en">“My nails don’t just always look well cared for and beautiful – they also last exceptionally long.”</p>
-          <span>Cana C. · Google<span data-l="en"> · translated from German</span></span>
+          <p data-l="en">“My nails don’t just always look well cared for and beautiful – they also last exceptionally long.”</p><p data-l="ru">«Мои ногти всегда выглядят ухоженно и красиво, а держатся необычайно долго.»</p>
+          <span>Cana C. · Google<span data-l="en"> · translated from German</span><span data-l="ru"> · перевод с немецкого</span></span>
         </div>
         <ul class="plist nl-p">
-          <li><span data-l="de">Express-Maniküre</span><span data-l="en">Express manicure</span><small>30 Min.</small><b>CHF 25</b></li>
-          <li><span data-l="de">Professional Maniküre</span><span data-l="en">Professional manicure</span><small>60 Min.</small><b>CHF 50</b></li>
-          <li><span data-l="de">Gelmodellage auffüllen</span><span data-l="en">Gel refill</span><small>120 Min.</small><b>CHF 80</b></li>
-          <li><span data-l="de">Nagelverlängerung Neuset</span><span data-l="en">Nail extensions, new set</span><small>120 Min.</small><b>CHF 90</b></li>
+          <li><span data-l="de">Express-Maniküre</span><span data-l="en">Express manicure</span><span data-l="ru">Экспресс-маникюр</span><small>30 <i class="mu">Min.</i></small><b>CHF 25</b></li>
+          <li><span data-l="de">Professional Maniküre</span><span data-l="en">Professional manicure</span><span data-l="ru">Профессиональный маникюр</span><small>60 <i class="mu">Min.</i></small><b>CHF 50</b></li>
+          <li><span data-l="de">Gelmodellage auffüllen</span><span data-l="en">Gel refill</span><span data-l="ru">Коррекция гелем</span><small>120 <i class="mu">Min.</i></small><b>CHF 80</b></li>
+          <li><span data-l="de">Nagelverlängerung Neuset</span><span data-l="en">Nail extensions, new set</span><span data-l="ru">Наращивание, новый комплект</span><small>120 <i class="mu">Min.</i></small><b>CHF 90</b></li>
         </ul>
         <div class="nl-b">
-          <a class="btn btn-p" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><span data-l="de">Nagel-Termin buchen</span><span data-l="en">Book a nail appointment</span> →</a>
-          <a class="btn btn-o" href="#behandlungen" data-tabgo="naegel"><span data-l="de">Alle 6 Nagel-Preise</span><span data-l="en">All 6 nail prices</span></a>
+          <a class="btn btn-p" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><span data-l="de">Nagel-Termin buchen</span><span data-l="en">Book a nail appointment</span><span data-l="ru">Записаться на ногти</span> →</a>
+          <a class="btn btn-o" href="#behandlungen" data-tabgo="naegel"><span data-l="de">Alle 6 Nagel-Preise</span><span data-l="en">All 6 nail prices</span><span data-l="ru">Все 6 цен на ногти</span></a>
         </div>
       </div>
       <div class="strip-w" id="nailstrip">
       <button class="arr l" aria-label="zurück">←</button>
       <div class="strip">
-        <figure><img src="img/naegel_white_gold.jpg" alt="Weisse Gelnägel mit Blattgold" loading="lazy"><figcaption data-l="de">Gel mit Blattgold</figcaption><figcaption data-l="en">Gel with gold leaf</figcaption></figure>
-        <figure><img src="img/naegel_purple.jpg" alt="Gelnägel in Violett" loading="lazy"><figcaption data-l="de">Violett-Verlauf</figcaption><figcaption data-l="en">Purple ombré</figcaption></figure>
-        <figure><img src="img/naegel_magnolie.jpg" alt="Nägel schwarz-nude mit Gold" loading="lazy"><figcaption data-l="de">Schwarz &amp; Nude</figcaption><figcaption data-l="en">Black &amp; nude</figcaption></figure>
-        <figure><img src="img/naegel_french.jpg" alt="Babyboomer-Nägel mit Steinchen" loading="lazy"><figcaption data-l="de">Babyboomer</figcaption><figcaption data-l="en">Babyboomer</figcaption></figure>
+        <figure><img src="img/naegel_white_gold.jpg" alt="Weisse Gelnägel mit Blattgold" loading="lazy"><figcaption data-l="de">Gel mit Blattgold</figcaption><figcaption data-l="en">Gel with gold leaf</figcaption><figcaption data-l="ru">Гель с поталью</figcaption></figure>
+        <figure><img src="img/naegel_purple.jpg" alt="Gelnägel in Violett" loading="lazy"><figcaption data-l="de">Violett-Verlauf</figcaption><figcaption data-l="en">Purple ombré</figcaption><figcaption data-l="ru">Фиолетовый омбре</figcaption></figure>
+        <figure><img src="img/naegel_magnolie.jpg" alt="Nägel schwarz-nude mit Gold" loading="lazy"><figcaption data-l="de">Schwarz &amp; Nude</figcaption><figcaption data-l="en">Black &amp; nude</figcaption><figcaption data-l="ru">Чёрный и нюд</figcaption></figure>
+        <figure><img src="img/naegel_french.jpg" alt="Babyboomer-Nägel mit Steinchen" loading="lazy"><figcaption data-l="de">Babyboomer</figcaption><figcaption data-l="en">Babyboomer</figcaption><figcaption data-l="ru">Беби-бумер</figcaption></figure>
       </div>
       <button class="arr r" aria-label="weiter">→</button>
       <div class="dots"></div>
@@ -587,7 +592,7 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
 <section id="behandlungen">
   <div class="wrap">
     <h2 data-l="de">Gesicht, Nägel, <em>Wimpern</em> &amp; mehr</h2>
-    <h2 data-l="en">Face, nails, <em>lashes</em> &amp; more</h2>
+    <h2 data-l="en">Face, nails, <em>lashes</em> &amp; more</h2><h2 data-l="ru">Лицо, ногти, <em>ресницы</em> и не только</h2>
     <div class="tabs" id="tabs"></div>
     <div class="menu-g">
       <ul class="plist" id="plist"></ul>
@@ -602,9 +607,9 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
     <div class="rev-top">
       <div>
         <h2 data-l="de">Stimmen aus <em>dem Studio</em></h2>
-        <h2 data-l="en">What clients <em>say</em></h2>
+        <h2 data-l="en">What clients <em>say</em></h2><h2 data-l="ru">Что говорят <em>клиенты</em></h2>
       </div>
-      <a class="score" href="https://www.google.com/maps/search/?api=1&query=Swiss+Deluxe+Beauty+Langgasse+16+St.+Gallen" target="_blank" rel="noopener"><b>5,0</b><div><span class="st">★★★★★</span><small data-l="de">Bewertung auf Google</small><small data-l="en">rating on Google</small></div></a>
+      <a class="score" href="https://www.google.com/maps/search/?api=1&query=Swiss+Deluxe+Beauty+Langgasse+16+St.+Gallen" target="_blank" rel="noopener"><b>5,0</b><div><span class="st">★★★★★</span><small data-l="de">Bewertung auf Google</small><small data-l="en">rating on Google</small><small data-l="ru">оценка в Google</small></div></a>
     </div>
     <div class="rv" id="rv">
       <button class="arr l" aria-label="zurück">←</button>
@@ -620,9 +625,9 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
   <div class="wrap studio-g">
     <div>
       <h2 data-l="de">Ein helles Studio, <em>eine Expertin</em></h2>
-      <h2 data-l="en">A bright studio, <em>one expert</em></h2>
+      <h2 data-l="en">A bright studio, <em>one expert</em></h2><h2 data-l="ru">Светлая студия, <em>один мастер</em></h2>
       <p class="lead" style="margin-top:18px" data-l="de">Bei Swiss Deluxe Beauty behandelt Sie Victoria persönlich – mit über 15 Jahren Erfahrung und zertifizierter Fachkompetenz. Sie arbeitet mit Wirkstoffen von LAB 91, MCCM, Fillmed und Avenex und empfiehlt Ihnen nur die Pflege, die Ihre Haut wirklich braucht.</p>
-      <p class="lead" style="margin-top:18px" data-l="en">At Swiss Deluxe Beauty, Victoria treats you personally – with more than 15 years of experience and certified expertise. She works with actives from LAB 91, MCCM, Fillmed and Avenex and only recommends the care your skin really needs.</p>
+      <p class="lead" style="margin-top:18px" data-l="en">At Swiss Deluxe Beauty, Victoria treats you personally – with more than 15 years of experience and certified expertise. She works with actives from LAB 91, MCCM, Fillmed and Avenex and only recommends the care your skin really needs.</p><p class="lead" style="margin-top:18px" data-l="ru">В Swiss Deluxe Beauty Виктория работает с вами лично – у неё более 15 лет опыта и сертифицированная квалификация. Она использует активные вещества LAB 91, MCCM, Fillmed и Avenex и советует только тот уход, который действительно нужен вашей коже.</p>
     </div>
     <div class="st-pics rv-in">
       <div class="a"><img src="img/produkte.jpg" alt="Wirkstoffe und Seren im Studio" loading="lazy"></div>
@@ -636,14 +641,14 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
   <div class="wrap ct-g">
     <div>
       <h2 data-l="de">Termin <em>vereinbaren</em></h2>
-      <h2 data-l="en">Book an <em>appointment</em></h2>
+      <h2 data-l="en">Book an <em>appointment</em></h2><h2 data-l="ru">Записаться <em>на приём</em></h2>
       <div class="days" id="days"></div>
       <div class="dayinfo" id="dayinfo"></div>
       <ul class="ctl">
-        <li><a href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><small data-l="de">Online buchen</small><small data-l="en">Book online</small><span data-l="de">Freie Termine sofort sehen</span><span data-l="en">See free slots instantly</span></span></a></li>
-        <li><a href="tel:+41762957096"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small data-l="de">Telefon</small><small data-l="en">Phone</small>076 295 70 96</span></a></li>
+        <li><a href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><small data-l="de">Online buchen</small><small data-l="en">Book online</small><small data-l="ru">Записаться онлайн</small><span data-l="de">Freie Termine sofort sehen</span><span data-l="en">See free slots instantly</span><span data-l="ru">Свободное время сразу на экране</span></span></a></li>
+        <li><a href="tel:+41762957096"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small data-l="de">Telefon</small><small data-l="en">Phone</small><small data-l="ru">Телефон</small>076 295 70 96</span></a></li>
         <li><a href="mailto:swissdeluxebeauty@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>E-Mail</small>swissdeluxebeauty@gmail.com</span></a></li>
-        <li><a href="https://maps.google.com/?q=Swiss+Deluxe+Beauty,+Langgasse+16,+9008+St.+Gallen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><small data-l="de">Studio</small><small data-l="en">Studio</small>Langgasse 16, 9008 St. Gallen</span></a></li>
+        <li><a href="https://maps.google.com/?q=Swiss+Deluxe+Beauty,+Langgasse+16,+9008+St.+Gallen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><small data-l="de">Studio</small><small data-l="en">Studio</small><small data-l="ru">Студия</small>Langgasse 16, 9008 St. Gallen</span></a></li>
         <li><a href="https://www.instagram.com/swissdeluxebeauty/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg><span><small>Instagram</small>@swissdeluxebeauty</span></a></li>
       </ul>
     </div>
@@ -662,7 +667,7 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
 <text class="sn sn-main"><textPath href="#sl0" startOffset="50%" text-anchor="middle">Langgasse</textPath></text><text class="sn"><textPath href="#sl1" startOffset="50%" text-anchor="middle">Aeplistrasse</textPath></text><text class="sn"><textPath href="#sl2" startOffset="50%" text-anchor="middle">Gerhaldenstrasse</textPath></text><text class="sn"><textPath href="#sl3" startOffset="50%" text-anchor="middle">Dianastrasse</textPath></text><text class="sn"><textPath href="#sl4" startOffset="50%" text-anchor="middle">Heinestrasse</textPath></text><text class="sn"><textPath href="#sl5" startOffset="50%" text-anchor="middle">Bachstrasse</textPath></text><text class="sn"><textPath href="#sl6" startOffset="50%" text-anchor="middle">Farbgutstrasse</textPath></text><text class="sn"><textPath href="#sl7" startOffset="50%" text-anchor="middle">Segantinistrasse</textPath></text><text class="sn"><textPath href="#sl8" startOffset="50%" text-anchor="middle">Lessingstrasse</textPath></text>
 </svg>
       <span class="pin"><span class="pin-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h5.5a2 2 0 0 1 2 2V11H8a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M5 11h12.5a1.5 1.5 0 0 1 1.5 1.5V14H6.5A1.5 1.5 0 0 1 5 12.5Z"/><path d="M12 14v5M8 20.5h8"/></svg></span><span class="pin-card"><b>Swiss Deluxe Beauty</b><small>Langgasse 16 · 9008 St. Gallen</small></span></span>
-      <span class="map-open"><span data-l="de">In Google Maps öffnen</span><span data-l="en">Open in Google Maps</span> ↗</span>
+      <span class="map-open"><span data-l="de">In Google Maps öffnen</span><span data-l="en">Open in Google Maps</span><span data-l="ru">Открыть в Google Maps</span> ↗</span>
       <small class="osm-c">© OpenStreetMap</small>
     </a>
   </div>
@@ -672,18 +677,20 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
 <footer class="ft">
   <div class="wrap">
     <span>© 2026 Swiss Deluxe Beauty GmbH</span>
-    <span class="legal"><span>Impressum</span><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span></span>
+    <span class="legal"><span data-l="de">Impressum</span><span data-l="en">Impressum</span><span data-l="ru">Выходные данные</span><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span><span data-l="ru">Конфиденциальность</span></span>
   </div>
 </footer>
 
-<button class="mtot" id="mtot"><span data-l="de">Ihre Auswahl</span><span data-l="en">Your selection</span> <b id="mtotv">CHF 0</b> ↓</button>
+<button class="mtot" id="mtot"><span data-l="de">Ihre Auswahl</span><span data-l="en">Your selection</span><span data-l="ru">Ваш выбор</span> <b id="mtotv">CHF 0</b> ↓</button>
 <div class="lbx" id="lbx"><button aria-label="schliessen">✕</button><img alt=""></div>
 
 <script>
 (function(){
 const BOOK="https://swissbeauty.simplybook.it/v2/";
-let L=(new URLSearchParams(location.search).get('lang')==='en')?'en':'de';
-const t=(de,en)=>L==='en'?en:de;
+let L=(q=>q==='en'||q==='ru'?q:'de')(new URLSearchParams(location.search).get('lang'));
+const RU={"Lash Lifting":"Ламинирование ресниц","Laser":"Лазер","Face & upper body": "Лицо и верх тела", "Face": "Лицо", "Underarms": "Подмышки", "Arms": "Руки", "Stomach": "Живот", "Feet & toes, hands & fingers": "Стопы и пальцы ног, кисти и пальцы рук", "Bikini & bottom": "Бикини и ягодицы", "Bikini line": "Линия бикини", "Full bikini (intimate)": "Глубокое бикини", "Full bikini incl. buttock crease": "Глубокое бикини с межъягодичной зоной", "Buttocks": "Ягодицы", "Legs": "Ноги", "Lower legs": "Голени", "Upper legs": "Бёдра", "Full legs": "Ноги полностью", "Full legs incl. feet & toes": "Ноги полностью со стопами и пальцами", "Package 1": "Пакет 1", "Package 2": "Пакет 2", "Package 3": "Пакет 3", "Face & neck": "Лицо и шея", "Contours / face": "Контуры / лицо", "Neck (front)": "Шея (спереди)", "Nape": "Затылок", "Upper body": "Верх тела", "Back and nape": "Спина и затылок", "Chest and stomach": "Грудь и живот", "Intimate, bottom & legs": "Интимная зона, ягодицы и ноги", "Bikini": "Бикини", "Full intimate": "Интимная зона полностью", "Buttocks incl. crease": "Ягодицы с межъягодичной зоной", "For a fresh, well-hydrated look.": "Для свежей, хорошо увлажнённой кожи.", "Nourishing active cocktails by MCCM.": "Питательные коктейли активных веществ от MCCM.", "The top level, with the studio’s most premium actives.": "Высшая ступень: самые ценные активные вещества студии.", "For blemish-prone skin and an uneven look.": "Для проблемной кожи и неровного тона.", "Cares for the skin for a clearer, more even look.": "Ухаживает за кожей: она становится чище и ровнее.", "Facials": "Уход за лицом", "Brows & lashes": "Брови и ресницы", "Nails": "Ногти", "Pedicure": "Педикюр", "Waxing": "Восковая эпиляция", "Massage & scalp": "Массаж и кожа головы", "I have been to Victoria five times for laser treatment. The laser is incredibly good – after five treatments I am now only in the maintenance phase. … <strong>You are not obliged to anything and there is no pressure to sign up for a subscription.</strong>": "Я была у Виктории на лазере уже пять раз. Лазер невероятно хороший – после пяти процедур у меня осталась только поддерживающая фаза. … <strong>Ни к чему не обязывают, и никто не навязывает абонемент.</strong>", "My eyebrows were done beautifully – the shape turned out exactly as I imagined. <strong>What I liked most was that she took her time</strong> and asked me in between whether I liked the shape.": "Брови сделали прекрасно – форма получилась точно такой, как я хотела. <strong>Больше всего понравилось, что она не торопилась</strong> и по ходу спрашивала, нравится ли мне форма.", "I was interested in hair removal on my back, chest and stomach. The treatments were very pleasant and <strong>with every precaution, such as goggles, marking of moles and much more.</strong>": "Меня интересовало удаление волос на спине, груди и животе. Процедуры были очень приятными и <strong>со всеми мерами предосторожности: защитные очки, отметка родинок и многое другое.</strong>", "I did my lash lifting here and it was such a professional experience. We talked about my hair type and my specific wishes for the look. <strong>My lashes look amazing – I received many compliments!</strong>": "Делала здесь ламинирование ресниц – очень профессионально. Мы обсудили тип моих волос и то, какой результат я хочу. <strong>Ресницы выглядят потрясающе – мне сделали много комплиментов!</strong>", "I have had gel nails done several times; she works very precisely and hygienically. … The result is amazing: <strong>after the very first laser session almost all the hair was gone!</strong>": "Я несколько раз делала гелевые ногти – она работает очень аккуратно и гигиенично. … Результат – просто супер: <strong>уже после первой лазерной процедуры почти все волосы ушли!</strong>", "She looked at my face, identified problem areas, explained everything and gave me excellent advice. <strong>The studio is bright, friendly and professionally furnished.</strong>": "Она осмотрела моё лицо, нашла проблемные зоны, всё объяснила и отлично проконсультировала. <strong>Студия светлая, приветливая и профессионально оборудована.</strong>", "My nails always look neat and beautiful and also last exceptionally long. <strong>With the laser treatment, too, I saw visible results after just a few sessions.</strong>": "Мои ногти всегда выглядят ухоженно и красиво, а держатся необычайно долго. <strong>И с лазером результат был заметен уже после нескольких процедур.</strong>", "I was thrilled from start to finish, everything was explained perfectly and I was asked again and again how I was doing. <strong>A true professional among beauticians!</strong>": "Я в восторге от начала до конца: всё отлично объяснили и постоянно спрашивали, как я себя чувствую. <strong>Настоящий профи среди косметологов!</strong>", "Intimate + underarms": "Интимная зона + подмышки", "Underarms, bikini line, lower legs": "Подмышки, линия бикини, голени", "Underarms, intimate, lower legs": "Подмышки, интимная зона, голени", "Brows": "Брови", "Laser for men": "Лазер для мужчин", "Nails & laser": "Ногти и лазер", "Facial": "Лицо", "Treatment": "Процедура", "Level 1": "Ступень 1", "Level 2": "Ступень 2", "Level 3": "Ступень 3", "Clarifying peel": "Очищающий пилинг", "Strengthening peel": "Укрепляющий пилинг", "Classic facial": "Классический уход за лицом", "Hyaluronic booster facial": "Уход с гиалуроновым бустером", "Aqua Glow ultrasound facial": "Ультразвуковой уход Aqua Glow", "Detox facial": "Детокс-уход за лицом", "Vitamin ReGen intensive": "Витаминный уход ReGen интенсив", "Chemical peel: face": "Химический пилинг: лицо", "Chemical peel: face + neck + décolleté": "Химический пилинг: лицо + шея + декольте", "Facial for blemish-prone teen skin": "Уход для проблемной кожи подростков", "Lash lift incl. keratin booster vitamin treatment": "Ламинирование ресниц с кератиновым бустером", "Brow styling & lash tint incl. keratin booster": "Оформление бровей и окрашивание ресниц с кератином", "Lash tint incl. keratin booster vitamin treatment": "Окрашивание ресниц с кератиновым бустером", "Express manicure": "Экспресс-маникюр", "Professional manicure": "Профессиональный маникюр", "Natural nail strengthening incl. manicure": "Укрепление натуральных ногтей с маникюром", "Nail extensions, new set": "Наращивание ногтей, новый комплект", "Gel refill": "Коррекция гелем", "Gel removal": "Снятие геля", "Premium pedicure incl. sea salt & rose oil bath": "Премиум-педикюр с ванночкой с морской солью и розовым маслом", "Premium pedicure incl. GelColor": "Премиум-педикюр с покрытием GelColor", "Express pedicure incl. GelColor": "Экспресс-педикюр с покрытием GelColor", "Women: upper lip & chin": "Женщины: верхняя губа и подбородок", "Women: face incl. brow shaping & tint": "Женщины: лицо с коррекцией и окрашиванием бровей", "Women: underarms": "Женщины: подмышки", "Women: full arms": "Женщины: руки полностью", "Women: bikini": "Женщины: бикини", "Women: upper or lower legs": "Женщины: бёдра или голени", "Women: full legs": "Женщины: ноги полностью", "Men: back": "Мужчины: спина", "Men: shoulders & back": "Мужчины: плечи и спина", "Men: full legs": "Мужчины: ноги полностью", "Relaxing back massage": "Расслабляющий массаж спины", "Relaxing full-body massage": "Расслабляющий массаж всего тела", "Scalp microneedling": "Микронидлинг кожи головы", "separately": "отдельно", "No zone selected yet": "Зона пока не выбрана", " (incl. extra zones)": " (с дополнительными зонами)", "Ampoules and serums straight from the studio.": "Ампулы и сыворотки прямо из студии.", "“My eyebrows were done beautifully – the shape turned out exactly as I imagined.”": "«Брови сделали прекрасно – форма получилась точно такой, как я хотела.»", "More work from the studio in the nails section above.": "Больше работ студии – в блоке про ногти выше.", "“I enjoy very pleasant facials, pedicures and manicures at Swiss Deluxe Beauty.”": "«В Swiss Deluxe Beauty я наслаждаюсь очень приятным уходом за лицом, педикюром и маникюром.»", "Waxing for women and men.": "Восковая эпиляция для женщин и мужчин.", "All prices are on the left. You can see free slots straight away in the online booking.": "Все цены – слева. Свободное время сразу видно в онлайн-записи.", "Book now": "Записаться", "Appointments until 8 pm – even after work.": "Запись до 20:00 – можно и после работы.", "Monday to Friday 08:00–20:00, Saturday 09:00–18:00.": "Понедельник–пятница 08:00–20:00, суббота 09:00–18:00.", "Find a free slot": "Найти свободное время", "Open now until ": "Сейчас открыто до ", "Today from ": "Сегодня с ", "tomorrow": "завтра", "Closed now · ": "Сейчас закрыто · ", " from ": " с ", "closed": "выходной", "today": "сегодня", " · open now": " · сейчас открыто", "Neck": "Шея", "Chest": "Грудь", "Hands": "Кисти рук", "Feet": "Стопы", "+ neck": "+ шея", "+ décolleté": "+ декольте", "Back": "Спина", "Back + shoulders": "Спина + плечи"};
+const t=(de,en,ru)=>L==='en'?en:L==='ru'?(ru??RU[en]??en):de;
+const MU=()=>L==='ru'?'мин':'Min.';
 const chf=n=>'CHF '+n.toLocaleString('de-CH');
 
 /* ---------- LASER DATA (aus SimplyBook) ---------- */
@@ -789,7 +796,7 @@ document.getElementById('fig').addEventListener('keydown',e=>{if((e.key==='Enter
 function allItems(){return data().groups.flatMap(g=>g.items)}
 function renderZones(){
   const box=document.getElementById('zgroups');
-  box.innerHTML=data().groups.map(g=>`<div class="zgrp"><h4>${t(g.de,g.en)}</h4><div class="zl">${g.items.map(i=>`<button class="z${chosen[sex].has(i.id)?' on':''}" data-z="${i.id}"><i></i><span>${t(i.de,i.en).split(', ').map(z=>`<span class="nw">${z}</span>`).join(', ')}</span><em>${i.p}.–</em></button>`).join('')}</div></div>`).join('');
+  box.innerHTML=data().groups.map(g=>`<div class="zgrp"><h4>${t(g.de,g.en)}</h4><div class="zl">${g.items.map(i=>`<button class="z${chosen[sex].has(i.id)?' on':''}" data-z="${i.id}"><i></i><span>${(x=>x.includes(', ')?x.split(', ').map(z=>`<span class="nw">${z}</span>`).join(', '):x)(t(i.de,i.en))}</span><em>${i.p}.–</em></button>`).join('')}</div></div>`).join('');
   const pk=document.getElementById('pkgs');
   pk.innerHTML=data().packs.map(p=>{const base=sumAtoms(p.c,false);return `<button class="pkg" data-pk="${p.id}"><small>${t(p.de,p.en)}</small><b>${chf(p.p)}</b><p>${t(p.dl,p.el).split(/, | \+ /).map(z=>`<span class="nw">${z}</span>`).join('<br>')}</p>${base>p.p?`<s>${t('einzeln','separately')} ${chf(base)}</s>`:''}</button>`}).join('');
   pk.style.display=data().packs.length?'':'none';
@@ -818,7 +825,7 @@ function calc(){
   document.getElementById('tot').textContent=chf(best.cost);document.getElementById('mtotv').textContent=chf(best.cost);
   const sv=plain-best.cost;
   const usedPk=best.parts.some(o=>o.pk);
-  document.getElementById('save').textContent=sv>0?(usedPk?t(`Paket spart ${chf(sv)}`,`Package saves ${chf(sv)}`):t(`Sie sparen: ${chf(sv)}`,`You save: ${chf(sv)}`)):'';
+  document.getElementById('save').textContent=sv>0?(usedPk?t(`Paket spart ${chf(sv)}`,`Package saves ${chf(sv)}`,`Пакет экономит ${chf(sv)}`):t(`Sie sparen: ${chf(sv)}`,`You save: ${chf(sv)}`,`Экономия: ${chf(sv)}`)):'';
   prevKeys=keys;
 }
 document.getElementById('zgroups').addEventListener('click',e=>{const b=e.target.closest('.z');if(b)toggleItem(b.dataset.z)});
@@ -844,8 +851,8 @@ const PE=[
 const PZ=[['Gesicht','Face'],['Rücken','Back'],['Rücken + Schultern','Back + shoulders']];
 const sk={mn:[0,0,0],pe:[0,0]};
 function renderSkin(){
-  document.getElementById('mn').innerHTML=MN.map((c,i)=>`<article class="tc"><div class="tc-img"><img src="img/${c.img}" alt="${c.name}" loading="lazy"></div><div class="tc-b"><small>${t(c.tag,c.tagE)}</small><h3>${c.name}</h3><p>${t(c.de,c.en)}</p><div class="seg">${ZN.map((z,k)=>`<button class="${sk.mn[i]===k?'on':''}" data-mn="${i}" data-k="${k}">${t(z[0],z[1])}</button>`).join('')}</div><div class="price-row"><b>${chf(c.z[sk.mn[i]])}</b><span>${c.d[sk.mn[i]]} Min.</span></div></div></article>`).join('');
-  document.getElementById('peel').innerHTML=PE.map((c,i)=>`<article class="tc"><div class="tc-img"><img src="img/${c.img}" alt="${c.tag}" loading="lazy"></div><div class="tc-b"><small>${c.tag}</small><h3>${t(c.name,c.nameE)}</h3><p>${t(c.de,c.en)}</p><div class="seg">${PZ.map((z,k)=>`<button class="${sk.pe[i]===k?'on':''}" data-pe="${i}" data-k="${k}">${t(z[0],z[1])}</button>`).join('')}</div><div class="price-row"><b>${chf(c.z[sk.pe[i]])}</b><span>${sk.pe[i]===2?80:60} Min.</span></div></div></article>`).join('');
+  document.getElementById('mn').innerHTML=MN.map((c,i)=>`<article class="tc"><div class="tc-img"><img src="img/${c.img}" alt="${c.name}" loading="lazy"></div><div class="tc-b"><small>${t(c.tag,c.tagE)}</small><h3>${c.name}</h3><p>${t(c.de,c.en)}</p><div class="seg">${ZN.map((z,k)=>`<button class="${sk.mn[i]===k?'on':''}" data-mn="${i}" data-k="${k}">${t(z[0],z[1])}</button>`).join('')}</div><div class="price-row"><b>${chf(c.z[sk.mn[i]])}</b><span>${c.d[sk.mn[i]]} ${MU()}</span></div></div></article>`).join('');
+  document.getElementById('peel').innerHTML=PE.map((c,i)=>`<article class="tc"><div class="tc-img"><img src="img/${c.img}" alt="${c.tag}" loading="lazy"></div><div class="tc-b"><small>${c.tag}</small><h3>${t(c.name,c.nameE)}</h3><p>${t(c.de,c.en)}</p><div class="seg">${PZ.map((z,k)=>`<button class="${sk.pe[i]===k?'on':''}" data-pe="${i}" data-k="${k}">${t(z[0],z[1])}</button>`).join('')}</div><div class="price-row"><b>${chf(c.z[sk.pe[i]])}</b><span>${sk.pe[i]===2?80:60} ${MU()}</span></div></div></article>`).join('');
 }
 document.getElementById('haut').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;if(b.dataset.mn)sk.mn[+b.dataset.mn]=+b.dataset.k;else sk.pe[+b.dataset.pe]=+b.dataset.k;renderSkin()});
 
@@ -866,16 +873,16 @@ const TABS=[
 let tab='gesicht';
 const SIDES={
  prod:()=>`<div class="ph-r"><img src="img/ampullen.jpg" alt="Ampullen" loading="lazy"></div><p class="cap">${t('Ampullen und Seren direkt aus dem Studio.','Ampoules and serums straight from the studio.')}</p>`,
- lash:()=>`<div class="qcard"><p>${t('„Meine Augenbrauen wurden wunderschön gemacht – die Form ist genau so geworden, wie ich sie mir vorgestellt habe.“','“My eyebrows were done beautifully – the shape turned out exactly as I imagined.”')}</p><span>Emira · Google${L==='en'?' · translated from German':''}</span></div>`,
+ lash:()=>`<div class="qcard"><p>${t('„Meine Augenbrauen wurden wunderschön gemacht – die Form ist genau so geworden, wie ich sie mir vorgestellt habe.“','“My eyebrows were done beautifully – the shape turned out exactly as I imagined.”')}</p><span>Emira · Google${(L==='en'?' · translated from German':L==='ru'?' · перевод с немецкого':'')}</span></div>`,
  nails:()=>`<div class="ph-r"><img src="img/naegel_box.jpg" alt="Gelnägel schwarz-gold" loading="lazy" style="aspect-ratio:4/5"></div><p class="cap">${t('Mehr Arbeiten aus dem Studio im Nagel-Block oben.','More work from the studio in the nails section above.')}</p>`,
- q_pedi:()=>`<div class="qcard"><p>${t('„Sehr angenehme Gesichtspflege, Pediküre und Maniküre geniesse ich bei Swiss Deluxe Beauty.“','“I enjoy very pleasant facials, pedicures and manicures at Swiss Deluxe Beauty.”')}</p><span>Marija M. G. · Google${L==='en'?' · translated from German':''}</span></div>`,
+ q_pedi:()=>`<div class="qcard"><p>${t('„Sehr angenehme Gesichtspflege, Pediküre und Maniküre geniesse ich bei Swiss Deluxe Beauty.“','“I enjoy very pleasant facials, pedicures and manicures at Swiss Deluxe Beauty.”')}</p><span>Marija M. G. · Google${(L==='en'?' · translated from German':L==='ru'?' · перевод с немецкого':'')}</span></div>`,
  q_wax:()=>`<div class="qcard"><p>${t('Waxing für Damen und Herren.','Waxing for women and men.')}</p><span>${t('Alle Preise stehen links. Freie Termine sehen Sie sofort in der Online-Buchung.','All prices are on the left. You can see free slots straight away in the online booking.')}</span><a class="btn btn-p" href="${BOOK}" target="_blank" rel="noopener" style="margin-top:20px">${t('Termin buchen','Book now')}</a></div>`,
  q_mass:()=>`<div class="qcard"><p>${t('Termine bis 20 Uhr – auch nach der Arbeit.','Appointments until 8 pm – even after work.')}</p><span>${t('Montag bis Freitag 08:00–20:00, Samstag 09:00–18:00.','Monday to Friday 08:00–20:00, Saturday 09:00–18:00.')}</span><a class="btn btn-p" href="${BOOK}" target="_blank" rel="noopener" style="margin-top:20px">${t('Freien Termin finden','Find a free slot')} →</a></div>`
 };
 function renderTabs(){
   document.getElementById('tabs').innerHTML=TABS.map(x=>`<button class="tab${x.id===tab?' on':''}" data-tab="${x.id}">${t(x.de,x.en)}</button>`).join('');
   const T=TABS.find(x=>x.id===tab);
-  document.getElementById('plist').innerHTML=T.items.map(i=>`<li><span>${t(i[0],i[1])}</span>${i[2]?`<small>${i[2]} Min.</small>`:''}<b>${chf(i[3])}</b></li>`).join('');
+  document.getElementById('plist').innerHTML=T.items.map(i=>`<li><span>${t(i[0],i[1])}</span>${i[2]?`<small>${i[2]} ${MU()}</small>`:''}<b>${chf(i[3])}</b></li>`).join('');
   const s=document.getElementById('side');s.innerHTML=`<div class="panel on">${SIDES[T.side]()}</div>`;
 }
 document.querySelectorAll('[data-tabgo]').forEach(a=>a.addEventListener('click',()=>{tab=a.dataset.tabgo;renderTabs()}));
@@ -893,7 +900,7 @@ const RV=[
  {n:'Lydia M.',d:'Behandlung',dE:'Treatment',de:'Bin sehr begeistert gewesen von Anfang bis zum Ende, alles super erklärt und immer wieder gefragt worden, wie es mir geht. <strong>Ein Profi unter den Kosmetikerinnen!</strong>',en:'I was thrilled from start to finish, everything was explained perfectly and I was asked again and again how I was doing. <strong>A true professional among beauticians!</strong>'}];
 if(!window.__rvR){window.__rvR=1;addEventListener('resize',()=>window.onresizeRv&&window.onresizeRv())}
 function renderRv(){
-  document.getElementById('rvt').innerHTML=RV.map(r=>`<article class="rc"><span class="st">★★★★★</span><p>${t(r.de,r.en)}</p>${L==='en'&&!r.orig?'<div class="tr">translated from German</div>':''}<footer><b>${r.n}</b><span>${t(r.d,r.dE||r.d)}</span></footer></article>`).join('');
+  document.getElementById('rvt').innerHTML=RV.map(r=>`<article class="rc"><span class="st">★★★★★</span><p>${t(r.de,r.en)}</p>${L==='en'&&!r.orig?'<div class="tr">translated from German</div>':L==='ru'?`<div class="tr">${r.orig==='en'?'перевод с английского':'перевод с немецкого'}</div>`:''}<footer><b>${r.n}</b><span>${t(r.d,r.dE||r.d)}</span></footer></article>`).join('');
   carousel(document.getElementById('rv'),'.rv-track','.rc');
 }
 
@@ -918,8 +925,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')lbx.classList.remove
 
 /* ---------- HOURS ---------- */
 const H=[null,['08:00','20:00'],['08:00','20:00'],['08:00','20:00'],['08:00','20:00'],['08:00','20:00'],['09:00','18:00']]; // 0=So
-const DN={de:['So','Mo','Di','Mi','Do','Fr','Sa'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
-const DL={de:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
+const DN={de:['So','Mo','Di','Mi','Do','Fr','Sa'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ru:['Вс','Пн','Вт','Ср','Чт','Пт','Сб']};
+const DL={de:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ru:['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота']};
 const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'}));const td=now.getDay();let dSel=td;
 function openNow(){const h=H[td];if(!h)return false;const m=now.getHours()*60+now.getMinutes();const f=s=>+s.slice(0,2)*60+ +s.slice(3);return m>=f(h[0])&&m<f(h[1])}
 function statusTxt(){
@@ -943,6 +950,7 @@ document.getElementById('days').addEventListener('click',e=>{const b=e.target.cl
 /* ---------- LANGUAGE (keeps reading position) ---------- */
 function applyLang(){
   document.documentElement.lang=L;
+  document.querySelectorAll('.mu').forEach(e=>e.textContent=MU());
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.set===L));
   renderZones();renderSkin();renderTabs();renderRv();renderDays();fitHero();
 }
@@ -952,7 +960,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{
   const anchor=secs.find(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y});
   const off=anchor?anchor.getBoundingClientRect().top:0;
   L=b.dataset.set;applyLang();
-  const u=new URL(location);if(L==='en')u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u);
+  const u=new URL(location);if(L!=='de')u.searchParams.set('lang',L);else u.searchParams.delete('lang');history.replaceState(null,'',u);
   if(anchor){window.scrollTo({top:anchor.getBoundingClientRect().top+scrollY-off,behavior:'instant'})}
 });
 applyLang();
