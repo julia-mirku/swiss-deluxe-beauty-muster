@@ -666,6 +666,35 @@ html[data-tex] .hero.tx::before,.hero.tx::before{background:none;display:none}
 .map-sum #tot{font-size:min(40px,19cqw);padding-right:4px}
 .sel.one li{display:block}
 .sel.one li span:last-child{display:none}
+/* 05.12 Julia: Puppe eleganter — eine weiche Silhouette, Halo, keine Gelenk-Kanten */
+.fig .halo{fill:url(#fhalo);pointer-events:none}
+.fig .silg{pointer-events:none}
+.fig .sil{fill:#F2E8DC;stroke:#F2E8DC;stroke-width:8;stroke-linejoin:round}
+.fig .sg{fill:url(#fskin);stroke:#EADFD3;stroke-width:.6}
+.fig .sg.off{fill:#F7F3EF;stroke:#EDE4DB}
+.fig .sg.on{fill:var(--sap);stroke:var(--sap)}
+.fig .deco{fill:#E6D6C2}
+@media (hover:hover){.fig .sg:not(.off):not(.on):hover{fill:var(--sapL);stroke:var(--sap)}.fig .sg.on:hover{fill:var(--sap2)}}
+/* 05.12 Julia: Kontaktwege nicht gleichartig, Karte kleiner und eigen */
+.w-tel{background:transparent;border:1px solid rgba(86,97,58,.45)}
+.w-tel i{background:transparent;border:1px solid var(--sap)}
+.w-tel b{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.01em}
+.w-wa{background:linear-gradient(135deg,#EDF0DC 0%,#DFE5C6 100%);border:1px solid transparent}
+.w-wa i{background:var(--sap)}.w-wa i svg{stroke:#fff}
+.w-wa b{color:var(--sap2)}
+.way-ig{display:flex;align-items:center;gap:14px;padding:10px 18px 10px 12px;border-radius:999px;background:linear-gradient(90deg,#FFFDF7,#F5ECDA);border:1px solid #DCC593;text-decoration:none;transition:border-color .2s,box-shadow .3s,transform .3s var(--ease)}
+.ig-st{display:flex;flex:none}
+.ig-st img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #FFFDF7;margin-left:-12px;background:#000}
+.ig-st img:first-child{margin-left:0}
+.way-ig small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9C8150}
+.way-ig b{font-weight:500}
+.way-ig em{margin-left:auto;font-style:normal;color:#9C8150;font-size:18px}
+@media (hover:hover){.way-ig:hover{border-color:#C7A867;box-shadow:0 14px 28px -18px rgba(156,129,80,.6);transform:translateY(-2px)}.w-tel:hover{background:var(--card);border-color:var(--sap)}.w-wa:hover{background:linear-gradient(135deg,#E5EAD0,#D5DDB8)}}
+.map.map-wide{height:210px;border-color:#DCC593}
+.map.map-wide .osm{filter:grayscale(1) sepia(.35) brightness(1.04) contrast(.9)}
+.map.map-wide::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(245,242,232,0) 35%,rgba(245,242,232,.75) 100%);z-index:1}
+.map.map-wide .pin,.map.map-wide .map-open,.map.map-wide .osm-c{z-index:2}
+@media (max-width:640px){.map.map-wide{height:280px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("tex");document.documentElement.dataset.tex=/^[123]$/.test(t)?t:"1"})()</script>
@@ -940,9 +969,10 @@ html[data-tex] .hero.tx::before,.hero.tx::before{background:none;display:none}
       <div class="ways">
         <a class="way-main" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span><b><span data-l="de">Online buchen</span><span data-l="en">Book online</span><span data-l="ru">Записаться онлайн</span></b><small data-l="de">Freie Termine sofort sehen</small><small data-l="en">See free slots instantly</small><small data-l="ru">Свободные окна видно сразу</small></span><em>→</em></a>
         <div class="way-row">
-          <a class="way" href="tel:+41762957096"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span><small data-l="de">Anrufen</small><small data-l="en">Call</small><small data-l="ru">Позвонить</small><b>076 295 70 96</b></span></a>
-          <a class="way" href="https://wa.me/41762957096" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-1.9z" stroke-width="1.3"/></svg></i><span><small>WhatsApp</small><b>076 295 70 96</b></span></a>
+          <a class="way w-tel" href="tel:+41762957096"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span><small data-l="de">Anrufen</small><small data-l="en">Call</small><small data-l="ru">Позвонить</small><b>076 295 70 96</b></span></a>
+          <a class="way w-wa" href="https://wa.me/41762957096" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-1.9z" stroke-width="1.3"/></svg></i><span><small>WhatsApp</small><b><span data-l="de">Nachricht schreiben</span><span data-l="en">Send a message</span><span data-l="ru">Написать</span></b></span></a>
         </div>
+        <a class="way-ig" href="https://www.instagram.com/swissdeluxebeauty/" target="_blank" rel="noopener"><span class="ig-st"><img src="img/naegel_box.jpg" alt=""><img src="img/ampullen.jpg" alt=""><img src="img/naegel_purple.jpg" alt=""></span><span><small>Instagram</small><b>@swissdeluxebeauty</b></span><em>↗</em></a>
         <a class="way-mail" href="mailto:victoria.rossini.swiss@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="em">victoria.rossini.swiss@gmail.com</span></a>
       </div>
     </div>
@@ -1075,7 +1105,9 @@ const SEGN={head:['Gesicht','Face'],neck:['Hals','Neck'],chest:['Brust','Chest']
 function litSegs(){const on=new Set();for(const i of allItems())if(chosen[sex].has(i.id))for(const a of i.c)(SEGMAP[sex][a]||[]).forEach(x=>on.add(x));return on}
 function drawFig(){
   const on=litSegs(),def=SEGDEF[sex];
-  document.getElementById('fig').innerHTML=(sex==='w'?figW():figM()).map(([g,el])=>{if(g==='deco')return el.replace(/^<(\w+)/,'<$1 class="deco"');const off=!def[g];return el.replace(/^<(\w+)/,`<$1 class="sg${off?' off':''}${on.has(g)?' on':''}" data-seg="${g}"${off?'':` tabindex="0" role="button" aria-pressed="${on.has(g)}" aria-label="${t(SEGN[g][0],SEGN[g][1])}"`}`)}).join('');
+  const F=sex==='w'?figW():figM();
+  const sil=F.map(([g,el])=>el.replace(/^<(\w+)/,'<$1 class="sil"')).join('');
+  document.getElementById('fig').innerHTML='<defs><radialGradient id="fhalo" cx="50%" cy="46%" r="55%"><stop offset="0" stop-color="#F1E6CF"/><stop offset=".62" stop-color="#F6EFE0" stop-opacity=".7"/><stop offset="1" stop-color="#FBF8F1" stop-opacity="0"/></radialGradient><linearGradient id="fskin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF6EF"/><stop offset="1" stop-color="#EFE3D6"/></linearGradient></defs><ellipse class="halo" cx="100" cy="214" rx="98" ry="212"/><g class="silg">'+sil+'</g>'+F.map(([g,el])=>{if(g==='deco')return el.replace(/^<(\w+)/,'<$1 class="deco"');const off=!def[g];return el.replace(/^<(\w+)/,`<$1 class="sg${off?' off':''}${on.has(g)?' on':''}" data-seg="${g}"${off?'':` tabindex="0" role="button" aria-pressed="${on.has(g)}" aria-label="${t(SEGN[g][0],SEGN[g][1])}"`}`)}).join('');
 }
 function toggleItem(id){
   touched=true;
