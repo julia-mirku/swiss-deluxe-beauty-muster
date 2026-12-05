@@ -93,10 +93,14 @@ nav a{text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;t
 .map-card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px 22px 22px;box-shadow:0 30px 60px -40px rgba(31,26,29,.35)}
 .map-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .map-top .sex{margin:0}
-.map-hint{font-size:13px;color:var(--ink2)}
+.map-hint{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--sap);white-space:nowrap}
+.map-hint svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.h-tap{display:none}
+@media (hover:none){.h-click{display:none}.h-tap{display:inline}}
 .map-body{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin:10px 0 16px}
 .fig{height:min(340px,calc(100vh - 290px));min-height:230px;width:auto;display:block;overflow:visible}
 .fig .sg{fill:#F3ECE6;stroke:#CDBFB6;stroke-width:1.3;cursor:pointer;transition:fill .25s,stroke .25s}
+.fig .deco{fill:#E4D8CF;stroke:none;pointer-events:none}
 .fig .sg.off{cursor:default;fill:#F7F3EF;stroke:#E3D9D2}
 .fig .sg.on{fill:var(--sap);stroke:var(--sap)}
 @media (hover:hover){.fig .sg:not(.off):not(.on):hover{fill:var(--sapL);stroke:var(--sap)}.fig .sg.on:hover{fill:var(--sap2)}}
@@ -423,7 +427,7 @@ footer.ft{padding:36px 0;font-size:14px;color:var(--ink2)}
       <div class="map-card" id="bon">
         <div class="map-top">
           <div class="sex"><button data-sex="w" class="on"><span data-l="de">Damen</span><span data-l="en">Women</span></button><button data-sex="m"><span data-l="de">Herren</span><span data-l="en">Men</span></button></div>
-          <span class="map-hint" data-l="de">Zone antippen</span><span class="map-hint" data-l="en">Tap a zone</span>
+          <span class="map-hint" data-l="de"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 21 5.5 5.5 0 0 1 6.6 18L4.3 13.8a1.4 1.4 0 0 1 2.3-1.5L9 15"/></svg><span class="h-click">Zone anklicken</span><span class="h-tap">Zone antippen</span></span><span class="map-hint" data-l="en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 21 5.5 5.5 0 0 1 6.6 18L4.3 13.8a1.4 1.4 0 0 1 2.3-1.5L9 15"/></svg><span class="h-click">Click a zone</span><span class="h-tap">Tap a zone</span></span>
         </div>
         <div class="map-body">
           <svg class="fig" id="fig" viewBox="0 0 200 430" role="group" aria-label="Zonen"></svg>
@@ -629,19 +633,36 @@ let sex='w'; const chosen={w:new Set(['w_ach','w_bl','w_us']),m:new Set(['m_rn']
 function data(){return sex==='w'?W:M}
 /* ---------- BODY MAP ---------- */
 const cap=(x1,y1,x2,y2,w)=>{const L=Math.hypot(x2-x1,y2-y1),cx=(x1+x2)/2,cy=(y1+y2)/2,a=Math.atan2(x2-x1,y2-y1)*180/Math.PI;return `x="${cx-w/2}" y="${cy-L/2-w/2}" width="${w}" height="${L+w}" rx="${w/2}" transform="rotate(${-a} ${cx} ${cy})"`};
-const FIG=[
- ['head','<circle cx="100" cy="34" r="24"/>'],
- ['neck','<rect x="91" y="58" width="18" height="16" rx="6"/>'],
- ['chest','<path d="M64 80 Q100 72 136 80 L132 138 Q100 144 68 138 Z"/>'],
- ['belly','<path d="M68 142 Q100 148 132 142 L128 192 Q100 197 72 192 Z"/>'],
- ['pelvis','<path d="M72 196 Q100 201 128 196 L132 232 Q116 244 100 236 Q84 244 68 232 Z"/>'],
- ['ach','<ellipse cx="70" cy="96" rx="6" ry="9"/>'],['ach','<ellipse cx="130" cy="96" rx="6" ry="9"/>'],
- ['arm',`<rect ${cap(54,88,42,166,16)}/>`],['arm',`<rect ${cap(146,88,158,166,16)}/>`],
- ['arm',`<rect ${cap(41,178,34,246,13)}/>`],['arm',`<rect ${cap(159,178,166,246,13)}/>`],
- ['hand','<ellipse cx="32" cy="264" rx="8" ry="11"/>'],['hand','<ellipse cx="168" cy="264" rx="8" ry="11"/>'],
- ['os',`<rect ${cap(84,246,82,320,24)}/>`],['os',`<rect ${cap(116,246,118,320,24)}/>`],
- ['us',`<rect ${cap(82,338,80,396,18)}/>`],['us',`<rect ${cap(118,338,120,396,18)}/>`],
- ['foot','<ellipse cx="76" cy="418" rx="13" ry="7"/>'],['foot','<ellipse cx="124" cy="418" rx="13" ry="7"/>']];
+const mir=(seg,el)=>[[seg,el(1)],[seg,el(-1)]];
+const X=(x,k)=>k>0?x:200-x;
+function figW(){return [
+ ['deco','<path d="M74 44 Q72 10 100 10 Q128 10 126 44 Q130 62 132 78 Q100 86 68 78 Q70 62 74 44 Z"/>'],
+ ['head','<ellipse cx="100" cy="37" rx="20" ry="23"/>'],
+ ['neck','<rect x="93" y="58" width="14" height="16" rx="6"/>'],
+ ['chest','<path d="M70 80 Q100 74 130 80 Q126 112 123 140 Q100 145 77 140 Q74 112 70 80 Z"/>'],
+ ['belly','<path d="M77 144 Q100 149 123 144 Q124 170 128 192 Q100 197 72 192 Q76 170 77 144 Z"/>'],
+ ['pelvis','<path d="M72 196 Q100 201 128 196 Q134 214 137 234 Q118 247 100 239 Q82 247 63 234 Q66 214 72 196 Z"/>'],
+ ...mir('ach',k=>`<ellipse cx="${X(77,k)}" cy="96" rx="5" ry="8"/>`),
+ ...mir('arm',k=>`<rect ${cap(X(64,k),88,X(55,k),164,13)}/>`),
+ ...mir('arm',k=>`<rect ${cap(X(54,k),176,X(49,k),242,11)}/>`),
+ ...mir('hand',k=>`<ellipse cx="${X(47,k)}" cy="258" rx="7" ry="10"/>`),
+ ...mir('os',k=>`<rect ${cap(X(82,k),248,X(87,k),320,26)}/>`),
+ ...mir('us',k=>`<rect ${cap(X(87,k),338,X(88,k),396,16)}/>`),
+ ...mir('foot',k=>`<ellipse cx="${X(87,k)}" cy="416" rx="10" ry="6"/>`)]}
+function figM(){return [
+ ['deco','<path d="M76 30 Q78 8 100 8 Q122 8 124 30 Q112 20 100 21 Q88 20 76 30 Z"/>'],
+ ['head','<ellipse cx="100" cy="34" rx="23" ry="25"/>'],
+ ['neck','<rect x="89" y="58" width="22" height="16" rx="6"/>'],
+ ['chest','<path d="M54 82 Q100 70 146 82 L134 140 Q100 146 66 140 Z"/>'],
+ ['belly','<path d="M66 144 Q100 150 134 144 L129 192 Q100 197 71 192 Z"/>'],
+ ['pelvis','<path d="M71 196 Q100 201 129 196 L130 232 Q116 242 100 236 Q84 242 70 232 Z"/>'],
+ ...mir('ach',k=>`<ellipse cx="${X(67,k)}" cy="97" rx="6" ry="9"/>`),
+ ...mir('arm',k=>`<rect ${cap(X(47,k),90,X(38,k),166,19)}/>`),
+ ...mir('arm',k=>`<rect ${cap(X(37,k),178,X(31,k),246,15)}/>`),
+ ...mir('hand',k=>`<ellipse cx="${X(30,k)}" cy="264" rx="9" ry="11"/>`),
+ ...mir('os',k=>`<rect ${cap(X(85,k),246,X(84,k),320,25)}/>`),
+ ...mir('us',k=>`<rect ${cap(X(84,k),338,X(83,k),396,20)}/>`),
+ ...mir('foot',k=>`<ellipse cx="${X(80,k)}" cy="418" rx="14" ry="7"/>`)]}
 const SEGMAP={w:{ges:['head'],ach:['ach'],arm:['arm'],bau:['belly'],fu:['foot'],ha:['hand'],bl:['pelvis'],int:['pelvis'],pof:['pelvis'],po:['pelvis'],us:['us'],os:['os']},
  m:{ges:['head'],hal:['neck'],nac:['neck'],ach:['ach'],arm:['arm'],ru:['chest','belly'],bb:['chest','belly'],fu:['foot'],ha:['hand'],bik:['pelvis'],int:['pelvis'],po:['pelvis'],pof:['pelvis'],bei:['os','us']}};
 const SEGDEF={w:{head:'w_ges',ach:'w_ach',arm:'w_arm',belly:'w_bau',pelvis:'w_bl',hand:'w_fh',foot:'w_fh',os:'w_os',us:'w_us'},
@@ -650,7 +671,7 @@ const SEGN={head:['Gesicht','Face'],neck:['Hals','Neck'],chest:['Brust','Chest']
 function litSegs(){const on=new Set();for(const i of allItems())if(chosen[sex].has(i.id))for(const a of i.c)(SEGMAP[sex][a]||[]).forEach(x=>on.add(x));return on}
 function drawFig(){
   const on=litSegs(),def=SEGDEF[sex];
-  document.getElementById('fig').innerHTML=FIG.map(([g,el])=>{const off=!def[g];return el.replace(/^<(\w+)/,`<$1 class="sg${off?' off':''}${on.has(g)?' on':''}" data-seg="${g}"${off?'':` tabindex="0" role="button" aria-pressed="${on.has(g)}" aria-label="${t(SEGN[g][0],SEGN[g][1])}"`}`)}).join('');
+  document.getElementById('fig').innerHTML=(sex==='w'?figW():figM()).map(([g,el])=>{if(g==='deco')return el.replace(/^<(\w+)/,'<$1 class="deco"');const off=!def[g];return el.replace(/^<(\w+)/,`<$1 class="sg${off?' off':''}${on.has(g)?' on':''}" data-seg="${g}"${off?'':` tabindex="0" role="button" aria-pressed="${on.has(g)}" aria-label="${t(SEGN[g][0],SEGN[g][1])}"`}`)}).join('');
 }
 function toggleItem(id){
   const S=chosen[sex],it=allItems().find(i=>i.id===id);
