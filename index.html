@@ -661,6 +661,11 @@ html[data-tex] .hero.tx::before,.hero.tx::before{background:none;display:none}
   .hero-txt{padding-top:calc(min(76vw,330px) - 34px)}
 }
 @media (max-width:420px){.hk{font-size:11px;letter-spacing:.26em;gap:10px}.hk i{flex-basis:30px}}
+/* 05.12 Holly: Preis mit Rand, Paket in normalen Zeilen, keine doppelte Zahl */
+.map-sum{container-type:inline-size;min-width:0}
+.map-sum #tot{font-size:min(40px,19cqw);padding-right:4px}
+.sel.one li{display:block}
+.sel.one li span:last-child{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("tex");document.documentElement.dataset.tex=/^[123]$/.test(t)?t:"1"})()</script>
@@ -1115,6 +1120,7 @@ function calc(){
   const best=sumAtoms(atoms,true);
   const keys=best.parts.map(o=>o.id);
   const have=new Set(atoms);
+  sel.classList.toggle('one',best.parts.length===1);
   sel.innerHTML=best.parts.map(o=>`<li class="${o.pk?'pk':''}${prevKeys.includes(o.id)?'':' new'}"><span>${o.pk?t(o.de,o.en)+' · '+t(o.dl,o.el)+(o.c.some(a=>!have.has(a))?t(' (inkl. weiterer Zonen)',' (incl. extra zones)'):''):t(o.de,o.en)}</span><span>${chf(o.p)}</span></li>`).join('');
   document.getElementById('tot').textContent=chf(best.cost);document.getElementById('mtotv').textContent=chf(best.cost);
   const sv=plain-best.cost;
