@@ -636,6 +636,31 @@ html[data-tex] .hero.tx::before,.hero.tx::before{background:url(img/raum.jpg) 78
 @media (max-width:900px){.contact .ct-g{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media (max-width:420px){.way-row{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.map.map-wide{height:300px}.map.map-wide .pin{top:38%}}
+/* PREMIUM 05.12: Kopf wie Icon Nails, Palette aus der Szene, Leinen-Fond */
+:root{--bg:#F5F2E8;--bg2:#ECE8D8;--card:#FFFDF8;--sap:#56613A;--sap2:#434C2D;--sapL:#E9EBD7;--blush:#EFE7D3;--line:#E3E0CC;--gold:#A9884F;--gold2:#86683A;
+  --t-haze:#ECEBDA;--t-pearl:#F3EEDF;--t-powder:#EEEEDF;--t-lilac:#F2EDDF}
+body::before{background:url(img/linen.jpg) 0 0/600px 600px repeat;mix-blend-mode:multiply;opacity:.34}
+header{background:rgba(245,242,232,.9)}
+html[data-tex] .hero.tx::before,.hero.tx::before{background:none;display:none}
+.hero{position:relative}
+.hero .hq{position:relative;z-index:1}
+.hero-bg{position:absolute;left:0;right:0;top:0;height:clamp(660px,100vh,960px);z-index:0;pointer-events:none;
+  background:url(img/hero_scene.jpg) 68% 46%/cover no-repeat}
+.hero-bg::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(245,242,232,.97) 0,rgba(245,242,232,.92) 30%,rgba(245,242,232,.62) 46%,rgba(245,242,232,.12) 62%,rgba(245,242,232,0) 74%)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(245,242,232,.35) 0,rgba(245,242,232,0) 16%)}
+.hero-bg{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 46%,rgba(0,0,0,.35) 70%,transparent 90%);mask-image:linear-gradient(to bottom,#000 0,#000 46%,rgba(0,0,0,.35) 70%,transparent 90%)}
+.hk{display:flex;align-items:center;gap:14px;margin:26px 0 22px;font-family:var(--sans);font-weight:400;font-size:12px;line-height:1;letter-spacing:.34em;text-transform:uppercase;color:var(--gold2);white-space:nowrap}
+.hk i{flex:0 0 46px;height:1px;background:var(--gold)}
+.hk span{color:var(--gold);font-weight:300;letter-spacing:0}
+.hero h1{font-weight:400;letter-spacing:-.015em}
+.hero h1 em{color:var(--sap)}
+@media (max-width:900px){
+  .hero-bg{height:min(76vw,330px);background:url(img/hero_scene_m.jpg) 50% 30%/cover no-repeat;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 62%,transparent 100%)}
+  .hero-bg::before{background:linear-gradient(180deg,rgba(245,242,232,0) 0,rgba(245,242,232,0) 55%,rgba(245,242,232,.55) 100%)}
+  .hero-bg::after{display:none}
+  .hero-txt{padding-top:calc(min(76vw,330px) - 34px)}
+}
+@media (max-width:420px){.hk{font-size:11px;letter-spacing:.26em;gap:10px}.hk i{flex-basis:30px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("tex");document.documentElement.dataset.tex=/^[123]$/.test(t)?t:"1"})()</script>
@@ -683,10 +708,12 @@ html[data-tex] .hero.tx::before,.hero.tx::before{background:url(img/raum.jpg) 78
 
 <!-- HERO + LASER: body map -->
 <section class="hero tx" id="laser">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hq">
     <div class="hq-l">
       <div class="hero-txt">
         <a class="rate" href="#stimmen"><span class="st">★★★★★</span> <b class="r50">5,0</b> <span data-l="de">auf Google · 28 Bewertungen</span><span data-l="en">on Google · 28 reviews</span><span data-l="ru">в Google · 28 отзывов</span></a>
+        <p class="hk"><i></i>SWISS DELUXE<span>|</span>LASER &amp; KOSMETIK</p>
         <h1 data-l="de">Glatte Haut.<em>Ohne Abo.</em></h1>
         <h1 data-l="en">Smooth skin.<em>No subscription.</em></h1><h1 data-l="ru">Гладкая кожа.<em>Без абонемента.</em></h1>
         <p class="lead" data-l="de">Dauerhafte Haarreduktion mit dem Primelase-Diodenlaser und Saphir-Kühlung. Jede Sitzung bezahlen Sie einzeln – den nächsten Termin buchen Sie, wann Sie möchten.</p>
