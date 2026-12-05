@@ -639,7 +639,8 @@ html[data-tex] .hero.tx::before,.hero.tx::before{background:url(img/raum.jpg) 78
 /* PREMIUM 05.12: Kopf wie Icon Nails, Palette aus der Szene, Leinen-Fond */
 :root{--bg:#F5F2E8;--bg2:#ECE8D8;--card:#FFFDF8;--sap:#56613A;--sap2:#434C2D;--sapL:#E9EBD7;--blush:#EFE7D3;--line:#E3E0CC;--gold:#A9884F;--gold2:#86683A;
   --t-haze:#ECEBDA;--t-pearl:#F3EEDF;--t-powder:#EEEEDF;--t-lilac:#F2EDDF}
-body::before{background:url(img/linen.jpg) 0 0/600px 600px repeat;mix-blend-mode:multiply;opacity:.34}
+/* Leinen (05.12) im Verlauf behalten: aktiv nur mit <html data-bgold> */
+html[data-bgold] body::before{background:url(img/linen.jpg) 0 0/600px 600px repeat;mix-blend-mode:multiply;opacity:.34}
 header{background:rgba(245,242,232,.9)}
 html[data-tex] .hero.tx::before,.hero.tx::before{background:none;display:none}
 .hero{position:relative}
@@ -695,6 +696,11 @@ html[data-tex] .hero.tx::before,.hero.tx::before{background:none;display:none}
 .map.map-wide::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(245,242,232,0) 35%,rgba(245,242,232,.75) 100%);z-index:1}
 .map.map-wide .pin,.map.map-wide .map-open,.map.map-wide .osm-c{z-index:2}
 @media (max-width:640px){.map.map-wide{height:280px}}
+/* 06.12 Julia: Fond wie My Beauty Home (bg_putz.webp, 640px) auf der ganzen Seite, ohne Naehte/Zebra */
+html:not([data-bgold]) body::before{display:none}
+body{background-color:var(--bg);background-image:radial-gradient(900px 700px at 0% 4%,rgba(236,235,218,.6),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(86,97,58,.06),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(243,238,223,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(236,235,218,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(86,97,58,.05),transparent 70%),url(img/bg_putz_swiss.webp);background-size:auto,auto,auto,auto,auto,640px 640px}
+html:not([data-bgold]) .why,html:not([data-bgold]) .skin,html:not([data-bgold]) .nails,html:not([data-bgold]) #behandlungen,html:not([data-bgold]) #stimmen,html:not([data-bgold]) .gift,html:not([data-bgold]) .igb{background:transparent}
+html:not([data-bgold]) .tx::before{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("tex");document.documentElement.dataset.tex=/^[123]$/.test(t)?t:"1"})()</script>
