@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Readex+Pro:wght@300;400;500;600&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F2F5F8; --bg2:#E7EDF3; --card:#FFFEFD; --ink:#1F1A1D; --ink2:#5B5157; --line:#DED3CB;
+  --bg:#F2F5F8; --bg2:#E7EDF3; --card:#FFFEFD; --ink:#1F1A1D; --ink2:#5B5157; --line:#DCE3EC;
   --sap:#27466F; --sap2:#1B3354; --sapL:#E3EAF3; --blush:#EBD8D0; --rose:#B7837A;
   --serif:"Libre Bodoni",Georgia,serif; --sans:"Readex Pro",system-ui,sans-serif;
   --r:18px; --ease:cubic-bezier(.22,.7,.2,1);
@@ -50,7 +50,7 @@ html[data-tex="3"] .tx::before{background:url(img/tex_paper.svg) 0 0/300px auto 
 .btn-o{border:1.5px solid var(--ink);color:var(--ink)}
 @media (hover:hover){
   .btn-p:hover{background:var(--sap2);box-shadow:0 0 0 6px rgba(39,70,111,.14),0 10px 28px rgba(39,70,111,.25);transform:translateY(-1px)}
-  .btn-o:hover{background:var(--ink);color:var(--bg);box-shadow:0 0 0 6px rgba(31,26,29,.08)}
+  .btn-o:hover{background:var(--sap);border-color:var(--sap);color:#fff;box-shadow:0 0 0 6px rgba(39,70,111,.12)}
 }
 .btn:active{transform:scale(.98)}
 
@@ -76,7 +76,7 @@ nav a{text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;t
 @media (hover:hover){.ig:hover{background:var(--sap);border-color:var(--sap);color:#fff;box-shadow:0 0 0 6px rgba(39,70,111,.12)}}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
 .lang button{font-size:13px;font-weight:500;padding:6px 11px;border-radius:999px;transition:background .2s,color .2s}
-.lang button.on{background:var(--ink);color:var(--bg)}
+.lang button.on{background:var(--sap);color:#fff}
 @media (hover:hover){.lang button:not(.on):hover{background:var(--blush)}}
 .hd .btn{padding:11px 20px;font-size:15px}
 .burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center}
@@ -195,7 +195,7 @@ nav a{text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;t
 .tc-b p{font-size:15.5px;color:var(--ink2);margin-bottom:18px}
 .seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:2px;margin-top:auto}
 .seg button{flex:1 1 auto;font-size:12.5px;padding:8px 6px;white-space:nowrap;border-radius:9px;transition:background .2s,color .2s;line-height:1.25}
-.seg button.on{background:var(--ink);color:#fff}
+.seg button.on{background:var(--sap);color:#fff}
 @media (hover:hover){.seg button:not(.on):hover{background:var(--blush)}}
 .price-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
 .price-row b{font-family:var(--serif);font-size:34px;font-weight:500;transition:color .2s}
@@ -205,7 +205,7 @@ nav a{text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;t
 /* menu tabs */
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 30px}
 .tab{padding:10px 18px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;transition:border-color .2s,background .2s,color .2s}
-.tab.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tab.on{background:var(--sap);border-color:var(--sap);color:#fff}
 @media (hover:hover){.tab:not(.on):hover{border-color:var(--sap);color:var(--sap)}}
 .menu-g{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
 .plist{list-style:none}
@@ -285,7 +285,7 @@ nav a{text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;t
 .ct-g{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:stretch}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:26px 0 14px}
 .day{padding:12px 0;border:1.5px solid var(--line);border-radius:12px;font-size:14px;font-weight:500;text-align:center;transition:border-color .2s,background .2s,color .2s}
-.day.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.day.on{background:var(--sap);color:#fff;border-color:var(--sap)}
 @media (hover:hover){.day:not(.on):hover{border-color:var(--sap);color:var(--sap)}}
 .dayinfo{font-size:20px;font-family:var(--serif);min-height:30px}
 .dayinfo small{font-family:var(--sans);font-size:14px;color:var(--ink2);margin-left:8px}
@@ -488,6 +488,16 @@ section{padding:56px 0}
   .map-sum{width:100%}
   .fig{height:230px}
 }
+/* colour round 05.12: soft light tints per block, faded in and out (light to light only) */
+:root{--t-haze:#E3EAF4;--t-pearl:#F6EFE6;--t-powder:#F5E7E3;--t-lilac:#EEE9F5}
+.why,.skin,.nails,#behandlungen,#stimmen,.gift{--tint:var(--bg)}
+.why{--tint:var(--t-haze)}.skin{--tint:var(--t-pearl)}.nails{--tint:var(--t-powder)}#behandlungen{--tint:var(--t-pearl)}#stimmen{--tint:var(--t-haze)}.gift{--tint:var(--t-lilac)}
+.why,.skin,.nails,#behandlungen,#stimmen,.gift{background:linear-gradient(to bottom,var(--bg) 0,var(--tint) 140px,var(--tint) calc(100% - 140px),var(--bg) 100%)}
+.osm{filter:saturate(.3) brightness(1.03)}
+.frame{background:#FBF8F3;padding:12px;border:1px solid #E4D6BE;border-radius:22px;display:flex;flex-direction:column}
+.frame .ph-r{border-radius:14px}
+.frame .cap{color:#8A7A68;margin:10px 4px 2px}
+@media (min-width:901px){.side .panel.on>.frame{flex:1}.side .frame .ph-r{flex:1;position:relative;min-height:260px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("tex");document.documentElement.dataset.tex=/^[123]$/.test(t)?t:"1"})()</script>
@@ -556,8 +566,8 @@ section{padding:56px 0}
       <div class="calc-in" id="zonen">
         <h2 data-l="de">Jede Zone <em>einzeln</em></h2>
         <h2 data-l="en">Every zone, <em>one by one</em></h2><h2 data-l="ru">Каждая зона <em>отдельно</em></h2>
-        <p class="lead" data-l="de" style="margin-top:14px">Wählen Sie jede Zone einzeln – Bikini komplett, Pofalte, Füsse und mehr. Der Preis wird laufend berechnet, das günstigste Paket wird automatisch angewendet.</p>
-        <p class="lead" data-l="en" style="margin-top:14px">Choose exactly what you need – full bikini, buttock crease, feet and more. The total updates as you go, and the best-value package is applied automatically.</p><p class="lead" data-l="ru" style="margin-top:14px">Выберите нужные зоны — глубокое бикини, межъягодичную зону, стопы и другое. Цена считается сразу, а самый выгодный пакет мы подберём автоматически.</p>
+        <p class="lead" data-l="de" style="margin-top:14px">Wählen Sie jede Zone einzeln – Bikini komplett, Pofalte, Füsse und mehr. Der Preis wird laufend berechnet, das günstigste Paket wird automatisch&nbsp;angewendet.</p>
+        <p class="lead" data-l="en" style="margin-top:14px">Choose exactly what you need – full bikini, buttock crease, feet and more. The total updates as you go, and the best-value package is applied&nbsp;automatically.</p><p class="lead" data-l="ru" style="margin-top:14px">Выберите нужные зоны — глубокое бикини, межъягодичную зону, стопы и другое. Цена считается сразу, а самый выгодный пакет мы подберём&nbsp;автоматически.</p>
         <div class="zones">
           <div id="zgroups"></div>
         </div>
@@ -955,7 +965,7 @@ function renderSkin(){
   document.getElementById('mn').innerHTML=MN.map((c,i)=>`<article class="tc"><div class="tc-img"><img src="img/${c.img}" alt="${t('Microneedling '+c.name,'Microneedling '+c.name,'Микронидлинг '+c.name)}" loading="lazy"></div><div class="tc-b"><small>${t(c.tag,c.tagE)}</small><h3>${c.name}</h3><p>${t(c.de,c.en)}</p><div class="seg">${ZN.map((z,k)=>`<button class="${sk.mn[i]===k?'on':''}" data-mn="${i}" data-k="${k}">${t(z[0],z[1])}</button>`).join('')}</div><div class="price-row"><b>${chf(c.z[sk.mn[i]])}</b><span>${c.d[sk.mn[i]]} ${MU()}</span></div></div></article>`).join('');
   document.getElementById('peel').innerHTML=PE.map((c,i)=>`<article class="tc"><div class="tc-img"><img src="img/${c.img}" alt="${t(c.name,c.nameE)} · ${c.tag}" loading="lazy"></div><div class="tc-b"><small>${c.tag}</small><h3>${t(c.name,c.nameE)}</h3><p>${t(c.de,c.en)}</p><div class="seg">${PZ.map((z,k)=>`<button class="${sk.pe[i]===k?'on':''}" data-pe="${i}" data-k="${k}">${t(z[0],z[1])}</button>`).join('')}</div><div class="price-row"><b>${chf(c.z[sk.pe[i]])}</b><span>${sk.pe[i]===2?80:60} ${MU()}</span></div></div></article>`).join('');
 }
-document.getElementById('haut').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;if(b.dataset.mn)sk.mn[+b.dataset.mn]=+b.dataset.k;else sk.pe[+b.dataset.pe]=+b.dataset.k;renderSkin()});
+document.getElementById('haut').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;if(b.dataset.mn)sk.mn[+b.dataset.mn]=+b.dataset.k;else sk.pe[+b.dataset.pe]=+b.dataset.k;renderSkin();sbAll()});
 
 /* ---------- MENU TABS ---------- */
 const TABS=[
@@ -973,7 +983,7 @@ const TABS=[
   ['Entspannungs-Rückenmassage','Relaxing back massage',60,65],['Entspannungs-Ganzkörpermassage','Relaxing full-body massage',60,130],['Entspannungs-Ganzkörpermassage','Relaxing full-body massage',90,170],['Microneedling für die Kopfhaut','Scalp microneedling',100,160]]}];
 let tab='gesicht';
 const SIDES={
- prod:()=>`<div class="ph-r"><img src="img/ampullen.jpg" alt="${t('Ampullen','Ampoules','Ампулы')}" loading="lazy"></div><p class="cap">${t('Ampullen und Seren, mit denen Victoria im Studio arbeitet.','Ampoules and serums Victoria works with in the studio.','Ампулы и сыворотки, с которыми работает студия.')}</p>`,
+ prod:()=>`<div class="frame"><div class="ph-r"><img src="img/ampullen.jpg" alt="${t('Ampullen','Ampoules','Ампулы')}" loading="lazy"></div><p class="cap">${t('Ampullen und Seren, mit denen Victoria im Studio arbeitet.','Ampoules and serums Victoria works with in the studio.','Ампулы и сыворотки, с которыми работает студия.')}</p></div>`,
  lash:()=>`<div class="qcard"><p>${t('„Meine Augenbrauen wurden wunderschön gemacht – die Form ist genau so geworden, wie ich sie mir vorgestellt habe.“','“My eyebrows were done beautifully – the shape turned out exactly as I imagined.”','«Брови сделали прекрасно — форма получилась точно такой, как я хотела»')}</p><span>Emira · Google${(L==='en'?'&nbsp;· translated from German':L==='ru'?'&nbsp;· перевод с немецкого':'')}</span></div>`,
  nails:()=>`<div class="ph-r"><img src="img/naegel_box.jpg" alt="${t('Gelnägel schwarz-gold','Black and gold gel nails','Чёрно-золотые гелевые ногти')}" loading="lazy" style="aspect-ratio:4/5"></div><p class="cap">${t('Weitere Arbeiten sehen Sie oben im Bereich «Nägel».','More work in the Nails section above.','Больше работ студии — в блоке про маникюр выше.')}</p>`,
  q_pedi:()=>`<div class="qcard"><p>${t('„Sehr angenehme Gesichtspflege, Pediküre und Maniküre geniesse ich bei Swiss Deluxe Beauty.“','“Lovely facials, pedicures and manicures at Swiss Deluxe Beauty.”','«Приятный уход за лицом, педикюр и маникюр в Swiss Deluxe Beauty»')}</p><span>Marija M. G. · Google${(L==='en'?'&nbsp;· translated from German':L==='ru'?'&nbsp;· перевод с немецкого':'')}</span></div>`,
@@ -986,8 +996,8 @@ function renderTabs(){
   document.getElementById('plist').innerHTML=T.items.map(i=>`<li><span>${t(i[0],i[1])}</span>${i[2]?`<small>${i[2]} ${MU()}</small>`:''}<b>${chf(i[3])}</b></li>`).join('');
   const s=document.getElementById('side');s.innerHTML=`<div class="panel on">${SIDES[T.side]()}</div>`;
 }
-document.querySelectorAll('[data-tabgo]').forEach(a=>a.addEventListener('click',()=>{tab=a.dataset.tabgo;renderTabs()}));
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.tab;renderTabs()});
+document.querySelectorAll('[data-tabgo]').forEach(a=>a.addEventListener('click',()=>{tab=a.dataset.tabgo;renderTabs();sbAll()}));
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.tab;renderTabs();sbAll()});
 
 /* ---------- REVIEWS ---------- */
 const RV=[
@@ -1049,6 +1059,10 @@ function renderDays(){
 }
 document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;dSel=+b.dataset.d;renderDays()});
 
+/* new sentence always starts on a new line (Julia 05.12) */
+const SBSEL='.lead,.steps p,.rc p,.qcard p,.qcard span,.cap,.tc-b p,.cancel';
+const ABBR=/(?:^|[\s(])(St|Std|inkl|Min|ca|bzw|z\.B|incl)$/;
+function sbAll(){document.querySelectorAll(SBSEL).forEach(el=>{if(el.children.length&&el.querySelector('p,div'))return;const h=el.innerHTML;const n=h.replace(/([.!?…:])(\s+)(?=(?:<strong>|<b>)?[„“«"…]?\s*[A-ZÄÖÜА-ЯЁ])/g,(m,p,sp,off)=>ABBR.test(h.slice(Math.max(0,off-6),off))?m:p+'<br>');if(n!==h)el.innerHTML=n})}
 /* ---------- LANGUAGE (keeps reading position) ---------- */
 function applyLang(){
   document.documentElement.lang=L;
@@ -1060,7 +1074,7 @@ function applyLang(){
   document.title=['Swiss Deluxe Beauty – Laser & Kosmetik, St. Gallen','Swiss Deluxe Beauty – Laser & Beauty, St. Gallen','Swiss Deluxe Beauty — лазер и косметология, Санкт-Галлен'][li];
   document.querySelector('meta[name=description]').content=['Dauerhafte Haarreduktion mit dem Primelase-Laser, Microneedling, Gesichtsbehandlungen, Nägel und Wimpern in St. Gallen.','Long-term hair reduction with the Primelase laser, microneedling, facials, nails and lashes in St. Gallen.','Долговременное удаление волос лазером Primelase, микронидлинг, уход за лицом, маникюр и ресницы в Санкт-Галлене.'][li];
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.set===L));
-  renderZones();renderSkin();renderTabs();renderRv();renderDays();fitHero();
+  renderZones();renderSkin();renderTabs();renderRv();renderDays();sbAll();fitHero();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{
   if(b.dataset.set===L)return;
