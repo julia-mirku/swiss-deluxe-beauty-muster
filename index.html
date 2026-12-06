@@ -716,6 +716,14 @@ html:not([data-bgold]) .tx::before{display:none}
 }
 /* Schrift 06.12: eine Schrift fuer alle Sprachen, keine einzelnen Woerter am Zeilenende */
 p,blockquote,li,figcaption{text-wrap:pretty}
+/* Pfeile Bewertungen 06.12: auf dem Handy nicht ueber dem Text */
+@media (max-width:430px){
+  .rv .cnav .arr{width:32px;height:32px;font-size:15px}
+  .rv .cnav .arr.l{left:-19px}
+  .rv .cnav .arr.r{right:-19px}
+  .rv .rc{padding-left:38px;padding-right:38px}
+  .rv .rc footer{margin-left:-14px;margin-right:-14px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("tex");document.documentElement.dataset.tex=/^[123]$/.test(t)?t:"1"})()</script>
@@ -1253,7 +1261,7 @@ const RV=[
  {n:'Lydia M.',d:'Kosmetik',dE:'Beauty treatment',de:'Bin sehr begeistert gewesen von Anfang bis zum Ende, alles super erklärt und immer wieder gefragt worden, wie es mir geht. <strong>Ein Profi unter den Kosmetikerinnen!</strong>',en:'I was thrilled from start to finish, everything was explained perfectly and I was asked again and again how I was doing. <strong>A true professional among beauticians!</strong>'}];
 if(!window.__rvR){window.__rvR=1;addEventListener('resize',()=>window.onresizeRv&&window.onresizeRv())}
 function renderRv(){
-  document.getElementById('rvt').innerHTML=RV.map(r=>`<article class="rc"><span class="st">★★★★★</span><p>${t(r.de,r.en)}</p><footer><span><b>${r.n}</b>${(n=>n?`&nbsp;· <span class="nw">${n}</span>`:'')(L==='de'?(r.orig==='en'?'aus dem Englischen übersetzt':''):L==='en'?(r.orig?'':'translated from German'):(r.orig==='en'?'перевод с английского':'перевод с немецкого'))}</span><span>${t(r.d,r.dE||r.d)}</span></footer></article>`).join('');
+  document.getElementById('rvt').innerHTML=RV.map(r=>`<article class="rc"><span class="st">★★★★★</span><p>${t(r.de,r.en).replace(/ ([^\s<]+)(?=(?:<\/[a-z]+>)*(?:<br>|$))/g,'&nbsp;$1').replace(/(?<=^|[\s>;])([^\s<&;—–…-]{1,2}) /g,'$1&nbsp;')}</p><footer><span><b>${r.n}</b>${(n=>n?`&nbsp;· <span class="nw">${n}</span>`:'')(L==='de'?(r.orig==='en'?'aus dem Englischen übersetzt':''):L==='en'?(r.orig?'':'translated from German'):(r.orig==='en'?'перевод с английского':'перевод с немецкого'))}</span><span>${t(r.d,r.dE||r.d)}</span></footer></article>`).join('');
   carousel(document.getElementById('rv'),'.rv-track','.rc');
 }
 
