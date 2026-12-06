@@ -709,6 +709,11 @@ html:not([data-bgold]) .tx::before{display:none}
   .btn-p,.way-main,.day.on{outline:2px solid transparent;outline-offset:3px}
   .btn-p:hover,.way-main:hover,.day.on:hover{outline-color:var(--sap)}
 }
+/* 06.12 Julia: rechte Karte im ersten Bildschirm immer ganz sichtbar (nur Computer) */
+@media (min-width:901px){
+  .hq-r{padding-top:clamp(16px,calc(100svh - 720px),64px)!important}
+  .hq-r .fig{height:clamp(200px,calc(100svh - 373px - clamp(16px,calc(100svh - 720px),64px)),400px)!important;min-height:0!important;width:auto}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("tex");document.documentElement.dataset.tex=/^[123]$/.test(t)?t:"1"})()</script>
