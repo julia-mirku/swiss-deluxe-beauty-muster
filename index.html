@@ -768,6 +768,8 @@ p,blockquote,li,figcaption{text-wrap:pretty}
   .ct-r{order:2;margin-top:28px}
   .ct-lb .map.map-wide{order:3;margin-top:28px}
 }
+.rc p .sn{display:block;text-wrap:balance;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;margin:0;padding:0}
+.rv-track{align-items:flex-start}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("tex");document.documentElement.dataset.tex=/^[123]$/.test(t)?t:"1"})()</script>
@@ -1307,7 +1309,7 @@ const RV=[
  {n:'Lydia M.',d:'Kosmetik',dE:'Beauty treatment',de:'Bin sehr begeistert gewesen von Anfang bis zum Ende, alles super erklärt und immer wieder gefragt worden, wie es mir geht. <strong>Ein Profi unter den Kosmetikerinnen!</strong>',en:'I was thrilled from start to finish, everything was explained perfectly and I was asked again and again how I was doing. <strong>A true professional among beauticians!</strong>'}];
 if(!window.__rvR){window.__rvR=1;addEventListener('resize',()=>window.onresizeRv&&window.onresizeRv())}
 function renderRv(){
-  document.getElementById('rvt').innerHTML=RV.map(r=>`<article class="rc"><span class="st">★★★★★</span><p>${t(r.de,r.en).replace(/ ([^\s<]+)(?=(?:<\/[a-z]+>)*(?:<br>|$))/g,'&nbsp;$1').replace(/(?<=^|[\s>;])([^\s<&;—–…-]{1,2}) /g,'$1&nbsp;')}</p><footer><span><b>${r.n}</b>${(n=>n?`&nbsp;· <span class="nw">${n}</span>`:'')(L==='de'?(r.orig==='en'?'aus dem Englischen übersetzt':''):L==='en'?(r.orig?'':'translated from German'):(r.orig==='en'?'перевод с английского':'перевод с немецкого'))}</span><span>${t(r.d,r.dE||r.d)}</span></footer></article>`).join('');
+  document.getElementById('rvt').innerHTML=RV.map(r=>`<article class="rc"><span class="st">★★★★★</span><p>${t(r.de,r.en)}</p><footer><span><b>${r.n}</b>${(n=>n?`&nbsp;· <span class="nw">${n}</span>`:'')(L==='de'?(r.orig==='en'?'aus dem Englischen übersetzt':''):L==='en'?(r.orig?'':'translated from German'):(r.orig==='en'?'перевод с английского':'перевод с немецкого'))}</span><span>${t(r.d,r.dE||r.d)}</span></footer></article>`).join('');
   carousel(document.getElementById('rv'),'.rv-track','.rc');
 }
 
@@ -1359,6 +1361,10 @@ document.getElementById('days').addEventListener('click',e=>{const b=e.target.cl
 const SBSEL='.lead,.steps p,.rc p,.qcard p,.qcard span,.cap,.tc-b p,.cancel';
 const ABBR=/(?:^|[\s(])(St|Std|inkl|Min|ca|bzw|z\.B|incl)$/;
 function sbAll(){document.querySelectorAll(SBSEL).forEach(el=>{if(el.children.length&&el.querySelector('p,div'))return;const h=el.innerHTML;const n=h.replace(/([.!?…:])(\s+)(?=(?:<strong>|<b>)?[„“«"…]?\s*[A-ZÄÖÜА-ЯЁ])/g,(m,p,sp,off)=>ABBR.test(h.slice(Math.max(0,off-6),off))?m:p+'<br>');if(n!==h)el.innerHTML=n})}
+/* reviews: each sentence its own block (even lines), cards as high as the tallest visible one */
+function rvBlocks(){document.querySelectorAll('.rc p').forEach(p=>{if(p.dataset.sn)return;p.dataset.sn=1;const tw=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let tn;while(tn=tw.nextNode())tn.textContent=tn.textContent.replace(/ ([–—])/g,'\u00a0$1').replace(/(^|[\s\u00a0])([A-Za-zА-Яа-яЁё]) /g,'$1$2\u00a0');const segs=[[]];[...p.childNodes].forEach(n=>{if(n.nodeName==='BR'){segs.push([]);n.remove()}else segs[segs.length-1].push(n)});p.textContent='';segs.forEach(g=>{if(!g.length)return;const sp=document.createElement('span');sp.className='sn';g.forEach(n=>sp.appendChild(n));p.appendChild(sp)})});rvEq()}
+function rvEq(){const tr=document.querySelector('.rv-track');if(!tr)return;const cs=[...tr.querySelectorAll('.rc')];cs.forEach(c=>c.style.height='');const T=tr.getBoundingClientRect();const vis=cs.filter(c=>{const b=c.getBoundingClientRect();return Math.min(b.right,T.right)-Math.max(b.left,T.left)>b.width/2});const h=Math.max(...vis.map(c=>c.getBoundingClientRect().height));vis.forEach(c=>c.style.height=h+'px')}
+(()=>{let to;const go=()=>{clearTimeout(to);to=setTimeout(rvEq,120)};document.addEventListener('scroll',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('rv-track'))go()},true);addEventListener('resize',go);document.fonts&&document.fonts.ready.then(rvEq)})();
 /* ---------- LANGUAGE (keeps reading position) ---------- */
 function applyLang(){
   document.documentElement.lang=L;
@@ -1370,7 +1376,7 @@ function applyLang(){
   document.title=['Swiss Deluxe Beauty – Laser & Kosmetik, St. Gallen','Swiss Deluxe Beauty – Laser & Beauty, St. Gallen','Swiss Deluxe Beauty — лазер и косметология, Санкт-Галлен'][li];
   document.querySelector('meta[name=description]').content=['Dauerhafte Haarreduktion mit dem Primelase-Laser, Microneedling, Gesichtsbehandlungen, Nägel und Wimpern in St. Gallen.','Long-term hair reduction with the Primelase laser, microneedling, facials, nails and lashes in St. Gallen.','Долговременное удаление волос лазером Primelase, микронидлинг, уход за лицом, маникюр и ресницы в Санкт-Галлене.'][li];
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.set===L));
-  renderZones();renderSkin();renderTabs();renderRv();renderDays();sbAll();fitHero();
+  renderZones();renderSkin();renderTabs();renderRv();renderDays();sbAll();rvBlocks();fitHero();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{
   if(b.dataset.set===L)return;
