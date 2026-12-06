@@ -800,30 +800,18 @@ header{background-color:#E6E9D2;background-image:linear-gradient(rgba(230,233,21
 @media (hover:hover){.mv-sw button:not(.on):hover{background:var(--bg2);color:var(--ink)}}
 @media (min-width:901px){.contact .mv-sw{grid-column:2;grid-row:1}}
 @media (max-width:900px){.contact .mv-sw{order:3;margin-top:28px;width:auto!important;align-self:flex-start}.contact .mv-sw~.ct-l .ct-lb .map.map-wide{margin-top:12px}}
-.mv-a,.mv-b{display:none;position:absolute;inset:0}
-.map[data-mv="a"] .mv-a,.map[data-mv="b"] .mv-b{display:block}
-.map[data-mv="a"] .osm,.map[data-mv="a"] .pin,.map[data-mv="a"] .osm-c,.map[data-mv="a"] .map-open,.map[data-mv="b"] .osm,.map[data-mv="b"] .pin{display:none}
-.map[data-mv="a"]::after,.map[data-mv="b"]::after{display:none}
-.mv-a img{width:100%;height:100%;object-fit:cover;object-position:32% 62%;display:block;transition:transform .8s var(--ease)}
+.mv-a{display:none;position:absolute;inset:0}
+.map[data-mv="a"] .mv-a{display:block}
+.map[data-mv="a"] .osm,.map[data-mv="a"] .pin,.map[data-mv="a"] .osm-c,.map[data-mv="a"] .map-open{display:none}
+.map[data-mv="a"]::after{display:none}
+.mv-a img{width:100%;height:100%;object-fit:cover;object-position:50% 82%;display:block;transition:transform .8s var(--ease)}
 @media (hover:hover){.map:hover .mv-a img{transform:scale(1.03)}}
 .mv-card{position:absolute;right:14px;bottom:14px;left:auto;display:flex;align-items:center;gap:18px;background:rgba(255,254,249,.94);border-radius:16px;padding:12px 12px 12px 18px;box-shadow:0 14px 30px -14px rgba(31,26,29,.4)}
 .mv-card b{display:block;font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.2}
 .mv-card small{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
 .mv-route{background:var(--sap);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;white-space:nowrap}
+.mv-ki{position:absolute;left:14px;top:12px;font-size:11.5px;color:var(--ink2);background:rgba(255,254,249,.8);border-radius:999px;padding:3px 10px}
 @media (max-width:640px){.mv-card{left:12px;right:12px;bottom:12px;justify-content:space-between}}
-.mv-b{background:rgba(255,254,249,.55)}
-.mv-b svg{width:100%;height:100%;display:block}
-.rb-base{fill:none;stroke:rgba(79,107,53,.16);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
-.rb-line{fill:none;stroke:var(--sap);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 7}
-.rb-st rect{fill:var(--card);stroke:var(--ink);stroke-width:1.6}.rb-st .rb-w{fill:none}.rb-st circle{fill:var(--ink)}.rb-st path{stroke:var(--ink);stroke-width:1.6;fill:none}
-.rb-pin path{fill:var(--sap);stroke:#fff;stroke-width:2;filter:drop-shadow(0 4px 5px rgba(62,86,41,.3))}.rb-pin circle{fill:#fff}
-.rb-l{font-family:var(--sans);font-size:17px;fill:var(--ink2)}
-.rb-strong{font-family:var(--serif);font-size:22px;font-weight:600;fill:var(--ink)}
-.rb-s{font-size:16px}
-.rb-m rect{fill:var(--card);stroke:var(--gold);stroke-width:1.2}.rb-m text{font-family:var(--sans);font-size:16px;font-weight:600;fill:var(--sap2)}
-.map[data-mv="b"] .map-open{left:auto;right:14px}
-.map[data-mv="b"] .osm-c{display:none}
-@media (max-width:640px){.ct-lb .map.map-wide[data-mv="b"]{height:auto;aspect-ratio:600/385}.map[data-mv="b"] .mv-b svg{height:auto}.map[data-mv="b"] .mv-b{padding-top:8px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("tex");document.documentElement.dataset.tex=/^[123]$/.test(t)?t:"1"})()</script>
@@ -1087,7 +1075,7 @@ header{background-color:#E6E9D2;background-image:linear-gradient(rgba(230,233,21
 <!-- CONTACT -->
 <section class="contact" id="kontakt">
   <div class="wrap ct-g">
-    <div class="mv-sw" role="group" aria-label="Варианты"><button data-mv="now" class="on">Сейчас</button><button data-mv="a">A</button><button data-mv="b">B</button></div>
+    <div class="mv-sw" role="group" aria-label="Варианты"><button data-mv="now" class="on">Сейчас</button><button data-mv="a">A</button></div>
     <div class="ct-l">
       <h2 data-l="de">Termin <em>vereinbaren</em></h2>
       <h2 data-l="en">Book an <em>appointment</em></h2><h2 data-l="ru">Записаться <em>на приём</em></h2>
@@ -1110,17 +1098,7 @@ header{background-color:#E6E9D2;background-image:linear-gradient(rgba(230,233,21
 <text class="sn sn-main"><textPath href="#sl0" startOffset="50%" text-anchor="middle">Langgasse</textPath></text><text class="sn"><textPath href="#sl1" startOffset="50%" text-anchor="middle">Aeplistrasse</textPath></text><text class="sn"><textPath href="#sl2" startOffset="50%" text-anchor="middle">Gerhaldenstrasse</textPath></text><text class="sn"><textPath href="#sl3" startOffset="50%" text-anchor="middle">Dianastrasse</textPath></text><text class="sn"><textPath href="#sl4" startOffset="50%" text-anchor="middle">Heinestrasse</textPath></text><text class="sn"><textPath href="#sl5" startOffset="50%" text-anchor="middle">Bachstrasse</textPath></text><text class="sn"><textPath href="#sl6" startOffset="50%" text-anchor="middle">Farbgutstrasse</textPath></text><text class="sn"><textPath href="#sl7" startOffset="50%" text-anchor="middle">Segantinistrasse</textPath></text><text class="sn"><textPath href="#sl8" startOffset="50%" text-anchor="middle">Lessingstrasse</textPath></text>
 </svg>
       <span class="pin"><span class="pin-dot"><svg viewBox="0 0 40 52" aria-hidden="true"><path class="drop" d="M20 2C10.06 2 2 10.06 2 20c0 13.5 18 30 18 30s18-16.5 18-30C38 10.06 29.94 2 20 2Z"/><circle cx="20" cy="19.5" r="6.5"/></svg></span><span class="pin-card"><b>Swiss Deluxe Beauty</b><small>Langgasse 16 · 9008 St. Gallen</small></span></span>
-      <span class="mv-a" aria-hidden="true"><img src="img/raum.jpg" alt=""><span class="mv-card"><span><b>Swiss Deluxe Beauty</b><small>Langgasse 16 · 9008 St. Gallen</small></span><span class="mv-route">Route ↗</span></span></span>
-      <span class="mv-b" aria-hidden="true"><svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid meet">
-<path class="rb-base" d="M510.0 127.3 L498.4 133.3 L494.7 125.1 L478.2 132.7 L471.5 118.2 L430.0 135.6 L419.5 110.9 L398.1 117.3 L318.0 149.6 L286.5 158.4 L280.2 158.5 L271.2 155.0 L262.1 161.0 L227.5 170.7 L225.9 169.7 L214.7 179.3 L195.1 185.8 L193.8 185.3 L192.9 173.9 L184.2 173.8 L173.5 170.1 L140.1 137.2 L92.4 110.3 L90.4 103.7 L98.8 96.2"/><path class="rb-line" d="M510.0 127.3 L498.4 133.3 L494.7 125.1 L478.2 132.7 L471.5 118.2 L430.0 135.6 L419.5 110.9 L398.1 117.3 L318.0 149.6 L286.5 158.4 L280.2 158.5 L271.2 155.0 L262.1 161.0 L227.5 170.7 L225.9 169.7 L214.7 179.3 L195.1 185.8 L193.8 185.3 L192.9 173.9 L184.2 173.8 L173.5 170.1 L140.1 137.2 L92.4 110.3 L90.4 103.7 L98.8 96.2"/>
-<g class="rb-st"><rect x="492" y="108" width="36" height="34" rx="9"/><rect class="rb-w" x="498" y="114" width="24" height="11" rx="3"/><circle cx="501" cy="134" r="2.4"/><circle cx="519" cy="134" r="2.4"/><path d="M498 146l-5 7M522 146l5 7"/></g>
-<text class="rb-l" x="510" y="178" text-anchor="middle"><tspan data-l="de">Bahnhof St. Fiden</tspan><tspan data-l="en">St. Fiden station</tspan><tspan data-l="ru">Вокзал St. Fiden</tspan></text>
-<g class="rb-pin" transform="translate(84.8 52)"><path d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14c0 9.5 12.5 21 12.5 21s12.5-11.5 12.5-21C26.5 7.1 20.9 1.5 14 1.5Z"/><circle cx="14" cy="13.6" r="4.6"/></g>
-<text class="rb-l rb-strong" x="128" y="38" text-anchor="start">Swiss Deluxe Beauty</text>
-<text class="rb-l rb-s" x="128" y="62" text-anchor="start">Langgasse 16</text>
-<g class="rb-m"><rect x="225" y="184" width="140" height="36" rx="18"/><text x="295" y="208" text-anchor="middle"><tspan data-l="de">10 Min. zu Fuss</tspan><tspan data-l="en">10 min on foot</tspan><tspan data-l="ru">10 мин пешком</tspan></text></g>
-<text class="rb-l rb-s rb-bus" x="40" y="240" text-anchor="start"><tspan data-l="de">Bus: Haltestelle Langgass · 1 Min.</tspan><tspan data-l="en">Bus: Langgass stop · 1 min</tspan><tspan data-l="ru">Автобус: остановка Langgass · 1 мин</tspan></text>
-</svg></span>
+      <span class="mv-a" aria-hidden="true"><img src="img/adresse_ki.jpg" alt=""><span class="mv-ki"><span data-l="de">Stimmungsbild, mit KI erstellt.</span><span data-l="en">Mood image, created with AI.</span><span data-l="ru">Атмосферное фото, создано ИИ.</span></span><span class="mv-card"><span><b>Swiss Deluxe Beauty</b><small>Langgasse 16 · 9008 St. Gallen</small></span><span class="mv-route">Route ↗</span></span></span>
       <span class="map-open"><span data-l="de">In Google Maps öffnen</span><span data-l="en">Open in Google Maps</span><span data-l="ru">Открыть в Google Maps</span> ↗</span>
       <small class="osm-c">© OpenStreetMap</small>
     </a>
