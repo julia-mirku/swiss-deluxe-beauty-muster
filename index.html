@@ -794,12 +794,6 @@ header{background-color:#E6E9D2;background-image:linear-gradient(rgba(230,233,21
 @media (hover:hover){.map:hover .pin-dot{transform:scale(1.08)}}
 @media (max-width:640px){.pin{transform:translate(-50%,-52px)}}
 /* 06.12 Julia «Сначала варианты»: statt Karte — Umschalter Сейчас | A | B (nur github.io) */
-.mv-sw{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 20px -14px rgba(31,29,24,.35);justify-self:end;align-self:center;font-size:14px}
-.mv-sw button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;color:var(--ink2);cursor:pointer;transition:background .25s,color .25s}
-.mv-sw button.on{background:var(--sap);color:#fff}
-@media (hover:hover){.mv-sw button:not(.on):hover{background:var(--bg2);color:var(--ink)}}
-@media (min-width:901px){.contact .mv-sw{grid-column:2;grid-row:1}}
-@media (max-width:900px){.contact .mv-sw{order:3;margin-top:28px;width:auto!important;align-self:flex-start}.contact .mv-sw~.ct-l .ct-lb .map.map-wide{margin-top:12px}}
 .mv-a{display:none;position:absolute;inset:0}
 .map[data-mv="a"] .mv-a{display:block}
 .map[data-mv="a"] .osm,.map[data-mv="a"] .pin,.map[data-mv="a"] .osm-c,.map[data-mv="a"] .map-open{display:none}
@@ -1075,7 +1069,6 @@ header{background-color:#E6E9D2;background-image:linear-gradient(rgba(230,233,21
 <!-- CONTACT -->
 <section class="contact" id="kontakt">
   <div class="wrap ct-g">
-    <div class="mv-sw" role="group" aria-label="Варианты"><button data-mv="now" class="on">Сейчас</button><button data-mv="a">A</button></div>
     <div class="ct-l">
       <h2 data-l="de">Termin <em>vereinbaren</em></h2>
       <h2 data-l="en">Book an <em>appointment</em></h2><h2 data-l="ru">Записаться <em>на приём</em></h2>
@@ -1083,7 +1076,7 @@ header{background-color:#E6E9D2;background-image:linear-gradient(rgba(230,233,21
       <div class="days" id="days"></div>
       <div class="dayinfo" id="dayinfo"></div>
       <p class="cancel" data-l="de">Absage bis 24 Std. vorher kostenlos.</p><p class="cancel" data-l="en">Free cancellation up to 24 hours before.</p><p class="cancel" data-l="ru">Бесплатная отмена не позднее чем за 24 часа.</p>
-      <a class="map map-wide" href="https://www.google.com/maps/search/?api=1&amp;query=Swiss+Deluxe+Beauty%2C+Langgasse+16%2C+9008+St.+Gallen" target="_blank" rel="noopener">
+      <a class="map map-wide" data-mv="a" href="https://www.google.com/maps/search/?api=1&amp;query=Swiss+Deluxe+Beauty%2C+Langgasse+16%2C+9008+St.+Gallen" target="_blank" rel="noopener">
       <svg class="osm" viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Karte: Swiss Deluxe Beauty, Langgasse 16, 9008 St. Gallen" data-aria="Karte: Swiss Deluxe Beauty, Langgasse 16, 9008 St. Gallen|Map: Swiss Deluxe Beauty, Langgasse 16, 9008 St. Gallen|Карта: Swiss Deluxe Beauty, Langgasse 16, 9008 St. Gallen">
 <defs><path id="sl0" d="M264.9 324.2L280.9 307.1L295.2 291.8L314.4 272.6L330.4 255.7L333.0 252.6L339.8 244.7L367.7 217.0L372.7 211.9L382.3 201.9L397.6 186.1L412.2 168.8L415.3 164.7L429.0 146.5L442.4 127.5L452.0 112.1L455.0 107.3L461.1 96.7L479.3 70.3L483.6 63.7L498.8 39.3L502.6 32.9L515.7 11.1L524.7 -0.6L530.7 -8.0L539.9 -19.6L546.8 -25.8L569.6 -45.5L592.0 -64.1L600.8 -72.5L608.7 -80.1L616.6 -88.4L637.9 -114.2L663.3 -146.5L679.4 -166.2L690.0 -177.9L696.0 -185.4"/><path id="sl1" d="M369.6 400.4L375.0 394.7L391.5 374.8L393.1 372.8L401.6 361.6L416.3 342.5L419.7 338.3L428.9 326.2L433.8 319.8L439.5 312.3L441.8 309.3L444.9 305.2L453.7 293.9L466.2 279.1L468.8 276.3L472.6 269.8L475.4 262.7L479.6 256.7L480.0 256.1L482.4 252.4L505.1 218.0L510.7 206.7L537.0 167.4L538.8 163.0"/><path id="sl2" d="M165.6 33.2L167.3 37.0L178.4 61.9L182.2 72.8L184.8 84.3L186.2 101.0L185.4 113.1L183.0 142.7L182.9 151.3L183.2 154.7L183.8 157.1L185.3 162.7L187.0 167.2L189.2 171.5L191.8 175.6L196.6 184.0L202.2 193.6L204.9 198.5L208.6 206.0L211.0 211.1L216.2 224.4L216.6 225.7L223.9 247.3L224.0 247.5L225.7 252.8L233.4 275.1L237.4 286.3"/><path id="sl3" d="M-45.7 571.5L-38.4 571.4L-37.0 571.3L-33.6 570.9L-29.9 570.8L-24.4 570.1L-15.1 568.2L-6.1 564.5L2.0 560.8L10.4 555.7L19.4 548.9L44.4 528.5L83.0 497.9L97.9 488.4L104.9 484.6L108.9 482.5L113.1 481.0L117.5 480.0L121.9 479.6L126.6 479.6L134.0 480.6L145.0 485.1L150.3 487.9"/><path id="sl4" d="M12.5 479.8L16.2 480.5L19.6 480.2L22.0 479.5L24.1 478.3L25.3 477.5L96.8 422.9L108.4 410.7L120.0 395.5L152.2 330.6L154.6 327.5L157.9 322.6"/><path id="sl5" d="M450.4 411.2L452.5 414.1L454.2 415.6L456.1 416.9L458.0 417.8L460.7 418.6L466.2 418.4L506.9 406.9L516.0 404.1L520.9 401.8L525.4 398.6L530.2 393.9L547.1 375.4L562.3 359.2L573.3 347.2L584.4 336.9L598.7 326.8L611.1 319.9L620.5 315.4"/><path id="sl6" d="M334.5 370.7L339.2 362.6L349.0 346.0L351.9 341.1L354.7 336.4L362.1 323.9L368.1 316.7L369.1 315.5L378.6 304.3L380.2 302.3L389.9 290.7L405.3 272.2L413.8 260.7L402.9 247.0L377.4 216.4L372.7 211.9"/><path id="sl7" d="M455.0 107.3L459.8 110.6L499.3 136.6L531.1 157.9L538.8 163.0L565.0 178.9L575.8 185.4L598.5 192.4L618.1 198.5L623.4 200.3"/><path id="sl8" d="M24.8 404.4L22.8 398.5L23.4 394.7L25.1 383.4L39.7 356.1L57.9 322.2L70.4 297.3L89.3 261.0L90.8 258.6L97.0 247.2L97.8 239.8L97.8 232.9"/></defs>
 <rect width="600" height="640" class="m-bg"/>
@@ -1466,9 +1459,6 @@ document.getElementById('mtotb').onclick=()=>{const r=document.getElementById('b
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv-in').forEach(el=>io.observe(el));
 })();
-</script>
-<script>
-(()=>{const sw=document.querySelector('.mv-sw'),m=document.querySelector('.map.map-wide');if(!sw||!m)return;sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(b.dataset.mv==='now')delete m.dataset.mv;else m.dataset.mv=b.dataset.mv})})();
 </script>
 </body>
 </html>
