@@ -698,9 +698,17 @@ html[data-tex] .hero.tx::before,.hero.tx::before{background:none;display:none}
 @media (max-width:640px){.map.map-wide{height:280px}}
 /* 06.12 Julia: Fond wie My Beauty Home (bg_putz.webp, 640px) auf der ganzen Seite, ohne Naehte/Zebra */
 html:not([data-bgold]) body::before{display:none}
-body{background-color:var(--bg);background-image:radial-gradient(900px 700px at 0% 4%,rgba(236,235,218,.6),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(86,97,58,.06),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(243,238,223,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(236,235,218,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(86,97,58,.05),transparent 70%),url(img/bg_putz_swiss.webp);background-size:auto,auto,auto,auto,auto,640px 640px}
+body{background-color:var(--bg);background-image:radial-gradient(900px 700px at 0% 4%,rgba(236,235,218,.6),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(86,97,58,.06),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(243,238,223,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(236,235,218,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(86,97,58,.05),transparent 70%),linear-gradient(rgba(245,242,232,.32),rgba(245,242,232,.32)),url(img/bg_putz_swiss.webp);background-size:auto,auto,auto,auto,auto,auto,640px 640px}
 html:not([data-bgold]) .why,html:not([data-bgold]) .skin,html:not([data-bgold]) .nails,html:not([data-bgold]) #behandlungen,html:not([data-bgold]) #stimmen,html:not([data-bgold]) .gift,html:not([data-bgold]) .igb{background:transparent}
 html:not([data-bgold]) .tx::before{display:none}
+/* 06.12 Julia: beim Hover Rahmen in Akzentfarbe statt Farbe wie die Textur */
+.badge,.btn-o,.ctl a,.ctl div,.day:not(.on),.dayinfo,.facts a,.facts div,.frame,.gift-card,.gv,.ig,.igt,.lang button:not(.on),.map-card,.map,.pkg,.plist li,.price-row,.qcard,.rate,.rc,.arr,.score,.seg button:not(.on),.sel li,.sex button:not(.on),.steps li,.tab:not(.on),.tc,.w-tel,.w-wa,.way-ig,.way,.why-pic,.z,nav a,.st-pics .a,.st-pics .b,.strip figure{outline:2px solid transparent;outline-offset:-2px;transition-property:background,border-color,box-shadow,transform,color,outline-color}
+@media (hover:hover){
+  .badge:hover,.btn-o:hover,.ctl a:hover,.ctl div:hover,.day:not(.on):hover,.dayinfo:hover,.facts a:hover,.facts div:hover,.frame:hover,.gift-card:hover,.gv:hover,.ig:hover,.igt:hover,.lang button:not(.on):hover,.map-card:hover,.map:hover,.pkg:hover,.plist li:hover,.price-row:hover,.qcard:hover,.rate:hover,.rc:hover,.arr:hover,.score:hover,.seg button:not(.on):hover,.sel li:hover,.sex button:not(.on):hover,.steps li:hover,.tab:not(.on):hover,.tc:hover,.w-tel:hover,.w-wa:hover,.way-ig:hover,.way:hover,.why-pic:hover,.z:hover,nav a:hover,.st-pics .a:hover,.st-pics .b:hover,.strip figure:hover{outline-color:var(--sap)}
+  .gv:hover,.way-ig:hover{outline-color:var(--gold)}
+  .btn-p,.way-main,.day.on{outline:2px solid transparent;outline-offset:3px}
+  .btn-p:hover,.way-main:hover,.day.on:hover{outline-color:var(--sap)}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 <script>(function(){var t=new URLSearchParams(location.search).get("tex");document.documentElement.dataset.tex=/^[123]$/.test(t)?t:"1"})()</script>
