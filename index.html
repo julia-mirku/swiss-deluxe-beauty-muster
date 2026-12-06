@@ -716,13 +716,57 @@ html:not([data-bgold]) .tx::before{display:none}
 }
 /* Schrift 06.12: eine Schrift fuer alle Sprachen, keine einzelnen Woerter am Zeilenende */
 p,blockquote,li,figcaption{text-wrap:pretty}
-/* Pfeile Bewertungen 06.12: auf dem Handy nicht ueber dem Text */
+/* Runde 06.12 Abend: Bilder statt Zitate, Gutscheine, Instagram-Karte, Kontakt, Pfeile */
+.side .cap .ki{display:block;margin-top:4px;font-size:12px;color:var(--ink2);opacity:.8}
+.side .frame>.btn{margin-top:14px;align-self:flex-start}
+.side .frame{display:flex;flex-direction:column}
+.rc p{font-style:italic}
+.rv{padding:0 66px}
+.rv .cnav .arr{width:48px;height:48px}
+.rv .cnav .arr.l{left:0}
+.rv .cnav .arr.r{right:0}
+@media (min-width:1320px){.rv{padding:0}.rv .cnav .arr.l{left:-66px}.rv .cnav .arr.r{right:-66px}}
+@media (max-width:1319px){.rc{flex:0 0 calc((100% - 20px)/2)}}
+@media (max-width:640px){.rc{flex:0 0 100%}}
 @media (max-width:430px){
+  .rv{padding:0 20px}
   .rv .cnav .arr{width:32px;height:32px;font-size:15px}
-  .rv .cnav .arr.l{left:-19px}
-  .rv .cnav .arr.r{right:-19px}
-  .rv .rc{padding-left:38px;padding-right:38px}
-  .rv .rc footer{margin-left:-14px;margin-right:-14px}
+  .rv .cnav .arr.l{left:-16px}
+  .rv .cnav .arr.r{right:-16px}
+}
+.gvs-img{grid-auto-rows:auto;align-content:center}
+.gvi{display:block;border-radius:10px;overflow:hidden;line-height:0;outline:2px solid transparent;outline-offset:2px;box-shadow:0 10px 22px -16px rgba(31,29,24,.5);transition:transform .3s var(--ease),outline-color .2s,box-shadow .3s}
+.gvi img{width:100%;height:auto;aspect-ratio:960/577;object-fit:cover}
+@media (hover:hover){.gvi:hover{outline-color:var(--gold);transform:translateY(-2px)}}
+.gvi:active{transform:scale(.98)}
+@media (max-width:600px){.gvs-img{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.igb .igb-g{max-width:calc(min(1240px,100%) - 64px)}
+@media (max-width:900px){.igb .igb-g{max-width:calc(100% - 40px)}}
+.igb-g{background:rgba(255,253,247,.62);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3.4vw,44px)}
+.ct-lb{display:flex;flex-direction:column}
+.ct-lb .map.map-wide{margin-top:22px}
+@media (min-width:901px){
+  .contact .ct-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:48px;row-gap:0;align-items:stretch}
+  .ct-l{display:contents}
+  .ct-l>h2{grid-column:1;grid-row:1}
+  .ct-lb{grid-column:1;grid-row:2}
+  .ct-lb .days{margin-top:20px}
+  .ct-r{grid-column:2;grid-row:2;padding-top:20px}
+  .ct-r .ways{gap:18px}
+  .ct-r .way-row{gap:18px}
+  .ct-lb .map.map-wide{flex:1;height:auto;min-height:200px}
+  .way-ig{border-radius:20px;padding:14px 20px 14px 14px}
+  .way-ig .ig-st img{width:64px;height:64px;border-radius:14px;margin-left:8px;border:0}
+  .way-ig .ig-st img:first-child{margin-left:0}
+}
+@media (max-width:900px){
+  .contact .ct-g{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .contact .ct-g>*,.ct-lb>*{width:100%}
+  .ct-l,.ct-lb{display:contents}
+  .ct-l>h2{order:0}
+  .ct-lb>.days,.ct-lb>.dayinfo,.ct-lb>.cancel{order:1}
+  .ct-r{order:2;margin-top:28px}
+  .ct-lb .map.map-wide{order:3;margin-top:28px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv-in{opacity:1;transform:none}}
 </style>
@@ -966,7 +1010,7 @@ p,blockquote,li,figcaption{text-wrap:pretty}
         <p class="lead" data-l="de">1 Jahr gültig, für alle Behandlungen. Online kaufen und gleich verschenken.</p><p class="lead" data-l="en">Valid for 1 year, for all treatments. Buy online and give it straight away.</p><p class="lead" data-l="ru">Действует 1 год, на все процедуры. Купите онлайн и дарите сразу.</p>
         <a class="btn btn-p" href="https://swissbeauty.simplybook.it/v2/gift-card/" target="_blank" rel="noopener"><span data-l="de">Gutschein kaufen</span><span data-l="en">Buy a gift card</span><span data-l="ru">Купить сертификат</span> →</a>
       </div>
-      <div class="gvs"><a class="gv" href="https://swissbeauty.simplybook.it/v2/gift-card/" target="_blank" rel="noopener"><small>CHF</small>25</a><a class="gv" href="https://swissbeauty.simplybook.it/v2/gift-card/" target="_blank" rel="noopener"><small>CHF</small>50</a><a class="gv" href="https://swissbeauty.simplybook.it/v2/gift-card/" target="_blank" rel="noopener"><small>CHF</small>100</a><a class="gv" href="https://swissbeauty.simplybook.it/v2/gift-card/" target="_blank" rel="noopener"><small>CHF</small>150</a><a class="gv" href="https://swissbeauty.simplybook.it/v2/gift-card/" target="_blank" rel="noopener"><small>CHF</small>200</a><a class="gv" href="https://swissbeauty.simplybook.it/v2/gift-card/" target="_blank" rel="noopener"><small>CHF</small>500</a></div>
+      <div class="gvs gvs-img"><a class="gvi" href="https://swissbeauty.simplybook.it/v2/gift-card/" target="_blank" rel="noopener"><img src="img/gutschein_25.jpg" alt="Gutschein CHF 25" width="960" height="577" loading="lazy"></a><a class="gvi" href="https://swissbeauty.simplybook.it/v2/gift-card/" target="_blank" rel="noopener"><img src="img/gutschein_50.jpg" alt="Gutschein CHF 50" width="960" height="577" loading="lazy"></a><a class="gvi" href="https://swissbeauty.simplybook.it/v2/gift-card/" target="_blank" rel="noopener"><img src="img/gutschein_100.jpg" alt="Gutschein CHF 100" width="960" height="577" loading="lazy"></a><a class="gvi" href="https://swissbeauty.simplybook.it/v2/gift-card/" target="_blank" rel="noopener"><img src="img/gutschein_150.jpg" alt="Gutschein CHF 150" width="960" height="577" loading="lazy"></a><a class="gvi" href="https://swissbeauty.simplybook.it/v2/gift-card/" target="_blank" rel="noopener"><img src="img/gutschein_200.jpg" alt="Gutschein CHF 200" width="960" height="577" loading="lazy"></a><a class="gvi" href="https://swissbeauty.simplybook.it/v2/gift-card/" target="_blank" rel="noopener"><img src="img/gutschein_500.jpg" alt="Gutschein CHF 500" width="960" height="577" loading="lazy"></a></div>
     </div>
   </div>
 </section>
@@ -976,7 +1020,7 @@ p,blockquote,li,figcaption{text-wrap:pretty}
   <div class="wrap igb-g">
     <div class="igb-t">
       <p class="kick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg><span>@swissdeluxebeauty</span></p>
-      <h2 data-l="de">Neues <em>aus dem Studio</em></h2><h2 data-l="en">News <em>from the studio</em></h2><h2 data-l="ru">Новое <em>из студии</em></h2>
+      <h2 data-l="de">Neues <em>aus dem Studio</em></h2><h2 data-l="en">News <em>from the studio</em></h2><h2 data-l="ru">Новое <em>из&nbsp;студии</em></h2>
       <p class="lead" data-l="de">Nägel, Behandlungen und Einblicke ins Studio – auf Instagram.</p><p class="lead" data-l="en">Nails, treatments and a look inside the studio – on Instagram.</p><p class="lead" data-l="ru">Ногти, процедуры и жизнь студии — в Instagram.</p>
       <a class="btn btn-o" href="https://www.instagram.com/swissdeluxebeauty/" target="_blank" rel="noopener"><span data-l="de">Auf Instagram folgen</span><span data-l="en">Follow on Instagram</span><span data-l="ru">Подписаться в Instagram</span> ↗</a>
     </div>
@@ -990,25 +1034,11 @@ p,blockquote,li,figcaption{text-wrap:pretty}
     <div class="ct-l">
       <h2 data-l="de">Termin <em>vereinbaren</em></h2>
       <h2 data-l="en">Book an <em>appointment</em></h2><h2 data-l="ru">Записаться <em>на приём</em></h2>
+      <div class="ct-lb">
       <div class="days" id="days"></div>
       <div class="dayinfo" id="dayinfo"></div>
       <p class="cancel" data-l="de">Absage bis 24 Std. vorher kostenlos.</p><p class="cancel" data-l="en">Free cancellation up to 24 hours before.</p><p class="cancel" data-l="ru">Бесплатная отмена не позднее чем за 24 часа.</p>
-    </div>
-    <div class="ct-r">
-      <div class="ways">
-        <a class="way-main" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span><b><span data-l="de">Online buchen</span><span data-l="en">Book online</span><span data-l="ru">Записаться онлайн</span></b><small data-l="de">Freie Termine sofort sehen</small><small data-l="en">See free slots instantly</small><small data-l="ru">Свободные окна видно сразу</small></span><em>→</em></a>
-        <div class="way-row">
-          <a class="way w-tel" href="tel:+41762957096"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span><small data-l="de">Anrufen</small><small data-l="en">Call</small><small data-l="ru">Позвонить</small><b>076 295 70 96</b></span></a>
-          <a class="way w-wa" href="https://wa.me/41762957096" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-1.9z" stroke-width="1.3"/></svg></i><span><small>WhatsApp</small><b><span data-l="de">Nachricht schreiben</span><span data-l="en">Send a message</span><span data-l="ru">Написать</span></b></span></a>
-        </div>
-        <a class="way-ig" href="https://www.instagram.com/swissdeluxebeauty/" target="_blank" rel="noopener"><span class="ig-st"><img src="img/naegel_box.jpg" alt=""><img src="img/ampullen.jpg" alt=""><img src="img/naegel_purple.jpg" alt=""></span><span><small>Instagram</small><b>@swissdeluxebeauty</b></span><em>↗</em></a>
-        <a class="way-mail" href="mailto:victoria.rossini.swiss@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="em">victoria.rossini.swiss@gmail.com</span></a>
-      </div>
-    </div>
-
-  </div>
-  <div class="wrap map-w">
-    <a class="map map-wide" href="https://www.google.com/maps/search/?api=1&amp;query=Swiss+Deluxe+Beauty%2C+Langgasse+16%2C+9008+St.+Gallen" target="_blank" rel="noopener">
+      <a class="map map-wide" href="https://www.google.com/maps/search/?api=1&amp;query=Swiss+Deluxe+Beauty%2C+Langgasse+16%2C+9008+St.+Gallen" target="_blank" rel="noopener">
       <svg class="osm" viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Karte: Swiss Deluxe Beauty, Langgasse 16, 9008 St. Gallen" data-aria="Karte: Swiss Deluxe Beauty, Langgasse 16, 9008 St. Gallen|Map: Swiss Deluxe Beauty, Langgasse 16, 9008 St. Gallen|Карта: Swiss Deluxe Beauty, Langgasse 16, 9008 St. Gallen">
 <defs><path id="sl0" d="M264.9 324.2L280.9 307.1L295.2 291.8L314.4 272.6L330.4 255.7L333.0 252.6L339.8 244.7L367.7 217.0L372.7 211.9L382.3 201.9L397.6 186.1L412.2 168.8L415.3 164.7L429.0 146.5L442.4 127.5L452.0 112.1L455.0 107.3L461.1 96.7L479.3 70.3L483.6 63.7L498.8 39.3L502.6 32.9L515.7 11.1L524.7 -0.6L530.7 -8.0L539.9 -19.6L546.8 -25.8L569.6 -45.5L592.0 -64.1L600.8 -72.5L608.7 -80.1L616.6 -88.4L637.9 -114.2L663.3 -146.5L679.4 -166.2L690.0 -177.9L696.0 -185.4"/><path id="sl1" d="M369.6 400.4L375.0 394.7L391.5 374.8L393.1 372.8L401.6 361.6L416.3 342.5L419.7 338.3L428.9 326.2L433.8 319.8L439.5 312.3L441.8 309.3L444.9 305.2L453.7 293.9L466.2 279.1L468.8 276.3L472.6 269.8L475.4 262.7L479.6 256.7L480.0 256.1L482.4 252.4L505.1 218.0L510.7 206.7L537.0 167.4L538.8 163.0"/><path id="sl2" d="M165.6 33.2L167.3 37.0L178.4 61.9L182.2 72.8L184.8 84.3L186.2 101.0L185.4 113.1L183.0 142.7L182.9 151.3L183.2 154.7L183.8 157.1L185.3 162.7L187.0 167.2L189.2 171.5L191.8 175.6L196.6 184.0L202.2 193.6L204.9 198.5L208.6 206.0L211.0 211.1L216.2 224.4L216.6 225.7L223.9 247.3L224.0 247.5L225.7 252.8L233.4 275.1L237.4 286.3"/><path id="sl3" d="M-45.7 571.5L-38.4 571.4L-37.0 571.3L-33.6 570.9L-29.9 570.8L-24.4 570.1L-15.1 568.2L-6.1 564.5L2.0 560.8L10.4 555.7L19.4 548.9L44.4 528.5L83.0 497.9L97.9 488.4L104.9 484.6L108.9 482.5L113.1 481.0L117.5 480.0L121.9 479.6L126.6 479.6L134.0 480.6L145.0 485.1L150.3 487.9"/><path id="sl4" d="M12.5 479.8L16.2 480.5L19.6 480.2L22.0 479.5L24.1 478.3L25.3 477.5L96.8 422.9L108.4 410.7L120.0 395.5L152.2 330.6L154.6 327.5L157.9 322.6"/><path id="sl5" d="M450.4 411.2L452.5 414.1L454.2 415.6L456.1 416.9L458.0 417.8L460.7 418.6L466.2 418.4L506.9 406.9L516.0 404.1L520.9 401.8L525.4 398.6L530.2 393.9L547.1 375.4L562.3 359.2L573.3 347.2L584.4 336.9L598.7 326.8L611.1 319.9L620.5 315.4"/><path id="sl6" d="M334.5 370.7L339.2 362.6L349.0 346.0L351.9 341.1L354.7 336.4L362.1 323.9L368.1 316.7L369.1 315.5L378.6 304.3L380.2 302.3L389.9 290.7L405.3 272.2L413.8 260.7L402.9 247.0L377.4 216.4L372.7 211.9"/><path id="sl7" d="M455.0 107.3L459.8 110.6L499.3 136.6L531.1 157.9L538.8 163.0L565.0 178.9L575.8 185.4L598.5 192.4L618.1 198.5L623.4 200.3"/><path id="sl8" d="M24.8 404.4L22.8 398.5L23.4 394.7L25.1 383.4L39.7 356.1L57.9 322.2L70.4 297.3L89.3 261.0L90.8 258.6L97.0 247.2L97.8 239.8L97.8 232.9"/></defs>
 <rect width="600" height="640" class="m-bg"/>
@@ -1026,6 +1056,20 @@ p,blockquote,li,figcaption{text-wrap:pretty}
       <span class="map-open"><span data-l="de">In Google Maps öffnen</span><span data-l="en">Open in Google Maps</span><span data-l="ru">Открыть в Google Maps</span> ↗</span>
       <small class="osm-c">© OpenStreetMap</small>
     </a>
+      </div>
+    </div>
+    <div class="ct-r">
+      <div class="ways">
+        <a class="way-main" href="https://swissbeauty.simplybook.it/v2/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span><b><span data-l="de">Online buchen</span><span data-l="en">Book online</span><span data-l="ru">Записаться онлайн</span></b><small data-l="de">Freie Termine sofort sehen</small><small data-l="en">See free slots instantly</small><small data-l="ru">Свободные окна видно сразу</small></span><em>→</em></a>
+        <div class="way-row">
+          <a class="way w-tel" href="tel:+41762957096"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span><small data-l="de">Anrufen</small><small data-l="en">Call</small><small data-l="ru">Позвонить</small><b>076 295 70 96</b></span></a>
+          <a class="way w-wa" href="https://wa.me/41762957096" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-1.9z" stroke-width="1.3"/></svg></i><span><small>WhatsApp</small><b><span data-l="de">Nachricht schreiben</span><span data-l="en">Send a message</span><span data-l="ru">Написать</span></b></span></a>
+        </div>
+        <a class="way-ig" href="https://www.instagram.com/swissdeluxebeauty/" target="_blank" rel="noopener"><span class="ig-st"><img src="img/naegel_box.jpg" alt=""><img src="img/ampullen.jpg" alt=""><img src="img/naegel_purple.jpg" alt=""></span><span><small>Instagram</small><b>@swissdeluxebeauty</b></span><em>↗</em></a>
+        <a class="way-mail" href="mailto:victoria.rossini.swiss@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="em">victoria.rossini.swiss@gmail.com</span></a>
+      </div>
+    </div>
+
   </div>
 </section>
 </main>
@@ -1045,6 +1089,7 @@ p,blockquote,li,figcaption{text-wrap:pretty}
 const BOOK="https://swissbeauty.simplybook.it/v2/";
 let L=(q=>q==='en'||q==='ru'?q:'de')(new URLSearchParams(location.search).get('lang'));
 const RU={"Lash Lifting": "Ламинирование ресниц", "Laser": "Лазер", "Face & upper body": "Лицо и верхняя часть тела", "Face": "Лицо", "Underarms": "Подмышки", "Arms": "Руки", "Stomach": "Живот", "Feet & toes, hands & fingers": "Стопы и пальцы ног, кисти и пальцы рук", "Bikini & bottom": "Бикини и ягодицы", "Bikini line": "Линия бикини", "Full bikini incl. buttock crease": "Глубокое бикини с межъягодичной зоной", "Buttocks": "Ягодицы", "Legs": "Ноги", "Lower legs": "Голени", "Upper legs": "Бёдра", "Full legs": "Ноги полностью", "Full legs incl. feet & toes": "Ноги полностью со стопами и пальцами", "Package 1": "Пакет 1", "Package 2": "Пакет 2", "Package 3": "Пакет 3", "Face & neck": "Лицо и шея", "Neck (front)": "Шея (спереди)", "Nape": "Затылок", "Upper body": "Верхняя часть тела", "Back and nape": "Спина и затылок", "Chest and stomach": "Грудь и живот", "Intimate, bottom & legs": "Интимная зона, ягодицы и ноги", "Bikini": "Бикини", "Buttocks incl. crease": "Ягодицы с межъягодичной зоной", "Facials": "Уход за лицом", "Brows & lashes": "Брови и ресницы", "Nails": "Ногти", "Pedicure": "Педикюр", "Waxing": "Восковая эпиляция", "Massage & scalp": "Массаж и уход за кожей головы", "I did my lash lifting here and it was such a professional experience. We talked about my hair type and my specific wishes for the look. <strong>My lashes look amazing – I received many compliments!</strong>": "Делала здесь ламинирование ресниц — очень профессионально. Мы обсудили тип моих волос и то, какой результат я хочу. <strong>Ресницы выглядят потрясающе — мне сделали много&nbsp;комплиментов!</strong>", "She looked at my face, identified problem areas, explained everything and gave me excellent advice. <strong>The studio is bright, friendly and professionally furnished.</strong>": "Она осмотрела моё лицо, нашла проблемные зоны, всё объяснила и отлично проконсультировала. <strong>Студия светлая, уютная и профессионально оборудована.</strong>", "I was thrilled from start to finish, everything was explained perfectly and I was asked again and again how I was doing. <strong>A true professional among beauticians!</strong>": "Я в восторге от начала до конца: всё отлично объяснили и постоянно спрашивали, как я себя чувствую. <strong>Настоящий профи среди косметологов!</strong>", "Underarms, bikini line, lower legs": "Подмышки, линия бикини, голени", "Brows": "Брови", "Laser for men": "Лазер для мужчин", "Nails & laser": "Ногти и лазер", "Facial": "Лицо", "Treatment": "Процедура", "Level 1": "Уровень 1", "Level 2": "Уровень 2", "Level 3": "Уровень 3", "Clarifying peel": "Очищающий пилинг", "Strengthening peel": "Укрепляющий пилинг", "Classic facial": "Классический уход за лицом", "Hyaluronic booster facial": "Уход с гиалуроновым бустером", "Aqua Glow ultrasound facial": "Ультразвуковой уход Aqua Glow", "Detox facial": "Детокс-уход за лицом", "Vitamin ReGen intensive": "Интенсивный витаминный уход ReGen", "Chemical peel: face": "Химический пилинг: лицо", "Chemical peel: face + neck + décolleté": "Химический пилинг: лицо + шея + декольте", "Facial for blemish-prone teen skin": "Уход для проблемной кожи подростков", "Lash lift incl. keratin booster vitamin treatment": "Ламинирование ресниц с кератиновым бустером", "Brow styling & lash tint incl. keratin booster": "Оформление бровей и окрашивание ресниц с кератином", "Lash tint incl. keratin booster vitamin treatment": "Окрашивание ресниц с кератиновым бустером", "Express manicure": "Экспресс-маникюр", "Professional manicure": "Профессиональный маникюр", "Natural nail strengthening incl. manicure": "Укрепление натуральных ногтей с маникюром", "Nail extensions, new set": "Наращивание ногтей с нуля", "Gel refill": "Коррекция гелем", "Gel removal": "Снятие геля", "Premium pedicure incl. sea salt & rose oil bath": "Премиум-педикюр с ванночкой с морской солью и розовым маслом", "Premium pedicure incl. GelColor": "Премиум-педикюр с покрытием GelColor", "Express pedicure incl. GelColor": "Экспресс-педикюр с покрытием GelColor", "Women: upper lip & chin": "Женщины: верхняя губа и подбородок", "Women: face incl. brow shaping & tint": "Женщины: лицо с коррекцией и окрашиванием бровей", "Women: underarms": "Женщины: подмышки", "Women: full arms": "Женщины: руки полностью", "Women: bikini": "Женщины: бикини", "Women: upper or lower legs": "Женщины: бёдра или голени", "Women: full legs": "Женщины: ноги полностью", "Men: back": "Мужчины: спина", "Men: shoulders & back": "Мужчины: плечи и спина", "Men: full legs": "Мужчины: ноги полностью", "Relaxing back massage": "Расслабляющий массаж спины", "Relaxing full-body massage": "Расслабляющий массаж всего тела", "Scalp microneedling": "Микронидлинг кожи головы", "separately": "по отдельности", "No zone selected yet": "Зона пока не выбрана", " (incl. extra zones)": " (с дополнительными зонами)", "Ampoules and serums straight from the studio.": "Ампулы и сыворотки прямо из студии.", "“My eyebrows were done beautifully – the shape turned out exactly as I imagined.”": "«Брови сделали прекрасно — форма получилась точно такой, как я хотела.»", "More work from the studio in the nails section above.": "Больше работ студии — в блоке про ногти выше.", "“I enjoy very pleasant facials, pedicures and manicures at Swiss Deluxe Beauty.”": "«В Swiss Deluxe Beauty я наслаждаюсь очень приятным уходом за лицом, педикюром и маникюром.»", "Waxing for women and men.": "Восковая эпиляция для женщин и мужчин.", "All prices are on the left. You can see free slots straight away in the online booking.": "Все цены — слева. Свободное время сразу видно в онлайн-записи.", "Book now": "Записаться", "Appointments until 8 pm – even after work.": "Запись до 20:00 — можно и после работы.", "Monday to Friday 08:00–20:00, Saturday 09:00–18:00.": "Понедельник–пятница 08:00–20:00, суббота 09:00–18:00.", "Find a free slot": "Найти свободное время", "Open now until ": "Сейчас открыто до ", "Today from ": "Сегодня с ", "tomorrow": "завтра", "Closed now · ": "Сейчас закрыто · ", " from ": " с ", "closed": "выходной", "today": "сегодня", " · open now": " · сейчас открыто", "Neck": "Шея", "Chest": "Грудь", "Hands": "Кисти рук", "Feet": "Стопы", "+ neck": "+ шея", "+ décolleté": "+ декольте", "Back": "Спина", "Back + shoulders": "Спина + плечи", "Full bikini (Brazilian)": "Глубокое бикини", "Intimate area + underarms": "Интимная зона + подмышки", "Underarms, intimate area, lower legs": "Подмышки, интимная зона, голени", "Face contours": "Контуры лица", "Intimate area (full)": "Интимная зона полностью", "For finer pores and a fresh complexion.": "Для более мелких пор и свежего цвета лица.", "Nourishing active-ingredient cocktails by MCCM.": "Питательные коктейли активных веществ от MCCM.", "The top level, with the finest actives in the studio.": "Высший уровень: самые ценные активные вещества студии.", "For blemish-prone skin and an uneven complexion.": "Для проблемной кожи и неровного тона.", "For a clearer, more even complexion.": "Для более чистой и ровной кожи.", "I have been to Victoria five times for laser treatment. The laser is incredibly good – after five treatments I am now only in the maintenance phase. … <strong>There’s no commitment and no pressure to sign up for a subscription.</strong>": "Я была у Виктории на лазере уже пять раз. Лазер невероятно хороший — после пяти процедур мне нужны только поддерживающие сеансы. … <strong>Ни к чему не обязывают, и никто не навязывает абонемент.</strong>", "My eyebrows were done beautifully – the shape turned out exactly as I imagined. <strong>What I liked most was that she took her time</strong> and kept checking with me that I liked the shape.": "Брови сделали прекрасно — форма получилась точно такой, как я хотела. <strong>Больше всего понравилось, что она не торопилась</strong> и по ходу спрашивала, нравится ли мне форма.", "I was interested in hair removal on my back, chest and stomach. The treatments were very pleasant and <strong>every precaution was taken – goggles, marking of moles and much more.</strong>": "Меня интересовало удаление волос на спине, груди и животе. Процедуры были очень приятными и <strong>со всеми мерами предосторожности: защитные очки, отметка родинок и многое другое.</strong>", "Lash lift": "Ламинирование ресниц", "I’ve had my gel nails done here several times – she works very precisely and hygienically. … The result is amazing: <strong>after the very first laser session almost all the hair was gone!</strong>": "Я несколько раз делала гелевые ногти — она работает очень аккуратно и гигиенично. … Результат — просто супер: <strong>уже после первой лазерной процедуры почти все волосы исчезли!</strong>", "My nails always look beautifully kept – and they last exceptionally long. <strong>With the laser treatment, too, I saw visible results after just a few sessions.</strong>": "Мои ногти всегда выглядят ухоженно и красиво, а держатся необычайно долго. <strong>И с лазером результат был заметен уже после нескольких процедур.</strong>", "Beauty treatment": "Косметология"};
+Object.assign(RU,{'Facial, pedicure & manicure':'Лицо, педикюр и маникюр','<strong>I enjoy very pleasant facials, pedicures and manicures at Swiss Deluxe Beauty.</strong>':'<strong>Очень приятный уход за лицом, педикюр и маникюр — с удовольствием хожу в Swiss Deluxe Beauty.</strong>'});
 const t=(de,en,ru)=>L==='en'?en:L==='ru'?(ru??RU[en]??en):de;
 const MU=()=>L==='ru'?'мин':L==='en'?'min':'Min.';
 const chf=n=>'CHF '+n.toLocaleString('de-CH');
@@ -1234,11 +1279,11 @@ const TABS=[
 let tab='gesicht';
 const SIDES={
  prod:()=>`<div class="frame"><div class="ph-r"><img src="img/ampullen.jpg" alt="${t('Ampullen','Ampoules','Ампулы')}" loading="lazy"></div><p class="cap">${t('Ampullen und Seren, mit denen Victoria im Studio arbeitet.','Ampoules and serums Victoria works with in the studio.','Ампулы и сыворотки, с которыми работает студия.')}</p></div>`,
- lash:()=>`<div class="qcard"><p>${t('„Meine Augenbrauen wurden wunderschön gemacht – die Form ist genau so geworden, wie ich sie mir vorgestellt habe.“','“My eyebrows were done beautifully – the shape turned out exactly as I imagined.”','«Брови сделали прекрасно — форма получилась точно такой, как я хотела»')}</p><span>Emira · Google${(L==='en'?'&nbsp;· translated from German':L==='ru'?'&nbsp;· перевод с немецкого':'')}</span></div>`,
+ lash:()=>`<div class="frame"><div class="ph-r"><img src="img/brauen_ki.jpg" alt="${t('Brauen & Wimpern','Brows & lashes','Брови и ресницы')}" loading="lazy"></div><p class="cap">${t('Brauen-Styling, Wimpernlifting und Färben.','Brow styling, lash lift and tinting.','Оформление бровей, ламинирование и окрашивание ресниц.')} <small class="ki">${t('Stimmungsbild, mit KI erstellt.','Mood image, created with AI.','Атмосферное фото, создано ИИ.')}</small></p></div>`,
  nails:()=>`<div class="ph-r"><img src="img/naegel_box.jpg" alt="${t('Gelnägel schwarz-gold','Black and gold gel nails','Чёрно-золотые гелевые ногти')}" loading="lazy" style="aspect-ratio:4/5"></div><p class="cap">${t('Weitere Arbeiten sehen Sie oben im Bereich «Nägel».','More work in the Nails section above.','Больше работ студии — в блоке про маникюр выше.')}</p>`,
- q_pedi:()=>`<div class="qcard"><p>${t('„Sehr angenehme Gesichtspflege, Pediküre und Maniküre geniesse ich bei Swiss Deluxe Beauty.“','“Lovely facials, pedicures and manicures at Swiss Deluxe Beauty.”','«Приятный уход за лицом, педикюр и маникюр в Swiss Deluxe Beauty»')}</p><span>Marija M. G. · Google${(L==='en'?'&nbsp;· translated from German':L==='ru'?'&nbsp;· перевод с немецкого':'')}</span></div>`,
- q_wax:()=>`<div class="qcard"><p>${t('Waxing für Damen und Herren.','Waxing for women and men.')}</p><span>${t('Alle Waxing-Preise finden Sie in der Liste. Freie Termine sehen Sie sofort in der Online-Buchung.','All prices are listed here. Free slots show up instantly in the online booking.','Все цены — в списке. Свободные окна сразу видно в онлайн-записи.')}</span><a class="btn btn-p" href="${BOOK}" target="_blank" rel="noopener" style="margin-top:20px">${t('Termin buchen','Book now')}</a></div>`,
- q_mass:()=>`<div class="qcard"><p>${t('Termine bis 20 Uhr – auch nach der Arbeit.','Appointments until 8 pm – even after work.')}</p><span>${t('Montag bis Freitag 08:00–20:00, Samstag 09:00–18:00.','Monday to Friday 08:00–20:00, Saturday 09:00–18:00.')}</span><a class="btn btn-p" href="${BOOK}" target="_blank" rel="noopener" style="margin-top:20px">${t('Freien Termin finden','Find a free slot')} →</a></div>`
+ q_pedi:()=>`<div class="frame"><div class="ph-r"><img src="img/pedi_ki.jpg" alt="${t('Pediküre','Pedicure','Педикюр')}" loading="lazy"></div><p class="cap">${t('Premium-Pediküre mit Meersalz- und Rosenölbad.','Premium pedicure with a sea salt and rose oil bath.','Премиум-педикюр с ванночкой из морской соли и розового масла.')} <small class="ki">${t('Stimmungsbild, mit KI erstellt.','Mood image, created with AI.','Атмосферное фото, создано ИИ.')}</small></p></div>`,
+ q_wax:()=>`<div class="frame"><div class="ph-r"><img src="img/wax_ki.jpg" alt="Waxing" loading="lazy"></div><p class="cap">${t('Waxing für Damen und Herren.','Waxing for women and men.')} <small class="ki">${t('Stimmungsbild, mit KI erstellt.','Mood image, created with AI.','Атмосферное фото, создано ИИ.')}</small></p><a class="btn btn-p" href="${BOOK}" target="_blank" rel="noopener">${t('Termin buchen','Book now')}</a></div>`,
+ q_mass:()=>`<div class="frame"><div class="ph-r"><img src="img/raum.jpg" alt="${t('Behandlungsliege im Studio','Treatment bed in the studio','Кушетка в студии')}" loading="lazy"></div><p class="cap">${t('Termine bis 20 Uhr – auch nach der Arbeit.','Appointments until 8 pm – even after work.')}</p><a class="btn btn-p" href="${BOOK}" target="_blank" rel="noopener">${t('Freien Termin finden','Find a free slot')} →</a></div>`
 };
 function renderTabs(){
   document.getElementById('tabs').innerHTML=TABS.map(x=>`<button class="tab${x.id===tab?' on':''}" data-tab="${x.id}">${t(x.de,x.en)}</button>`).join('');
@@ -1258,6 +1303,7 @@ const RV=[
  {n:'Vivien G.',d:'Nägel & Laser',dE:'Nails & laser',de:'Ich habe mir mehrmals Gelnägel machen lassen, sie arbeitet sehr genau und hygienisch. … Das Ergebnis ist Wahnsinn: <strong>Ich hatte schon beim ersten Mal lasern fast alle Haare wegbekommen!</strong>',en:'I’ve had my gel nails done here several times – she works very precisely and hygienically. … The result is amazing: <strong>after the very first laser session almost all the hair was gone!</strong>'},
  {n:'Marcel L.',d:'Gesicht',dE:'Facial',de:'Sie hat mein Gesicht angeschaut, Problemzonen eruiert, informiert, optimal beraten. <strong>Das Studio ist hell, freundlich, professionell eingerichtet.</strong>',en:'She looked at my face, identified problem areas, explained everything and gave me excellent advice. <strong>The studio is bright, friendly and professionally furnished.</strong>'},
  {n:'Cana C.',d:'Nägel & Laser',dE:'Nails & laser',de:'Meine Nägel sehen nicht nur immer sehr gepflegt und schön aus, sondern halten auch aussergewöhnlich lange. <strong>Auch bei der Laserbehandlung konnte ich bereits nach wenigen Sitzungen sichtbare Ergebnisse feststellen.</strong>',en:'My nails always look beautifully kept – and they last exceptionally long. <strong>With the laser treatment, too, I saw visible results after just a few sessions.</strong>'},
+ {n:'Marija M. G.',d:'Gesicht, Pediküre & Maniküre',dE:'Facial, pedicure & manicure',de:'<strong>Sehr angenehme Gesichtspflege, Pediküre und Maniküre geniesse ich bei Swiss Deluxe Beauty.</strong>',en:'<strong>I enjoy very pleasant facials, pedicures and manicures at Swiss Deluxe Beauty.</strong>'},
  {n:'Lydia M.',d:'Kosmetik',dE:'Beauty treatment',de:'Bin sehr begeistert gewesen von Anfang bis zum Ende, alles super erklärt und immer wieder gefragt worden, wie es mir geht. <strong>Ein Profi unter den Kosmetikerinnen!</strong>',en:'I was thrilled from start to finish, everything was explained perfectly and I was asked again and again how I was doing. <strong>A true professional among beauticians!</strong>'}];
 if(!window.__rvR){window.__rvR=1;addEventListener('resize',()=>window.onresizeRv&&window.onresizeRv())}
 function renderRv(){
